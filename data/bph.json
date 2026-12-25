@@ -4,7 +4,8 @@
   "ketua": {
     "nama": "Yohan Erlangga",
     "nim": "123480002",
-    "foto": "/img/p-yohan.jpg"
+    "foto": "/img/p-yohan.jpg",
+    "fotoLink": "https://drive.google.com/file/d/1i30pNC1QqHDuTj5K6JQK_WwPt9XyWjd7/view?usp=sharing"
   },
   "kesekjenan": {
     "sekjen": {
@@ -96,12 +97,10 @@
         "kelompok": "Kesekbenan",
         "daftar": [
           {
-            "nama": "Administrasi Departemen",
-            "keterangan": ""
+            "nama": "Administrasi Departemen"
           },
           {
-            "nama": "Dana Kegiatan Departemen",
-            "keterangan": ""
+            "nama": "Dana Kegiatan Departemen"
           }
         ]
       }
@@ -181,16 +180,13 @@
           ],
           "proker": [
             {
-              "nama": "HMMG Connect",
-              "keterangan": ""
+              "nama": "HMMG Connect"
             },
             {
-              "nama": "HMMG Goes to School",
-              "keterangan": ""
+              "nama": "HMMG Goes to School"
             },
             {
-              "nama": "HMMG Peduli",
-              "keterangan": ""
+              "nama": "HMMG Peduli"
             }
           ]
         },
@@ -242,16 +238,13 @@
           ],
           "proker": [
             {
-              "nama": "Ramah Tamah",
-              "keterangan": ""
+              "nama": "Ramah Tamah"
             },
             {
-              "nama": "Delegasi HMMG",
-              "keterangan": ""
+              "nama": "Delegasi HMMG"
             },
             {
-              "nama": "HMMG Sigap",
-              "keterangan": ""
+              "nama": "HMMG Sigap"
             }
           ]
         }
@@ -335,24 +328,19 @@
           ],
           "proker": [
             {
-              "nama": "Dies Natalis Program Studi dan Himpunan Rekayasa Minyak dan Gas",
-              "keterangan": ""
+              "nama": "Dies Natalis Program Studi dan Himpunan Rekayasa Minyak dan Gas"
             },
             {
-              "nama": "Riuh HMMG",
-              "keterangan": ""
+              "nama": "Riuh HMMG"
             },
             {
-              "nama": "First Gathering",
-              "keterangan": ""
+              "nama": "First Gathering"
             },
             {
-              "nama": "First Meet",
-              "keterangan": ""
+              "nama": "First Meet"
             },
             {
-              "nama": "Ngobar with HMMG",
-              "keterangan": ""
+              "nama": "Ngobar with HMMG"
             }
           ]
         },
@@ -409,28 +397,22 @@
           ],
           "proker": [
             {
-              "nama": "Doa Bersama",
-              "keterangan": ""
+              "nama": "Doa Bersama"
             },
             {
-              "nama": "Ibadah Rutin",
-              "keterangan": ""
+              "nama": "Ibadah Rutin"
             },
             {
-              "nama": "Bukber",
-              "keterangan": ""
+              "nama": "Bukber"
             },
             {
-              "nama": "Ngabers (Ngaji Bersama)",
-              "keterangan": ""
+              "nama": "Ngabers (Ngaji Bersama)"
             },
             {
-              "nama": "Natal",
-              "keterangan": ""
+              "nama": "Natal"
             },
             {
-              "nama": "Drilling Wisdom (Quotes)",
-              "keterangan": ""
+              "nama": "Drilling Wisdom (Quotes)"
             }
           ]
         }
@@ -489,24 +471,19 @@
           ],
           "proker": [
             {
-              "nama": "Organigram",
-              "keterangan": ""
+              "nama": "Organigram"
             },
             {
-              "nama": "PetroSight",
-              "keterangan": ""
+              "nama": "PetroSight"
             },
             {
-              "nama": "Division Connection",
-              "keterangan": ""
+              "nama": "Division Connection"
             },
             {
-              "nama": "Konten Media Sosial",
-              "keterangan": ""
+              "nama": "Konten Media Sosial"
             },
             {
-              "nama": "Website HMMG PETROVANDRA",
-              "keterangan": ""
+              "nama": "Website HMMG PETROVANDRA"
             }
           ]
         },
@@ -553,28 +530,22 @@
           ],
           "proker": [
             {
-              "nama": "Organigram",
-              "keterangan": ""
+              "nama": "Organigram"
             },
             {
-              "nama": "Video Profil Himpunan",
-              "keterangan": ""
+              "nama": "Video Profil Himpunan"
             },
             {
-              "nama": "Website HMMG PETROVANDRA",
-              "keterangan": ""
+              "nama": "Website HMMG PETROVANDRA"
             },
             {
-              "nama": "Division Connection",
-              "keterangan": ""
+              "nama": "Division Connection"
             },
             {
-              "nama": "Media Partner",
-              "keterangan": ""
+              "nama": "Media Partner"
             },
             {
-              "nama": "Konten Media Sosial",
-              "keterangan": ""
+              "nama": "Konten Media Sosial"
             }
           ]
         }
@@ -643,20 +614,16 @@
           ],
           "proker": [
             {
-              "nama": "Mikat Fun Match To Day",
-              "keterangan": ""
+              "nama": "Mikat Fun Match To Day"
             },
             {
-              "nama": "Petrolympic",
-              "keterangan": ""
+              "nama": "Petrolympic"
             },
             {
-              "nama": "Larutin Mikat (Latihan Rutin Bersama Minat dan Bakat)",
-              "keterangan": ""
+              "nama": "Larutin Mikat (Latihan Rutin Bersama Minat dan Bakat)"
             },
             {
-              "nama": "Ngebat (Ngeband Bareng Minat Bakat)",
-              "keterangan": ""
+              "nama": "Ngebat (Ngeband Bareng Minat Bakat)"
             }
           ]
         },
@@ -703,20 +670,16 @@
           ],
           "proker": [
             {
-              "nama": "Tutor",
-              "keterangan": ""
+              "nama": "Tutor"
             },
             {
-              "nama": "HMMG Menambah Wawasan",
-              "keterangan": ""
+              "nama": "HMMG Menambah Wawasan"
             },
             {
-              "nama": "Arsip HMMG",
-              "keterangan": ""
+              "nama": "Arsip HMMG"
             },
             {
-              "nama": "Migas Fair",
-              "keterangan": ""
+              "nama": "Migas Fair"
             }
           ]
         }
@@ -800,16 +763,13 @@
           ],
           "proker": [
             {
-              "nama": "Pra-Kaderisasi",
-              "keterangan": ""
+              "nama": "Pra-Kaderisasi"
             },
             {
-              "nama": "Kaderisasi",
-              "keterangan": ""
+              "nama": "Kaderisasi"
             },
             {
-              "nama": "Inagurasi",
-              "keterangan": ""
+              "nama": "Inagurasi"
             }
           ]
         },
@@ -861,16 +821,13 @@
           ],
           "proker": [
             {
-              "nama": "Pra-Kaderisasi",
-              "keterangan": ""
+              "nama": "Pra-Kaderisasi"
             },
             {
-              "nama": "Kaderisasi",
-              "keterangan": ""
+              "nama": "Kaderisasi"
             },
             {
-              "nama": "Inagurasi",
-              "keterangan": ""
+              "nama": "Inagurasi"
             }
           ]
         }
@@ -934,16 +891,13 @@
           ],
           "proker": [
             {
-              "nama": "HMMG Corner",
-              "keterangan": ""
+              "nama": "HMMG Corner"
             },
             {
-              "nama": "Migastore",
-              "keterangan": ""
+              "nama": "Migastore"
             },
             {
-              "nama": "HMMG Station",
-              "keterangan": ""
+              "nama": "HMMG Station"
             }
           ]
         },
@@ -985,12 +939,10 @@
           ],
           "proker": [
             {
-              "nama": "HMMG Apparel",
-              "keterangan": ""
+              "nama": "HMMG Apparel"
             },
             {
-              "nama": "HMMG Store",
-              "keterangan": ""
+              "nama": "HMMG Store"
             }
           ]
         }
