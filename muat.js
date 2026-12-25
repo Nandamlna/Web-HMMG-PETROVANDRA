@@ -1,5 +1,6 @@
 /* Memuat data/*.json (disunting lewat Pages CMS atau GitHub), lalu menjalankan situs. Butuh server: tidak jalan bila index.html dibuka langsung dari folder. */
 (async () => {
+  const versi = new URL(document.currentScript.src).search;
   const ambil = async n => {
     try { const r = await fetch(`data/${n}.json`, { cache: 'no-cache' }); if (!r.ok) throw r.status; return await r.json(); }
     catch (e) { throw `data/${n}.json (${e.message || e})`; }
@@ -38,5 +39,5 @@
     document.getElementById('isi').innerHTML = '<p class="w" style="padding-block:80px" role="alert"></p>';
     document.querySelector('#isi p').textContent = `Data situs gagal dimuat: ${e}. Periksa perubahan terakhir pada berkas itu.`; return;
   }
-  ['app.js', 'tetes.js'].forEach(src => document.body.append(Object.assign(document.createElement('script'), { src, async: false })));
+  ['app.js', 'tetes.js'].forEach(src => document.body.append(Object.assign(document.createElement('script'), { src: src + versi, async: false })));
 })();
