@@ -1,5 +1,6 @@
 # Situs HMMG Petrovandra
 
+Web ini dibuat dengan VibeCoder (Claude, & Gemini)
 Situs statis tanpa proses build. Isi situs ada di `data/`, foto di `img/`, dan formulir isiannya diatur di `.pages.yml`.
 
 ## Memasang situs (sekali saja)
