@@ -239,6 +239,9 @@ content:
       label: Foto lewat link Drive
       type: string
       description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+    - name: fotoAtur
+      type: string
+      hidden: true
     label: Ketua Himpunan
   - name: kesekjenan
     label: Kesekjenan
@@ -262,6 +265,9 @@ content:
         label: Foto lewat link Drive
         type: string
         description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+      - name: fotoAtur
+        type: string
+        hidden: true
       label: Sekretaris Jenderal
     - name: inti
       type: object
@@ -281,6 +287,9 @@ content:
         label: Foto lewat link Drive
         type: string
         description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+      - name: fotoAtur
+        type: string
+        hidden: true
       - name: jabatan
         label: Jabatan
         type: string
@@ -294,6 +303,9 @@ content:
       label: Foto bersama lewat link Drive
       type: string
       description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+    - name: fotoBersamaAtur
+      type: string
+      hidden: true
     - name: fotoSekben
       label: Foto bersama Sekben
       type: image
@@ -301,6 +313,9 @@ content:
       label: Foto bersama Sekben lewat link Drive
       type: string
       description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+    - name: fotoSekbenAtur
+      type: string
+      hidden: true
     - name: proker
       label: Program kerja
       type: object
@@ -342,6 +357,9 @@ content:
       label: Foto bersama lewat link Drive
       type: string
       description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+    - name: fotoBersamaAtur
+      type: string
+      hidden: true
     - name: kepala
       type: object
       fields:
@@ -360,6 +378,9 @@ content:
         label: Foto lewat link Drive
         type: string
         description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+      - name: fotoAtur
+        type: string
+        hidden: true
       label: Kepala departemen
     - name: sekben
       type: object
@@ -379,6 +400,9 @@ content:
         label: Foto lewat link Drive
         type: string
         description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+      - name: fotoAtur
+        type: string
+        hidden: true
       label: Sekben
     - name: divisi
       label: Divisi
@@ -400,6 +424,9 @@ content:
         label: Foto bersama lewat link Drive
         type: string
         description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+      - name: fotoBersamaAtur
+        type: string
+        hidden: true
       - name: kepala
         type: object
         fields:
@@ -418,6 +445,9 @@ content:
           label: Foto lewat link Drive
           type: string
           description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+        - name: fotoAtur
+          type: string
+          hidden: true
         label: Kepala divisi
       - name: staff
         label: Staff
@@ -471,6 +501,9 @@ content:
     label: Foto bersama lewat link Drive
     type: string
     description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+  - name: fotoBersamaAtur
+    type: string
+    hidden: true
   - name: fotoJudul
     label: Judul foto bersama
     type: string
@@ -492,6 +525,9 @@ content:
       label: Foto lewat link Drive
       type: string
       description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+    - name: fotoAtur
+      type: string
+      hidden: true
     - name: jabatan
       label: Jabatan
       type: string
@@ -524,6 +560,9 @@ content:
         label: Foto lewat link Drive
         type: string
         description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+      - name: fotoAtur
+        type: string
+        hidden: true
       - name: jabatan
         label: Jabatan
         type: string
@@ -582,6 +621,9 @@ content:
     label: Foto bersama lewat link Drive
     type: string
     description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+  - name: fotoBersamaAtur
+    type: string
+    hidden: true
   - name: fotoJudul
     label: Judul foto bersama
     type: string
@@ -603,6 +645,9 @@ content:
       label: Foto lewat link Drive
       type: string
       description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+    - name: fotoAtur
+      type: string
+      hidden: true
     - name: jabatan
       label: Jabatan
       type: string
@@ -635,6 +680,9 @@ content:
         label: Foto lewat link Drive
         type: string
         description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+      - name: fotoAtur
+        type: string
+        hidden: true
       - name: jabatan
         label: Jabatan
         type: string

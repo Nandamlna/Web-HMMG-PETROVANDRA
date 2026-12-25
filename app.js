@@ -29,9 +29,11 @@ BPH.departemen.forEach(d => {
 
 /* ---------- Struktur ---------- */
 const st = { lem: 'BPH', mode: 'tree', unit: 'kesekjenan', q: '' };
-const foto = ([nama, , f]) => f ? `<img src="${esc(f)}" width="178" height="242" loading="lazy" alt="Foto ${esc(nama)}">` : `<div class="no" aria-hidden="true">${esc((nama || '?')[0])}</div>`;
+// Letak foto dari panel admin: "x y perbesaran". Titik tumpu sama dengan posisi, jadi foto tidak pernah lepas dari bingkainya.
+const letak = a => { const [x, y, z] = String(a || '').split(' ').map(Number); return z >= 1 ? ` style="object-position:${x}% ${y}%;transform-origin:${x}% ${y}%;scale:${z}"` : ''; };
+const foto = ([nama, , f, , a]) => f ? `<span class="bk"><img src="${esc(f)}" width="178" height="242" loading="lazy" alt="Foto ${esc(nama)}"${letak(a)}></span>` : `<div class="no" aria-hidden="true">${esc((nama || '?')[0])}</div>`;
 const orang = (p, jab) => `<div class="p">${foto(p)}<h4>${esc(p[0])}</h4><p>${esc(jab)}</p><p class="mute num">NIM ${p[1]}</p></div>`;
-const grup = (f, judul) => !f ? '' : `<figure><img src="${esc(f)}" width="878" height="339" loading="lazy" alt="Foto Bersama ${esc(judul)}"><figcaption>Foto Bersama ${esc(judul)}</figcaption></figure>`;
+const grup = (f, judul, a) => !f ? '' : `<figure><span class="bk${letak(a) && ' pas'}"><img src="${esc(f)}" width="878" height="339" loading="lazy" alt="Foto Bersama ${esc(judul)}"${letak(a)}></span><figcaption>Foto Bersama ${esc(judul)}</figcaption></figure>`;
 const daftar = (arr, ket) => `<ul class="st">${arr.map(s => `<li><span>${esc(s.nama)}</span><span class="mute num">${s.nim}</span>${ket(s) ? `<small>${esc(ket(s))}</small>` : ''}</li>`).join('')}</ul>`;
 const puncak = (p, jab) => `<div class="ketua">${foto(p)}<div><p>${esc(jab)}</p><h3>${esc(p[0])}</h3><p class="mute num">NIM ${p[1]}</p></div></div>`;
 
@@ -62,15 +64,15 @@ function bagianKesekjenan() {
   <div class="cols" style="--n:${k.inti.length}">${k.inti.map(p => orang(p, p[3])).join('')}</div>
   <div class="skb"><h3>${esc(KS.judulSekben)}</h3><p class="mute">${esc(KS.keteranganSekben)}</p>
   ${daftar(BPH.departemen.map(d => ({ nama: d.sekben[0], nim: d.sekben[1], d })), s => jabSekben(s.d))}</div>
-  ${proker(k.proker.map(x => [x.kelompok, x.daftar]))}${album([k.foto, KS.menu], [k.fotoSekben, KS.fotoSekben])}`;
+  ${proker(k.proker.map(x => [x.kelompok, x.daftar]))}${album([k.foto, KS.menu, k.atur], [k.fotoSekben, KS.fotoSekben, k.aturSekben])}`;
 }
 const bagianDept = d => `<h2>${esc(d.nama)}</h2>
   ${puncak(d.kepala, `${J.kepalaDepartemen} ${d.singkat}`)}
   <div class="cols" style="--n:${1 + d.divisi.length}">${kolom(J.kolomSekben, d.sekben, jabSekben(d))}${d.divisi.map(v => kolom(v.nama, v.kepala, `${J.kepalaDivisi} ${v.singkat}`, daftar(v.staff, s => s.ahli ? J.staffAhli : ''))).join('')}</div>
-  ${proker(d.divisi.map(v => [v.nama, v.proker]))}${album([d.foto, `Departemen ${d.nama}`], ...d.divisi.map(v => [v.foto, v.nama]))}`;
+  ${proker(d.divisi.map(v => [v.nama, v.proker]))}${album([d.foto, `Departemen ${d.nama}`, d.atur], ...d.divisi.map(v => [v.foto, v.nama, v.atur]))}`;
 const bagianKomisi = l => puncak(l.ketua, l.label) +
   `<div class="cols" style="--n:${l.komisi.length}">${l.komisi.map(c => kolom(c.nama, c.kepala, c.kepala[3], daftar(c.staff, () => c.peran))).join('')}</div>
-  ${proker([['', l.proker]])}${album([l.foto, l.fotoJudul])}`;
+  ${proker([['', l.proker]])}${album([l.foto, l.fotoJudul, l.atur])}`;
 
 // Ikon menu unit menurut id-nya; unit baru atau yang berganti nama memakai tetes minyak.
 const IKON = {
@@ -152,7 +154,7 @@ $('ev').onclick = e => {
 };
 $('dlg').onclose = () => $('dlgi').innerHTML = '';   // menghentikan video yang masih berputar
 $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
-$('pita').innerHTML = [['kesekjenan', KS.menu, BPH.kesekjenan.foto], ...BPH.departemen.map(d => [d.id, 'Departemen ' + d.nama, d.foto])].filter(x => x[2]).map(([id, n, f]) => `<a href="#structure" data-unit="${id}"><span class="im"><img src="${esc(f)}" width="878" height="339" loading="lazy" alt="Foto Bersama ${esc(n)}"></span><span>Foto Bersama ${esc(n)}</span></a>`).join('');
+$('pita').innerHTML = [['kesekjenan', KS.menu, BPH.kesekjenan.foto, BPH.kesekjenan.atur], ...BPH.departemen.map(d => [d.id, 'Departemen ' + d.nama, d.foto, d.atur])].filter(x => x[2]).map(([id, n, f, a]) => `<a href="#structure" data-unit="${id}"><span class="im"><img src="${esc(f)}" width="878" height="339" loading="lazy" alt="Foto Bersama ${esc(n)}"${letak(a)}></span><span>Foto Bersama ${esc(n)}</span></a>`).join('');
 $('pita').onclick = e => { const a = e.target.closest('a'); if (a) { Object.assign(st, { lem: 'BPH', mode: 'tree', unit: a.dataset.unit, q: '' }); $('cari').value = ''; gambarStruktur(); } };
 document.querySelectorAll('[data-geser]').forEach(b => b.onclick = () => $('pita').scrollBy({ left: b.dataset.geser * ($('pita').firstElementChild.offsetWidth + 16), behavior: 'smooth' }));
 $('dekat').innerHTML = depan.length ? depan.slice(0, 3).map(a => `<p><b>${esc(a.judul)}</b>, ${tgl(a.tanggal)}, ${esc(a.tempat)}</p>`).join('') : '<p>Tidak ada agenda terdekat yang dijadwalkan</p>';
@@ -203,9 +205,9 @@ $('menu').onclick = () => $('menu').setAttribute('aria-expanded', $('nav').class
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('nav').classList.contains('open')) { tutupMenu(); $('menu').focus(); } });
 $('skip').onclick = e => { e.preventDefault(); halaman.find(x => !x.hidden).querySelector('h1').focus(); };
 addEventListener('hashchange', rute);
-// Lima ketukan cepat pada logo kaki halaman membuka penyunting. Hanya jalan pintas: pengamannya login dan undangan di Pages CMS.
+// Lima ketukan cepat pada logo kaki halaman membuka panel admin. Hanya jalan pintas: pengamannya kunci admin yang diperiksa GitHub.
 let ketuk = [];
-document.querySelector('footer .b img').onclick = () => { const t = Date.now(); ketuk = [...ketuk.filter(x => t - x < 2500), t]; if (ketuk.length > 4) { ketuk = []; open('https://app.pagescms.org/', '_blank', 'noopener'); } };
+document.querySelector('footer .b img').onclick = () => { const t = Date.now(); ketuk = [...ketuk.filter(x => t - x < 2500), t]; if (ketuk.length > 4) { ketuk = []; import('./panel.js').then(m => m.buka()).catch(() => open('https://app.pagescms.org/', '_blank', 'noopener')); } };
 const jam = () => $('jam').textContent = 'WIB ' + new Date().toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' });
 jam(); setInterval(jam, 1000);
 gambarStruktur(); gambarArsip(); gambarAgenda(); gambarHof(); rute(true); pantau();

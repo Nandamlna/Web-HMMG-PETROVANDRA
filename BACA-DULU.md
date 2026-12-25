@@ -49,3 +49,11 @@ Lakukan setelah versi baru diperiksa di alamat github.io.
 - Salah menyimpan? Buka riwayat berkasnya di GitHub (**History**), lalu kembalikan versi sebelumnya.
 - `index.html` tidak bisa dibuka langsung dari folder. Untuk mencoba di komputer: `python -m http.server`, lalu buka http://localhost:8000.
 - Repositori publik berarti seluruh isinya terbaca siapa pun. Jangan menyimpan nomor pribadi atau kata sandi di sini.
+
+## Panel atur foto
+
+Ketuk logo di kaki halaman lima kali, masukkan kunci admin, lalu pilih foto, tempel link Drive, geser, dan simpan. Panel ini mengurus foto struktural; nama, jabatan, dan isian lain lewat Pages CMS.
+
+Kunci admin adalah *fine-grained personal access token* GitHub milik pemilik repositori: **Only select repositories** (repositori ini saja) dengan izin **Contents: Read and write**, tanpa izin lain. Buat satu kunci per admin supaya bisa dicabut satu per satu, dan jangan pernah menaruh kunci di berkas repositori.
+
+Bila repositori dipindahkan ke akun atau organisasi lain, ganti `REPO` di baris atas `panel.js`, lalu buat kunci baru.

@@ -12,15 +12,16 @@
     // shortcut: alamat thumbnail Drive tidak didokumentasikan Google; bila berhenti berfungsi, unggah fotonya lewat formulir.
     const gambar = u => drive(u) ? `https://drive.google.com/thumbnail?id=${drive(u)}&sz=w1600` : /^https:\/\/(?!drive\.|docs\.)/.test(u || '') ? u : '';
     const video = u => { const y = (u || '').match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/); return drive(u) ? `https://drive.google.com/file/d/${drive(u)}/preview` : y ? `https://www.youtube-nocookie.com/embed/${y[1]}` : ''; };
-    const F = (o, k) => gambar(o[k + 'Link']) || g(o[k]), P = (p = {}) => [p.nama, p.nim, F(p, 'foto'), p.jabatan];
-    const lembaga = l => ({ ...l, foto: F(l, 'fotoBersama'), ketua: P(l.ketua), komisi: (l.komisi || []).map(c => ({ ...c, kepala: P(c.kepala), staff: c.staff || [] })) });
+    const F = (o, k) => gambar(o[k + 'Link']) || g(o[k]), P = (p = {}) => [p.nama, p.nim, F(p, 'foto'), p.jabatan, p.fotoAtur];
+    const lembaga = l => ({ ...l, foto: F(l, 'fotoBersama'), atur: l.fotoBersamaAtur, ketua: P(l.ketua), komisi: (l.komisi || []).map(c => ({ ...c, kepala: P(c.kepala), staff: c.staff || [] })) });
     const k = bph.kesekjenan;
     Object.assign(window, {
+      GAMBAR: gambar,
       BPH: {
         ketua: P(bph.ketua),
-        kesekjenan: { sekjen: P(k.sekjen), inti: (k.inti || []).map(P), foto: F(k, 'fotoBersama'), fotoSekben: F(k, 'fotoSekben'), proker: k.proker || [] },
-        departemen: (bph.departemen || []).map(d => ({ ...d, id: d.singkat.toLowerCase().replace(/[^a-z0-9]+/g, '-'), foto: F(d, 'fotoBersama'), kepala: P(d.kepala), sekben: P(d.sekben),
-          divisi: (d.divisi || []).map(v => ({ ...v, foto: F(v, 'fotoBersama'), kepala: P(v.kepala), staff: v.staff || [] })) })),
+        kesekjenan: { sekjen: P(k.sekjen), inti: (k.inti || []).map(P), foto: F(k, 'fotoBersama'), atur: k.fotoBersamaAtur, fotoSekben: F(k, 'fotoSekben'), aturSekben: k.fotoSekbenAtur, proker: k.proker || [] },
+        departemen: (bph.departemen || []).map(d => ({ ...d, id: d.singkat.toLowerCase().replace(/[^a-z0-9]+/g, '-'), foto: F(d, 'fotoBersama'), atur: d.fotoBersamaAtur, kepala: P(d.kepala), sekben: P(d.sekben),
+          divisi: (d.divisi || []).map(v => ({ ...v, foto: F(v, 'fotoBersama'), atur: v.fotoBersamaAtur, kepala: P(v.kepala), staff: v.staff || [] })) })),
       },
       LEMBAGA: { BPH: { judul: bph.judul, teks: bph.teks }, DPH: lembaga(dph), KESENATORAN: lembaga(sen) },
       REKOR: rekor.map(r => [r.nama, r.nim, r.angkatan, r.kategori, r.prestasi, r.penyelenggara, F(r, 'foto')]),
