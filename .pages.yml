@@ -1,0 +1,1001 @@
+
+media:
+  input: img
+  output: /img
+content:
+- name: situs
+  label: Identitas & Beranda (logo, kabinet, visi, video)
+  type: file
+  path: data/situs.json
+  fields:
+  - name: nama
+    label: Nama himpunan
+    type: string
+    required: true
+  - name: kepanjangan
+    label: Kepanjangan nama
+    type: string
+  - name: kabinet
+    label: Nama kabinet
+    type: string
+    required: true
+  - name: pengantar
+    label: Kalimat pengantar beranda
+    type: text
+  - name: logo
+    label: Logo
+    type: image
+  - name: logoLink
+    label: Logo lewat link Drive
+    type: string
+    description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+  - name: judulTab
+    label: Judul di tab browser
+    type: string
+  - name: hakCipta
+    label: Teks hak cipta di kaki halaman
+    type: string
+  - name: visi
+    label: Visi
+    type: object
+    fields:
+    - name: judul
+      label: Judul
+      type: string
+    - name: subjudul
+      label: Subjudul
+      type: string
+    - name: teks
+      label: Isi visi
+      type: text
+    - name: arah
+      label: Baris penutup
+      type: string
+  - name: misi
+    label: Misi
+    type: object
+    fields:
+    - name: judul
+      label: Judul
+      type: string
+    - name: subjudul
+      label: Subjudul
+      type: string
+    - name: pilar
+      label: Pilar
+      type: object
+      list: true
+      fields:
+      - name: label
+        label: Label
+        type: string
+      - name: nama
+        label: Nama pilar
+        type: string
+        required: true
+      - name: teks
+        label: Isi
+        type: text
+  - name: judulVideo
+    label: Judul bagian video
+    type: string
+  - name: video
+    label: Video di beranda
+    type: object
+    list: true
+    fields:
+    - name: judul
+      label: Judul video
+      type: string
+      required: true
+    - name: link
+      label: Link Google Drive atau YouTube
+      type: string
+      required: true
+      pattern: ^https://.+
+    - name: keterangan
+      label: Keterangan
+      type: text
+- name: agenda
+  label: Agenda & Kegiatan
+  type: file
+  path: data/agenda.json
+  list: true
+  fields:
+  - name: judul
+    label: Judul
+    type: string
+    required: true
+  - name: tanggal
+    label: Tanggal
+    type: date
+    required: true
+  - name: tempat
+    label: Tempat
+    type: string
+    required: true
+  - name: teks
+    label: Keterangan
+    type: text
+    required: true
+  - name: foto
+    label: Foto dokumentasi
+    type: image
+    list: true
+  - name: fotoLink
+    label: Foto lewat link Drive
+    type: string
+    list: true
+    description: Satu tautan per foto, bukan tautan folder.
+  - name: videoLink
+    label: Video lewat link Drive atau YouTube
+    type: string
+    list: true
+    description: Satu tautan per video. Untuk Drive, atur aksesnya ke siapa saja yang memiliki link.
+- name: rekor
+  label: Hall of Fame
+  type: file
+  path: data/rekor.json
+  list: true
+  fields:
+  - name: nama
+    label: Nama
+    type: string
+    required: true
+  - name: nim
+    label: NIM
+    type: string
+    required: true
+  - name: angkatan
+    label: Angkatan
+    type: number
+    required: true
+  - name: kategori
+    label: Kategori
+    type: select
+    required: true
+    options:
+      values:
+      - value: EL
+        label: El Petrovandra
+      - value: LOMBA
+        label: Prestasi Lomba
+      - value: KETUPLAK
+        label: Ketua Pelaksana
+  - name: prestasi
+    label: Prestasi
+    type: text
+    required: true
+  - name: penyelenggara
+    label: Penyelenggara
+    type: string
+    required: true
+  - name: foto
+    label: Poster apresiasi
+    type: image
+  - name: fotoLink
+    label: Poster apresiasi lewat link Drive
+    type: string
+    description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+- name: arsip
+  label: Arsip Teknis
+  type: file
+  path: data/arsip.json
+  list: true
+  fields:
+  - name: judul
+    label: Judul
+    type: string
+    required: true
+  - name: penulis
+    label: Penulis
+    type: string
+    required: true
+  - name: tipe
+    label: Tipe dokumen
+    type: string
+    required: true
+  - name: tahun
+    label: Tahun terbit
+    type: number
+    required: true
+  - name: kunci
+    label: Kata kunci
+    type: string
+    list: true
+  - name: url
+    label: Tautan dokumen (https)
+    type: string
+    required: true
+    pattern: ^https://.+
+- name: bph
+  label: Pengurus BPH & Program Kerja
+  type: file
+  path: data/bph.json
+  fields:
+  - name: judul
+    label: Judul
+    type: string
+    required: true
+  - name: teks
+    label: Penjelasan
+    type: text
+    required: true
+  - name: ketua
+    type: object
+    fields:
+    - name: nama
+      label: Nama
+      type: string
+      required: true
+    - name: nim
+      label: NIM
+      type: string
+      required: true
+    - name: foto
+      label: Foto (tegak 3 banding 4)
+      type: image
+    - name: fotoLink
+      label: Foto lewat link Drive
+      type: string
+      description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+    label: Ketua Himpunan
+  - name: kesekjenan
+    label: Kesekjenan
+    type: object
+    fields:
+    - name: sekjen
+      type: object
+      fields:
+      - name: nama
+        label: Nama
+        type: string
+        required: true
+      - name: nim
+        label: NIM
+        type: string
+        required: true
+      - name: foto
+        label: Foto (tegak 3 banding 4)
+        type: image
+      - name: fotoLink
+        label: Foto lewat link Drive
+        type: string
+        description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+      label: Sekretaris Jenderal
+    - name: inti
+      type: object
+      fields:
+      - name: nama
+        label: Nama
+        type: string
+        required: true
+      - name: nim
+        label: NIM
+        type: string
+        required: true
+      - name: foto
+        label: Foto (tegak 3 banding 4)
+        type: image
+      - name: fotoLink
+        label: Foto lewat link Drive
+        type: string
+        description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+      - name: jabatan
+        label: Jabatan
+        type: string
+        required: true
+      label: Sekretaris & Bendahara Umum
+      list: true
+    - name: fotoBersama
+      label: Foto bersama
+      type: image
+    - name: fotoBersamaLink
+      label: Foto bersama lewat link Drive
+      type: string
+      description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+    - name: fotoSekben
+      label: Foto bersama Sekben
+      type: image
+    - name: fotoSekbenLink
+      label: Foto bersama Sekben lewat link Drive
+      type: string
+      description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+    - name: proker
+      label: Program kerja
+      type: object
+      list: true
+      fields:
+      - name: kelompok
+        label: Penanggung jawab
+        type: string
+        required: true
+      - name: daftar
+        label: Program
+        type: object
+        list: true
+        fields:
+        - name: nama
+          label: Nama program
+          type: string
+          required: true
+        - name: keterangan
+          label: Keterangan
+          type: text
+  - name: departemen
+    label: Departemen
+    type: object
+    list: true
+    fields:
+    - name: nama
+      label: Nama lengkap departemen
+      type: string
+      required: true
+    - name: singkat
+      label: Nama singkat
+      type: string
+      required: true
+    - name: fotoBersama
+      label: Foto bersama
+      type: image
+    - name: fotoBersamaLink
+      label: Foto bersama lewat link Drive
+      type: string
+      description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+    - name: kepala
+      type: object
+      fields:
+      - name: nama
+        label: Nama
+        type: string
+        required: true
+      - name: nim
+        label: NIM
+        type: string
+        required: true
+      - name: foto
+        label: Foto (tegak 3 banding 4)
+        type: image
+      - name: fotoLink
+        label: Foto lewat link Drive
+        type: string
+        description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+      label: Kepala departemen
+    - name: sekben
+      type: object
+      fields:
+      - name: nama
+        label: Nama
+        type: string
+        required: true
+      - name: nim
+        label: NIM
+        type: string
+        required: true
+      - name: foto
+        label: Foto (tegak 3 banding 4)
+        type: image
+      - name: fotoLink
+        label: Foto lewat link Drive
+        type: string
+        description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+      label: Sekben
+    - name: divisi
+      label: Divisi
+      type: object
+      list: true
+      fields:
+      - name: nama
+        label: Nama lengkap divisi
+        type: string
+        required: true
+      - name: singkat
+        label: Nama singkat
+        type: string
+        required: true
+      - name: fotoBersama
+        label: Foto bersama
+        type: image
+      - name: fotoBersamaLink
+        label: Foto bersama lewat link Drive
+        type: string
+        description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+      - name: kepala
+        type: object
+        fields:
+        - name: nama
+          label: Nama
+          type: string
+          required: true
+        - name: nim
+          label: NIM
+          type: string
+          required: true
+        - name: foto
+          label: Foto (tegak 3 banding 4)
+          type: image
+        - name: fotoLink
+          label: Foto lewat link Drive
+          type: string
+          description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+        label: Kepala divisi
+      - name: staff
+        label: Staff
+        type: object
+        list: true
+        fields:
+        - name: nama
+          label: Nama
+          type: string
+          required: true
+        - name: nim
+          label: NIM
+          type: string
+          required: true
+        - name: ahli
+          label: Staff Ahli
+          type: boolean
+      - name: proker
+        label: Program kerja
+        type: object
+        list: true
+        fields:
+        - name: nama
+          label: Nama program
+          type: string
+          required: true
+        - name: keterangan
+          label: Keterangan
+          type: text
+- name: dph
+  label: Pengurus DPH
+  type: file
+  path: data/dph.json
+  fields:
+  - name: judul
+    label: Judul
+    type: string
+    required: true
+  - name: teks
+    label: Penjelasan
+    type: text
+    required: true
+  - name: label
+    label: Sebutan ketua di bagan
+    type: string
+    required: true
+  - name: fotoBersama
+    label: Foto bersama
+    type: image
+  - name: fotoBersamaLink
+    label: Foto bersama lewat link Drive
+    type: string
+    description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+  - name: fotoJudul
+    label: Judul foto bersama
+    type: string
+  - name: ketua
+    type: object
+    fields:
+    - name: nama
+      label: Nama
+      type: string
+      required: true
+    - name: nim
+      label: NIM
+      type: string
+      required: true
+    - name: foto
+      label: Foto (tegak 3 banding 4)
+      type: image
+    - name: fotoLink
+      label: Foto lewat link Drive
+      type: string
+      description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+    - name: jabatan
+      label: Jabatan
+      type: string
+      required: true
+    label: Ketua
+  - name: komisi
+    label: Komisi
+    type: object
+    list: true
+    fields:
+    - name: nama
+      label: Nama komisi
+      type: string
+      required: true
+    - name: kepala
+      type: object
+      fields:
+      - name: nama
+        label: Nama
+        type: string
+        required: true
+      - name: nim
+        label: NIM
+        type: string
+        required: true
+      - name: foto
+        label: Foto (tegak 3 banding 4)
+        type: image
+      - name: fotoLink
+        label: Foto lewat link Drive
+        type: string
+        description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+      - name: jabatan
+        label: Jabatan
+        type: string
+        required: true
+      label: Kepala komisi
+    - name: peran
+      label: Sebutan staff
+      type: string
+      required: true
+    - name: staff
+      label: Staff
+      type: object
+      list: true
+      fields:
+      - name: nama
+        label: Nama
+        type: string
+        required: true
+      - name: nim
+        label: NIM
+        type: string
+        required: true
+  - name: proker
+    label: Program kerja
+    type: object
+    list: true
+    fields:
+    - name: nama
+      label: Nama program
+      type: string
+      required: true
+    - name: keterangan
+      label: Keterangan
+      type: text
+- name: kesenatoran
+  label: Pengurus KESENATORAN
+  type: file
+  path: data/kesenatoran.json
+  fields:
+  - name: judul
+    label: Judul
+    type: string
+    required: true
+  - name: teks
+    label: Penjelasan
+    type: text
+    required: true
+  - name: label
+    label: Sebutan ketua di bagan
+    type: string
+    required: true
+  - name: fotoBersama
+    label: Foto bersama
+    type: image
+  - name: fotoBersamaLink
+    label: Foto bersama lewat link Drive
+    type: string
+    description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+  - name: fotoJudul
+    label: Judul foto bersama
+    type: string
+  - name: ketua
+    type: object
+    fields:
+    - name: nama
+      label: Nama
+      type: string
+      required: true
+    - name: nim
+      label: NIM
+      type: string
+      required: true
+    - name: foto
+      label: Foto (tegak 3 banding 4)
+      type: image
+    - name: fotoLink
+      label: Foto lewat link Drive
+      type: string
+      description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+    - name: jabatan
+      label: Jabatan
+      type: string
+      required: true
+    label: Ketua
+  - name: komisi
+    label: Komisi
+    type: object
+    list: true
+    fields:
+    - name: nama
+      label: Nama komisi
+      type: string
+      required: true
+    - name: kepala
+      type: object
+      fields:
+      - name: nama
+        label: Nama
+        type: string
+        required: true
+      - name: nim
+        label: NIM
+        type: string
+        required: true
+      - name: foto
+        label: Foto (tegak 3 banding 4)
+        type: image
+      - name: fotoLink
+        label: Foto lewat link Drive
+        type: string
+        description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+      - name: jabatan
+        label: Jabatan
+        type: string
+        required: true
+      label: Kepala komisi
+    - name: peran
+      label: Sebutan staff
+      type: string
+      required: true
+    - name: staff
+      label: Staff
+      type: object
+      list: true
+      fields:
+      - name: nama
+        label: Nama
+        type: string
+        required: true
+      - name: nim
+        label: NIM
+        type: string
+        required: true
+  - name: proker
+    label: Program kerja
+    type: object
+    list: true
+    fields:
+    - name: nama
+      label: Nama program
+      type: string
+      required: true
+    - name: keterangan
+      label: Keterangan
+      type: text
+- name: kontak
+  label: Hubungi Kami (email, nomor, media sosial)
+  type: file
+  path: data/kontak.json
+  fields:
+  - name: email
+    label: Email
+    type: object
+    fields:
+    - name: judul
+      label: Judul
+      type: string
+    - name: teks
+      label: Penjelasan
+      type: text
+    - name: alamat
+      label: Alamat email
+      type: string
+      required: true
+  - name: narahubung
+    label: Narahubung
+    type: object
+    fields:
+    - name: judul
+      label: Judul
+      type: string
+    - name: teks
+      label: Penjelasan
+      type: text
+    - name: daftar
+      label: Daftar nomor
+      type: object
+      list: true
+      fields:
+      - name: nama
+        label: Nama
+        type: string
+        required: true
+      - name: nomor
+        label: Nomor telepon
+        type: string
+        required: true
+  - name: sosial
+    label: Media sosial
+    type: object
+    fields:
+    - name: judul
+      label: Judul
+      type: string
+    - name: teks
+      label: Penjelasan
+      type: text
+    - name: daftar
+      label: Daftar akun
+      type: object
+      list: true
+      fields:
+      - name: nama
+        label: Nama media sosial
+        type: string
+        required: true
+      - name: akun
+        label: Nama akun
+        type: string
+      - name: tautan
+        label: Tautan
+        type: string
+        required: true
+        pattern: ^https://.+
+      - name: keterangan
+        label: Keterangan
+        type: text
+- name: tulisan
+  label: Tulisan Lain (menu, judul halaman, sebutan jabatan)
+  type: file
+  path: data/tulisan.json
+  fields:
+  - name: menu
+    label: Nama menu
+    type: object
+    fields:
+    - name: home
+      label: Beranda
+      type: object
+      fields:
+      - name: nama
+        label: Nama menu
+        type: string
+        required: true
+      - name: keterangan
+        label: Keterangan di kaki halaman
+        type: string
+    - name: structure
+      label: Struktur Organisasi
+      type: object
+      fields:
+      - name: nama
+        label: Nama menu
+        type: string
+        required: true
+      - name: keterangan
+        label: Keterangan di kaki halaman
+        type: string
+    - name: archives
+      label: Arsip Teknis
+      type: object
+      fields:
+      - name: nama
+        label: Nama menu
+        type: string
+        required: true
+      - name: keterangan
+        label: Keterangan di kaki halaman
+        type: string
+    - name: events
+      label: Agenda & Kegiatan
+      type: object
+      fields:
+      - name: nama
+        label: Nama menu
+        type: string
+        required: true
+      - name: keterangan
+        label: Keterangan di kaki halaman
+        type: string
+    - name: halloffame
+      label: Hall of Fame
+      type: object
+      fields:
+      - name: nama
+        label: Nama menu
+        type: string
+        required: true
+      - name: keterangan
+        label: Keterangan di kaki halaman
+        type: string
+    - name: contact
+      label: Hubungi Kami
+      type: object
+      fields:
+      - name: nama
+        label: Nama menu
+        type: string
+        required: true
+      - name: keterangan
+        label: Keterangan di kaki halaman
+        type: string
+  - name: halaman
+    label: Judul halaman
+    type: object
+    fields:
+    - name: structure
+      label: Struktur Organisasi
+      type: object
+      fields:
+      - name: judul
+        label: Judul
+        type: string
+        required: true
+      - name: keterangan
+        label: Keterangan
+        type: text
+    - name: archives
+      label: Arsip Teknis
+      type: object
+      fields:
+      - name: judul
+        label: Judul
+        type: string
+        required: true
+      - name: keterangan
+        label: Keterangan
+        type: text
+    - name: events
+      label: Agenda & Kegiatan
+      type: object
+      fields:
+      - name: judul
+        label: Judul
+        type: string
+        required: true
+      - name: keterangan
+        label: Keterangan
+        type: text
+    - name: halloffame
+      label: Hall of Fame
+      type: object
+      fields:
+      - name: judul
+        label: Judul
+        type: string
+        required: true
+      - name: keterangan
+        label: Keterangan
+        type: text
+    - name: contact
+      label: Hubungi Kami
+      type: object
+      fields:
+      - name: judul
+        label: Judul
+        type: string
+        required: true
+      - name: keterangan
+        label: Keterangan
+        type: text
+  - name: beranda
+    label: Tulisan di beranda
+    type: object
+    fields:
+    - name: tombolArsip
+      label: Tombol pertama
+      type: string
+    - name: tombolStruktur
+      label: Tombol kedua
+      type: string
+    - name: judulFoto
+      label: Judul bagian foto
+      type: string
+    - name: judulKegiatan
+      label: Judul kegiatan terdekat
+      type: string
+    - name: tombolAgenda
+      label: Tombol agenda
+      type: string
+  - name: jabatan
+    label: Sebutan jabatan
+    type: object
+    fields:
+    - name: ketua
+      label: Ketua Himpunan
+      type: string
+      required: true
+    - name: sekjen
+      label: Sekertaris Jendral
+      type: string
+      required: true
+    - name: kepalaDepartemen
+      label: Kepala Departemen
+      type: string
+      required: true
+    - name: sekben
+      label: Sekertaris dan Bendahara Departemen
+      type: string
+      required: true
+    - name: kolomSekben
+      label: Sekben
+      type: string
+      required: true
+    - name: kepalaDivisi
+      label: Kepala Divisi
+      type: string
+      required: true
+    - name: staffAhli
+      label: Staff Ahli
+      type: string
+      required: true
+  - name: kesekjenan
+    label: Tulisan Kesekjenan
+    type: object
+    fields:
+    - name: menu
+      label: Nama di menu
+      type: string
+      required: true
+    - name: judul
+      label: Judul
+      type: string
+    - name: judulSekben
+      label: Judul bagian Sekben
+      type: string
+    - name: keteranganSekben
+      label: Keterangan Sekben
+      type: string
+    - name: fotoSekben
+      label: Judul foto Sekben
+      type: string
+  - name: statistik
+    label: 'Kotak angka di beranda (urutan: pengurus, arsip, agenda, hall of fame)'
+    type: object
+    list:
+      min: 4
+      max: 4
+    fields:
+    - name: nama
+      label: Nama
+      type: string
+    - name: keterangan
+      label: Keterangan
+      type: string
+  - name: kategori
+    label: Kategori Hall of Fame
+    type: object
+    fields:
+    - name: EL
+      label: El Petrovandra
+      type: object
+      fields:
+      - name: tombol
+        label: Tulisan tombol
+        type: string
+        required: true
+      - name: nama
+        label: Tulisan di kartu
+        type: string
+        required: true
+    - name: LOMBA
+      label: Prestasi lomba
+      type: object
+      fields:
+      - name: tombol
+        label: Tulisan tombol
+        type: string
+        required: true
+      - name: nama
+        label: Tulisan di kartu
+        type: string
+        required: true
+    - name: KETUPLAK
+      label: Ketua pelaksana
+      type: object
+      fields:
+      - name: tombol
+        label: Tulisan tombol
+        type: string
+        required: true
+      - name: nama
+        label: Tulisan di kartu
+        type: string
+        required: true

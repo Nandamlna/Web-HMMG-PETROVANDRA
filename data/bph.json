@@ -1,0 +1,1000 @@
+{
+  "judul": "BADAN PENGURUS HARIAN (BPH)",
+  "teks": "Badan Pengurus Harian adalah pelaksana utama himpunan. Dipimpin Ketua Himpunan bersama Kesekjenan dan seluruh departemen, BPH merencanakan dan menjalankan program kerja, melayani kebutuhan anggota, serta menjalin kerja sama atas nama HMMG PETROVANDRA.",
+  "ketua": {
+    "nama": "Yohan Erlangga",
+    "nim": "123480002",
+    "foto": "/img/p-yohan.jpg"
+  },
+  "kesekjenan": {
+    "sekjen": {
+      "nama": "Alif Fajar Ivano",
+      "nim": "123480047",
+      "foto": "/img/p-alif.jpg"
+    },
+    "inti": [
+      {
+        "nama": "A. Ghibran Al Faqih",
+        "nim": "123480054",
+        "foto": "/img/p-ghibran.jpg",
+        "jabatan": "Sekertaris Umum 1"
+      },
+      {
+        "nama": "Winda Jogita Siregar",
+        "nim": "123480037",
+        "foto": "/img/p-winda.jpg",
+        "jabatan": "Sekertaris Umum 2"
+      },
+      {
+        "nama": "Levania Anggesta",
+        "nim": "123480060",
+        "foto": "/img/p-levania.jpg",
+        "jabatan": "Bendahara Umum 1"
+      },
+      {
+        "nama": "Depa Rouli Nainggolan",
+        "nim": "123480034",
+        "foto": "/img/p-depa.jpg",
+        "jabatan": "Bendahara Umum 2"
+      }
+    ],
+    "fotoBersama": "/img/g-kesekjenan.jpg",
+    "fotoSekben": "/img/g-kesekbenan.jpg",
+    "proker": [
+      {
+        "kelompok": "Ketua Himpunan & Sekretaris Jendral",
+        "daftar": [
+          {
+            "nama": "HMMG OF THE MONTH",
+            "keterangan": "Kegiatan bulanan yang diselenggarakan BPH bersama DPH untuk melakukan tinjauan, evaluasi, dan refleksi terhadap jalannya program kerja serta kinerja anggota BPH HMMG Petrovandra"
+          },
+          {
+            "nama": "ARSIP HMMG",
+            "keterangan": "Draft yang digunakan untuk menghimpun kumpulan materi dan soal perkuliahan pada mata kuliah prodi Rekayasa Minyak dan Gas, dan memperkenalkan himpunan dalam bentuk website"
+          },
+          {
+            "nama": "RIUH HMMG",
+            "keterangan": "Perayaan yang digunakan untuk menyambut maba Rekayasa Minyak dan Gas, serta perayaan yang digunakan untuk mengantarkan dan melantik anggota HMMG menjadi anggota alumni"
+          }
+        ]
+      },
+      {
+        "kelompok": "Sekretaris Umum",
+        "daftar": [
+          {
+            "nama": "Administrasi Umum",
+            "keterangan": "Mengelola surat-menyurat dan mengarsipkan dokumen resmi himpunan."
+          },
+          {
+            "nama": "Konsultasi Administrasi",
+            "keterangan": "Memberikan panduan terkait prosedur administrasi dan persuratan organisasi."
+          }
+        ]
+      },
+      {
+        "kelompok": "Bendahara Umum",
+        "daftar": [
+          {
+            "nama": "Kas Bulanan",
+            "keterangan": "Menghimpun dana rutin untuk mendukung kebutuhan dan kegiatan himpunan."
+          },
+          {
+            "nama": "Dana Kewirausahaan",
+            "keterangan": "Mengelola pemasukan dari kegiatan usaha untuk memperkuat keuangan himpunan."
+          },
+          {
+            "nama": "Pemberian Kasih",
+            "keterangan": "Memberikan bantuan kepada anggota yang mengalami musibah, sakit, atau kedukaan."
+          },
+          {
+            "nama": "Dana Kegiatan",
+            "keterangan": "Mendukung kebutuhan pendanaan untuk perlombaan dan kegiatan himpunan."
+          }
+        ]
+      },
+      {
+        "kelompok": "Kesekbenan",
+        "daftar": [
+          {
+            "nama": "Administrasi Departemen",
+            "keterangan": ""
+          },
+          {
+            "nama": "Dana Kegiatan Departemen",
+            "keterangan": ""
+          }
+        ]
+      }
+    ]
+  },
+  "departemen": [
+    {
+      "nama": "Eksternal",
+      "singkat": "Eksternal",
+      "fotoBersama": "/img/g-eksternal.jpg",
+      "kepala": {
+        "nama": "Talentio Avicena",
+        "nim": "123480010",
+        "foto": "/img/p-talentio.jpg"
+      },
+      "sekben": {
+        "nama": "Callysta Aurina Kania Hatta",
+        "nim": "124480010",
+        "foto": "/img/p-callysta.jpg"
+      },
+      "divisi": [
+        {
+          "nama": "Divisi Ekstra Kampus",
+          "singkat": "Ekstra Kampus",
+          "fotoBersama": "/img/g-ekstra.jpg",
+          "kepala": {
+            "nama": "Rayhan Ramadhan Kesuma",
+            "nim": "123480078",
+            "foto": "/img/p-rayhan.jpg"
+          },
+          "staff": [
+            {
+              "nama": "Muhammad Al Faza Deannova",
+              "nim": "123480028",
+              "ahli": true
+            },
+            {
+              "nama": "Ahda Gusti Aulia",
+              "nim": "124480018",
+              "ahli": false
+            },
+            {
+              "nama": "Denny Lazuardi Ramadhan",
+              "nim": "124480040",
+              "ahli": false
+            },
+            {
+              "nama": "Elsa Simanjuntak",
+              "nim": "124480080",
+              "ahli": false
+            },
+            {
+              "nama": "Faris Muhammad Luthfan",
+              "nim": "124480076",
+              "ahli": false
+            },
+            {
+              "nama": "Haqqi Ourieck Putera",
+              "nim": "124480086",
+              "ahli": false
+            },
+            {
+              "nama": "Muhammad Atilla Dandy Nugroho Putra",
+              "nim": "124480063",
+              "ahli": false
+            },
+            {
+              "nama": "Rahmat Kurniawan",
+              "nim": "124480059",
+              "ahli": false
+            },
+            {
+              "nama": "Thania Russatriani",
+              "nim": "124480053",
+              "ahli": false
+            }
+          ],
+          "proker": [
+            {
+              "nama": "HMMG Connect",
+              "keterangan": ""
+            },
+            {
+              "nama": "HMMG Goes to School",
+              "keterangan": ""
+            },
+            {
+              "nama": "HMMG Peduli",
+              "keterangan": ""
+            }
+          ]
+        },
+        {
+          "nama": "Divisi Intra Kampus",
+          "singkat": "Intra Kampus",
+          "fotoBersama": "/img/g-intra.jpg",
+          "kepala": {
+            "nama": "Siska Anjelina",
+            "nim": "123480072",
+            "foto": "/img/p-siska.jpg"
+          },
+          "staff": [
+            {
+              "nama": "Firjatullah Khairil",
+              "nim": "123480021",
+              "ahli": true
+            },
+            {
+              "nama": "Afriliani",
+              "nim": "124480087",
+              "ahli": false
+            },
+            {
+              "nama": "Audriq Aliffio Athariq",
+              "nim": "124480008",
+              "ahli": false
+            },
+            {
+              "nama": "Aulia Rahman Saleh",
+              "nim": "124480085",
+              "ahli": false
+            },
+            {
+              "nama": "Devany Fauzya Fannisa Putri",
+              "nim": "124480003",
+              "ahli": false
+            },
+            {
+              "nama": "Farhan Maulana Wijaya",
+              "nim": "124480068",
+              "ahli": false
+            },
+            {
+              "nama": "Zsa Zsa Sabrina",
+              "nim": "124480025",
+              "ahli": false
+            }
+          ],
+          "proker": [
+            {
+              "nama": "Ramah Tamah",
+              "keterangan": ""
+            },
+            {
+              "nama": "Delegasi HMMG",
+              "keterangan": ""
+            },
+            {
+              "nama": "HMMG Sigap",
+              "keterangan": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nama": "Internal",
+      "singkat": "Internal",
+      "fotoBersama": "/img/g-internal.jpg",
+      "kepala": {
+        "nama": "Muhammad Raffi Anbiya",
+        "nim": "123480070",
+        "foto": "/img/p-raffi.jpg"
+      },
+      "sekben": {
+        "nama": "Aprilriyantho",
+        "nim": "124480014",
+        "foto": "/img/p-april.jpg"
+      },
+      "divisi": [
+        {
+          "nama": "Divisi Harmonisasi",
+          "singkat": "Harmonisasi",
+          "fotoBersama": "/img/g-harmonisasi.jpg",
+          "kepala": {
+            "nama": "Fajri Fadillah",
+            "nim": "123480011",
+            "foto": "/img/p-fajri.jpg"
+          },
+          "staff": [
+            {
+              "nama": "Nanda Amalia",
+              "nim": "123480017",
+              "ahli": true
+            },
+            {
+              "nama": "Diya Ayuni Hajelita",
+              "nim": "123480039",
+              "ahli": true
+            },
+            {
+              "nama": "Muhammad Jusuf Ilham",
+              "nim": "123480042",
+              "ahli": true
+            },
+            {
+              "nama": "Dian Esrawati Hutasoit",
+              "nim": "123480019",
+              "ahli": true
+            },
+            {
+              "nama": "Eky Redriani Putri",
+              "nim": "124480021",
+              "ahli": false
+            },
+            {
+              "nama": "Febri Handoyono Siregar",
+              "nim": "124480029",
+              "ahli": false
+            },
+            {
+              "nama": "Khaliq Surya Pratama",
+              "nim": "124480057",
+              "ahli": false
+            },
+            {
+              "nama": "Lavynna Layla Syahira",
+              "nim": "124480054",
+              "ahli": false
+            },
+            {
+              "nama": "Nouval Yasya Zulkarnain",
+              "nim": "124480007",
+              "ahli": false
+            },
+            {
+              "nama": "Zahra Dewa Chaniago",
+              "nim": "124480023",
+              "ahli": false
+            }
+          ],
+          "proker": [
+            {
+              "nama": "Dies Natalis Program Studi dan Himpunan Rekayasa Minyak dan Gas",
+              "keterangan": ""
+            },
+            {
+              "nama": "Riuh HMMG",
+              "keterangan": ""
+            },
+            {
+              "nama": "First Gathering",
+              "keterangan": ""
+            },
+            {
+              "nama": "First Meet",
+              "keterangan": ""
+            },
+            {
+              "nama": "Ngobar with HMMG",
+              "keterangan": ""
+            }
+          ]
+        },
+        {
+          "nama": "Divisi Kerohanian",
+          "singkat": "Kerohanian",
+          "fotoBersama": "/img/g-kerohanian.jpg",
+          "kepala": {
+            "nama": "Raafi Agus Pratama",
+            "nim": "123480058",
+            "foto": "/img/p-raafi.jpg"
+          },
+          "staff": [
+            {
+              "nama": "Tonggam Oshiarihard Simamora",
+              "nim": "123480079",
+              "ahli": true
+            },
+            {
+              "nama": "David Trimei Tarigan",
+              "nim": "123480065",
+              "ahli": true
+            },
+            {
+              "nama": "Five Viana Melarudin",
+              "nim": "124480024",
+              "ahli": false
+            },
+            {
+              "nama": "Irsyad Ahmad Faruqi Yy",
+              "nim": "124480091",
+              "ahli": false
+            },
+            {
+              "nama": "Muhammad Jihad Fauzil Adhim",
+              "nim": "124480072",
+              "ahli": false
+            },
+            {
+              "nama": "Risky Michael Tanjung",
+              "nim": "124480064",
+              "ahli": false
+            },
+            {
+              "nama": "Ryan Haidar Rahman",
+              "nim": "124480070",
+              "ahli": false
+            },
+            {
+              "nama": "Verdy Manalu",
+              "nim": "124480019",
+              "ahli": false
+            }
+          ],
+          "proker": [
+            {
+              "nama": "Doa Bersama",
+              "keterangan": ""
+            },
+            {
+              "nama": "Ibadah Rutin",
+              "keterangan": ""
+            },
+            {
+              "nama": "Bukber",
+              "keterangan": ""
+            },
+            {
+              "nama": "Ngabers (Ngaji Bersama)",
+              "keterangan": ""
+            },
+            {
+              "nama": "Natal",
+              "keterangan": ""
+            },
+            {
+              "nama": "Drilling Wisdom (Quotes)",
+              "keterangan": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nama": "MEDKOMINFO (Media Komunikasi dan Informasi)",
+      "singkat": "Medkominfo",
+      "fotoBersama": "/img/g-medkominfo.jpg",
+      "kepala": {
+        "nama": "Nanda Maulana Yusuf",
+        "nim": "123480016",
+        "foto": "/img/p-nanda.jpg"
+      },
+      "sekben": {
+        "nama": "Maesya Ayu Rasheesa",
+        "nim": "124480017",
+        "foto": "/img/p-maesya.jpg"
+      },
+      "divisi": [
+        {
+          "nama": "Divisi Desain",
+          "singkat": "Desain",
+          "fotoBersama": "/img/g-desain.jpg",
+          "kepala": {
+            "nama": "Arifin Ilham Isyaqi",
+            "nim": "123480029",
+            "foto": "/img/p-arifin.jpg"
+          },
+          "staff": [
+            {
+              "nama": "Nadya Hadiyatul Maula",
+              "nim": "123480015",
+              "ahli": true
+            },
+            {
+              "nama": "Dea Ivanka Aprilia",
+              "nim": "123480008",
+              "ahli": true
+            },
+            {
+              "nama": "Alsa Ferliyando Putra",
+              "nim": "124480051",
+              "ahli": false
+            },
+            {
+              "nama": "Daffa Ashabul Yamin",
+              "nim": "124480016",
+              "ahli": false
+            },
+            {
+              "nama": "Salsa Nabhila Putri",
+              "nim": "124480084",
+              "ahli": false
+            }
+          ],
+          "proker": [
+            {
+              "nama": "Organigram",
+              "keterangan": ""
+            },
+            {
+              "nama": "PetroSight",
+              "keterangan": ""
+            },
+            {
+              "nama": "Division Connection",
+              "keterangan": ""
+            },
+            {
+              "nama": "Konten Media Sosial",
+              "keterangan": ""
+            },
+            {
+              "nama": "Website HMMG PETROVANDRA",
+              "keterangan": ""
+            }
+          ]
+        },
+        {
+          "nama": "Divisi PUBDOK (Publikasi Dokumentasi)",
+          "singkat": "Pubdok",
+          "fotoBersama": "/img/g-pubdok.jpg",
+          "kepala": {
+            "nama": "Rafi Ramadhani Putra",
+            "nim": "123480068",
+            "foto": "/img/p-rafi.jpg"
+          },
+          "staff": [
+            {
+              "nama": "Ilyasa Harmadika",
+              "nim": "123480003",
+              "ahli": true
+            },
+            {
+              "nama": "M. Rafli Bagas Satria Martin",
+              "nim": "123480075",
+              "ahli": true
+            },
+            {
+              "nama": "Jelita Najela Ansami",
+              "nim": "123480085",
+              "ahli": true
+            },
+            {
+              "nama": "Aldiono Pratama",
+              "nim": "124480049",
+              "ahli": false
+            },
+            {
+              "nama": "Muhammad Rafly",
+              "nim": "124480011",
+              "ahli": false
+            },
+            {
+              "nama": "Panwarul Makarim",
+              "nim": "124480039",
+              "ahli": false
+            }
+          ],
+          "proker": [
+            {
+              "nama": "Organigram",
+              "keterangan": ""
+            },
+            {
+              "nama": "Video Profil Himpunan",
+              "keterangan": ""
+            },
+            {
+              "nama": "Website HMMG PETROVANDRA",
+              "keterangan": ""
+            },
+            {
+              "nama": "Division Connection",
+              "keterangan": ""
+            },
+            {
+              "nama": "Media Partner",
+              "keterangan": ""
+            },
+            {
+              "nama": "Konten Media Sosial",
+              "keterangan": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nama": "PSDA (Pengembangan Sumber Daya Anggota)",
+      "singkat": "PSDA",
+      "fotoBersama": "/img/g-psda.jpg",
+      "kepala": {
+        "nama": "Dedy Kurniawan S. Siburian",
+        "nim": "123480055",
+        "foto": "/img/p-dedy.jpg"
+      },
+      "sekben": {
+        "nama": "Mercy Ernes Menoniat Laoli",
+        "nim": "124480017",
+        "foto": "/img/p-mercy.jpg"
+      },
+      "divisi": [
+        {
+          "nama": "Divisi Mikat (Minat dan Bakat)",
+          "singkat": "Mikat",
+          "fotoBersama": "/img/g-mikat.jpg",
+          "kepala": {
+            "nama": "Muhammad Jusuf Firdaus",
+            "nim": "123480040",
+            "foto": "/img/p-jusuf.jpg"
+          },
+          "staff": [
+            {
+              "nama": "Sri Wahyuni Tambah Laraphaty",
+              "nim": "123480059",
+              "ahli": true
+            },
+            {
+              "nama": "Erwan Dhani Simamora",
+              "nim": "124480048",
+              "ahli": false
+            },
+            {
+              "nama": "Fauzi Muhammad Ikhsan",
+              "nim": "124480012",
+              "ahli": false
+            },
+            {
+              "nama": "Hanif A Rahman",
+              "nim": "124480052",
+              "ahli": false
+            },
+            {
+              "nama": "Hisyam Musfer",
+              "nim": "124480009",
+              "ahli": false
+            },
+            {
+              "nama": "Lathif Syarafi Yandris",
+              "nim": "124480061",
+              "ahli": false
+            },
+            {
+              "nama": "Naufal Mahardika",
+              "nim": "124480089",
+              "ahli": false
+            }
+          ],
+          "proker": [
+            {
+              "nama": "Mikat Fun Match To Day",
+              "keterangan": ""
+            },
+            {
+              "nama": "Petrolympic",
+              "keterangan": ""
+            },
+            {
+              "nama": "Larutin Mikat (Latihan Rutin Bersama Minat dan Bakat)",
+              "keterangan": ""
+            },
+            {
+              "nama": "Ngebat (Ngeband Bareng Minat Bakat)",
+              "keterangan": ""
+            }
+          ]
+        },
+        {
+          "nama": "Divisi P2K (Pengembangan profesi dan keilmuan)",
+          "singkat": "P2K",
+          "fotoBersama": "/img/g-p2k.jpg",
+          "kepala": {
+            "nama": "Riris Madeline Sunshine",
+            "nim": "123480018",
+            "foto": "/img/p-riris.jpg"
+          },
+          "staff": [
+            {
+              "nama": "Leoni Cindi",
+              "nim": "123480073",
+              "ahli": true
+            },
+            {
+              "nama": "Azriel Zaidan Zahran",
+              "nim": "124480065",
+              "ahli": false
+            },
+            {
+              "nama": "Ikbal Faudian Pratama",
+              "nim": "124480082",
+              "ahli": false
+            },
+            {
+              "nama": "Ingga Adeva Iswadi",
+              "nim": "124480004",
+              "ahli": false
+            },
+            {
+              "nama": "Raphaell Elka Nayoel Simatupang",
+              "nim": "124480068",
+              "ahli": false
+            },
+            {
+              "nama": "Ziqrulloh Jeva Artana",
+              "nim": "124480083",
+              "ahli": false
+            }
+          ],
+          "proker": [
+            {
+              "nama": "Tutor",
+              "keterangan": ""
+            },
+            {
+              "nama": "HMMG Menambah Wawasan",
+              "keterangan": ""
+            },
+            {
+              "nama": "Arsip HMMG",
+              "keterangan": ""
+            },
+            {
+              "nama": "Migas Fair",
+              "keterangan": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nama": "Kaderisasi",
+      "singkat": "Kaderisasi",
+      "fotoBersama": "/img/g-kaderisasi.jpg",
+      "kepala": {
+        "nama": "Asril Mufli Hawari Sibuea",
+        "nim": "123480013",
+        "foto": "/img/p-asril.jpg"
+      },
+      "sekben": {
+        "nama": "Yolla Arly Rhamadany",
+        "nim": "124480033",
+        "foto": "/img/p-yolla.jpg"
+      },
+      "divisi": [
+        {
+          "nama": "Divisi Eksekutor",
+          "singkat": "Eksekutor",
+          "fotoBersama": "/img/g-eksekutor.jpg",
+          "kepala": {
+            "nama": "Sulaiman Hadi",
+            "nim": "123480082",
+            "foto": "/img/p-sulaiman.jpg"
+          },
+          "staff": [
+            {
+              "nama": "Rizky Oktariano Agev Kurniawan",
+              "nim": "123480026",
+              "ahli": true
+            },
+            {
+              "nama": "Eki Timanta Karo Karo",
+              "nim": "123480083",
+              "ahli": true
+            },
+            {
+              "nama": "Catherine Justine Purba",
+              "nim": "124480042",
+              "ahli": false
+            },
+            {
+              "nama": "Jeremiah Krisopras Sena Situmeang",
+              "nim": "124480050",
+              "ahli": false
+            },
+            {
+              "nama": "Johannes Fandri Pardede",
+              "nim": "124480022",
+              "ahli": false
+            },
+            {
+              "nama": "Khindam Wicaksono",
+              "nim": "124480044",
+              "ahli": false
+            },
+            {
+              "nama": "Louis Alfredo Pardede",
+              "nim": "124480075",
+              "ahli": false
+            },
+            {
+              "nama": "Lungdaya Ninggar Mira Pasha",
+              "nim": "124480055",
+              "ahli": false
+            },
+            {
+              "nama": "Mercy Romadhona Sutarman",
+              "nim": "124480036",
+              "ahli": false
+            },
+            {
+              "nama": "Radja Ahmad Ruyyan",
+              "nim": "124480032",
+              "ahli": false
+            }
+          ],
+          "proker": [
+            {
+              "nama": "Pra-Kaderisasi",
+              "keterangan": ""
+            },
+            {
+              "nama": "Kaderisasi",
+              "keterangan": ""
+            },
+            {
+              "nama": "Inagurasi",
+              "keterangan": ""
+            }
+          ]
+        },
+        {
+          "nama": "Divisi Konseptor",
+          "singkat": "Konseptor",
+          "fotoBersama": "/img/g-konseptor.jpg",
+          "kepala": {
+            "nama": "Michael Wiranata Sitompul",
+            "nim": "123480046",
+            "foto": "/img/p-michael.jpg"
+          },
+          "staff": [
+            {
+              "nama": "Raka Lingga Suta Prawira",
+              "nim": "123480025",
+              "ahli": true
+            },
+            {
+              "nama": "Indy Rahmadini",
+              "nim": "124480035",
+              "ahli": false
+            },
+            {
+              "nama": "Marcellinus Migguel Sabatheo Sijabat",
+              "nim": "124480067",
+              "ahli": false
+            },
+            {
+              "nama": "Muhammad Fahril",
+              "nim": "124480074",
+              "ahli": false
+            },
+            {
+              "nama": "Muhammad Fauzi Akbar",
+              "nim": "124480031",
+              "ahli": false
+            },
+            {
+              "nama": "Rachel Koizumi. S",
+              "nim": "124480038",
+              "ahli": false
+            },
+            {
+              "nama": "Zia Danish Permana Tera",
+              "nim": "124480046",
+              "ahli": false
+            }
+          ],
+          "proker": [
+            {
+              "nama": "Pra-Kaderisasi",
+              "keterangan": ""
+            },
+            {
+              "nama": "Kaderisasi",
+              "keterangan": ""
+            },
+            {
+              "nama": "Inagurasi",
+              "keterangan": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nama": "Kewirausahaan",
+      "singkat": "Kewirausahaan",
+      "fotoBersama": "/img/g-kewirausahaan.jpg",
+      "kepala": {
+        "nama": "Tiara Resti Giviani",
+        "nim": "123480005",
+        "foto": "/img/p-tiara.jpg"
+      },
+      "sekben": {
+        "nama": "Jullya Dwi Cahyani",
+        "nim": "124480037",
+        "foto": "/img/p-jullya.jpg"
+      },
+      "divisi": [
+        {
+          "nama": "Divisi Pendanaan",
+          "singkat": "Pendanaan",
+          "fotoBersama": "/img/g-pendanaan.jpg",
+          "kepala": {
+            "nama": "Marsha Andara Putri Mahdya",
+            "nim": "123480062",
+            "foto": "/img/p-marsha.jpg"
+          },
+          "staff": [
+            {
+              "nama": "Zhila Afifah Putri Ridho",
+              "nim": "123480069",
+              "ahli": true
+            },
+            {
+              "nama": "Anggi Aulia",
+              "nim": "124480005",
+              "ahli": false
+            },
+            {
+              "nama": "Fahkri Ramadhan",
+              "nim": "124480047",
+              "ahli": false
+            },
+            {
+              "nama": "Lasmi Dwi Yanti",
+              "nim": "124480015",
+              "ahli": false
+            },
+            {
+              "nama": "Muhammad Ghozi Fawwaz Hamidzan",
+              "nim": "124480006",
+              "ahli": false
+            },
+            {
+              "nama": "Nicola F Uli Artha Pakpahan",
+              "nim": "124480001",
+              "ahli": false
+            }
+          ],
+          "proker": [
+            {
+              "nama": "HMMG Corner",
+              "keterangan": ""
+            },
+            {
+              "nama": "Migastore",
+              "keterangan": ""
+            },
+            {
+              "nama": "HMMG Station",
+              "keterangan": ""
+            }
+          ]
+        },
+        {
+          "nama": "Divisi Pengadaan",
+          "singkat": "Pengadaan",
+          "fotoBersama": "/img/g-pengadaan.jpg",
+          "kepala": {
+            "nama": "Alfikri Erzameinazir",
+            "nim": "123480012",
+            "foto": "/img/p-alfikri.jpg"
+          },
+          "staff": [
+            {
+              "nama": "Muhammad Al Hakimi Ramberno Safrizal",
+              "nim": "123480043",
+              "ahli": true
+            },
+            {
+              "nama": "I Made Raditya Mahardika Kusuma",
+              "nim": "123480014",
+              "ahli": true
+            },
+            {
+              "nama": "Aman Hadi",
+              "nim": "124480034",
+              "ahli": false
+            },
+            {
+              "nama": "Dimas Siampurna Tidar",
+              "nim": "124480030",
+              "ahli": false
+            },
+            {
+              "nama": "Putri Suryani",
+              "nim": "124480045",
+              "ahli": false
+            }
+          ],
+          "proker": [
+            {
+              "nama": "HMMG Apparel",
+              "keterangan": ""
+            },
+            {
+              "nama": "HMMG Store",
+              "keterangan": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

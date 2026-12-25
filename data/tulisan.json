@@ -1,0 +1,105 @@
+{
+  "menu": {
+    "home": {
+      "nama": "Beranda",
+      "keterangan": "Halaman Utama Portal"
+    },
+    "structure": {
+      "nama": "Struktur Organisasi",
+      "keterangan": "BPH, DPH & KESENATORAN"
+    },
+    "archives": {
+      "nama": "Arsip Teknis",
+      "keterangan": "Dokumen & Riset Migas"
+    },
+    "events": {
+      "nama": "Agenda & Kegiatan",
+      "keterangan": "Simposium & Workshop"
+    },
+    "halloffame": {
+      "nama": "Hall of Fame",
+      "keterangan": "Prestasi & Penghargaan"
+    },
+    "contact": {
+      "nama": "Hubungi Kami",
+      "keterangan": "Sekretariat & Media Sosial"
+    }
+  },
+  "halaman": {
+    "structure": {
+      "judul": "STRUKTUR ORGANISASI",
+      "keterangan": "Bagan Struktural Kepengurusan HMMG PETROVANDRA"
+    },
+    "archives": {
+      "judul": "ARSIP TEKNIS & GEOSAINS",
+      "keterangan": "Repositori Data / Pengetahuan Perminyakan & Tata Kelola"
+    },
+    "events": {
+      "judul": "AGENDA & KEGIATAN",
+      "keterangan": "Kegiatan Himpunan, Peringatan Hari Besar, Workshop & Studium Generale"
+    },
+    "halloffame": {
+      "judul": "HALL OF FAME & AWARDS",
+      "keterangan": "Rekor Prestasi Mahasiswa & Staff Terunggul HMMG PETROVANDRA"
+    },
+    "contact": {
+      "judul": "HUBUNGI KAMI",
+      "keterangan": "Saluran Komunikasi Resmi & Portal Media Sosial Kabinet"
+    }
+  },
+  "beranda": {
+    "tombolArsip": "Jelajahi Arsip",
+    "tombolStruktur": "Struktur Kabinet",
+    "judulFoto": "Kesekjenan & Departemen Himpunan",
+    "judulKegiatan": "KEGIATAN TERDEKAT",
+    "tombolAgenda": "Semua Agenda"
+  },
+  "jabatan": {
+    "ketua": "Ketua Himpunan",
+    "sekjen": "Sekertaris Jendral",
+    "kepalaDepartemen": "Kepala Departemen",
+    "sekben": "Sekertaris dan Bendahara Departemen",
+    "kolomSekben": "Sekben",
+    "kepalaDivisi": "Kepala Divisi",
+    "staffAhli": "Staff Ahli"
+  },
+  "kesekjenan": {
+    "menu": "Kesekjenan",
+    "judul": "KESEKJENAN",
+    "judulSekben": "KESEKBENAN (Kesekretariatan & Kebendaharaan)",
+    "keteranganSekben": "Koordinasi Sekretaris & Bendahara Seluruh Departemen BPH",
+    "fotoSekben": "Sekben (Kesekbenan)"
+  },
+  "statistik": [
+    {
+      "nama": "Pengurus Aktif",
+      "keterangan": "Tersebar di 3 Lembaga"
+    },
+    {
+      "nama": "Arsip Teknis",
+      "keterangan": "Laporan & Jurnal Migas"
+    },
+    {
+      "nama": "Agenda Kegiatan",
+      "keterangan": "Simposium & Workshop"
+    },
+    {
+      "nama": "Hall of Fame",
+      "keterangan": "Prestasi HMMG PETROVANDRA"
+    }
+  ],
+  "kategori": {
+    "EL": {
+      "tombol": "El Petrovandra",
+      "nama": "El Petrovandra (Staff of The Month)"
+    },
+    "LOMBA": {
+      "tombol": "Prestasi Lomba",
+      "nama": "Prestasi Pencapaian / Lomba"
+    },
+    "KETUPLAK": {
+      "tombol": "Ketua Pelaksana",
+      "nama": "Ketua Pelaksana"
+    }
+  }
+}

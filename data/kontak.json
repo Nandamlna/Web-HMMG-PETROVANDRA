@@ -1,0 +1,51 @@
+{
+  "email": {
+    "judul": "EMAIL SEKRETARIAT",
+    "teks": "Kirimkan surat resmi, proposal kemitraan, permohonan kajian teknis, atau undangan kegiatan eksternal melalui email kami di bawah.",
+    "alamat": "hmmgpetrovandra24@gmail.com"
+  },
+  "narahubung": {
+    "judul": "SALURAN RESMI",
+    "teks": "Hubungi narahubung resmi kami untuk respon langsung terkait kegiatan, keanggotaan, atau pertanyaan umum.",
+    "daftar": [
+      {
+        "nama": "Contact Person 1 (Alen)",
+        "nomor": "+62 87777987427"
+      },
+      {
+        "nama": "Contact Person 2 (Callysta)",
+        "nomor": "+62 83890316677"
+      }
+    ]
+  },
+  "sosial": {
+    "judul": "JARINGAN SOSIAL MEDIA PORTAL",
+    "teks": "Terhubung secara interaktif dengan berbagai linimasa humas kabinet kami melalui akun resmi di bawah ini.",
+    "daftar": [
+      {
+        "nama": "Instagram",
+        "akun": "@hmmg.petrovandra",
+        "tautan": "https://www.instagram.com/hmmg_petrovandra/",
+        "keterangan": "Dokumentasi kegiatan, infografis berkala, dan siaran resmi HMMG."
+      },
+      {
+        "nama": "LinkedIn",
+        "akun": "HMMG Petrovandra",
+        "tautan": "https://linkedin.com/company/hmmg-petrovandra",
+        "keterangan": "Hubungan profesional, jejaring alumni, serta rekam akademis kabinet."
+      },
+      {
+        "nama": "TikTok",
+        "akun": "@hmmg.petrovandra",
+        "tautan": "https://tiktok.com/@hmmg.petrovandra",
+        "keterangan": "Kanal hiburan kreatif, video dokumenter pendek, dan keseruan himpunan."
+      },
+      {
+        "nama": "YouTube",
+        "akun": "HMMG Petrovandra TV",
+        "tautan": "https://www.youtube.com/@HMMGPETROVANDRA",
+        "keterangan": "Simposium, simpanan rekaman webinar, serta profil kabinet utama."
+      }
+    ]
+  }
+}

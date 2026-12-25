@@ -1,0 +1,97 @@
+{
+  "judul": "DEWAN PENGAWAS HIMPUNAN (DPH)",
+  "teks": "Dewan Pengawas Himpunan adalah lembaga yang mengawasi jalannya himpunan. DPH mengevaluasi program kerja dan kebijakan secara berkala, memberikan rekomendasi perbaikan, menampung aspirasi anggota, serta menyelenggarakan PEMIRA HMMG.",
+  "label": "Ketua Dewan Pengawas",
+  "fotoBersama": "/img/g-dph.jpg",
+  "fotoJudul": "Dewan Pengawas Himpunan (DPH)",
+  "ketua": {
+    "nama": "Arif Rahman",
+    "nim": "123480076",
+    "foto": "/img/p-arif.jpg",
+    "jabatan": "Ketua DPH"
+  },
+  "komisi": [
+    {
+      "nama": "Sekretaris Dewan",
+      "kepala": {
+        "nama": "Yovanka Hayu",
+        "nim": "123480023",
+        "foto": "/img/p-yovanka.jpg",
+        "jabatan": "Sekertaris DPH"
+      },
+      "peran": "Staff Sekertaris",
+      "staff": [
+        {
+          "nama": "Nadiyah Syahirah Abiyyah Ramadhan",
+          "nim": "124480088"
+        }
+      ]
+    },
+    {
+      "nama": "Komisi Pengawasan & Evaluasi",
+      "kepala": {
+        "nama": "Abdurrafi Fahry Arridho",
+        "nim": "123480035",
+        "foto": "/img/p-abdurrafi.jpg",
+        "jabatan": "Kepala Komisi Pengawasan dan Evaluasi"
+      },
+      "peran": "Staff Komisi Pengawasan dan Evaluasi",
+      "staff": [
+        {
+          "nama": "Yayan Safitri",
+          "nim": "124480041"
+        },
+        {
+          "nama": "Iqbal Anugrah Putra",
+          "nim": "124480078"
+        }
+      ]
+    },
+    {
+      "nama": "Komisi Tata Kelola & Sistem",
+      "kepala": {
+        "nama": "Hougen Zeulansen Hutagalung",
+        "nim": "124480056",
+        "foto": "/img/p-hougen.jpg",
+        "jabatan": "Kepala Komisi Tata Kelola dan Sistem"
+      },
+      "peran": "Staff Komisi Tata Kelola dan Sistem",
+      "staff": [
+        {
+          "nama": "Jusman Prada Muhtar",
+          "nim": "124480066"
+        }
+      ]
+    },
+    {
+      "nama": "Komisi Eksekusi",
+      "kepala": {
+        "nama": "Raihan",
+        "nim": "123480006",
+        "foto": "",
+        "jabatan": "Kepala Komisi Eksekusi"
+      },
+      "peran": "Staff Komisi Eksekusi",
+      "staff": [
+        {
+          "nama": "Hikari Aufa Bintang",
+          "nim": "124480077"
+        }
+      ]
+    }
+  ],
+  "proker": [
+    {
+      "nama": "HMMG Review",
+      "keterangan": "Mengevaluasi program kerja dan kebijakan organisasi secara berkala serta memberikan rekomendasi perbaikan."
+    },
+    {
+      "nama": "HMMG Connect",
+      "keterangan": "Menampung aspirasi anggota dan memperkuat koordinasi antara anggota dengan pengurus."
+    },
+    {
+      "nama": "PEMIRA HMMG 2026",
+      "keterangan": "Menyelenggarakan pemilihan Ketua BPH, Ketua DPH, dan senator periode berikutnya secara demokratis."
+    }
+  ]
+}

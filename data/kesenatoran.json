@@ -1,0 +1,85 @@
+{
+  "judul": "KESENATORAN",
+  "teks": "KESENATORAN adalah perwakilan HMMG PETROVANDRA di Senat KM ITERA. Senator membawa aspirasi anggota ke tingkat kampus, menjalankan fungsi legislasi, mengkaji isu serta persoalan kelembagaan, dan menyampaikan hasilnya kepada anggota.",
+  "label": "Ketua Senat",
+  "fotoBersama": "/img/g-kesenatoran.jpg",
+  "fotoJudul": "KESENATORAN",
+  "ketua": {
+    "nama": "Kardoufa Al Ghifary",
+    "nim": "123480007",
+    "foto": "/img/p-kardoufa.jpg",
+    "jabatan": "Ketua Senat"
+  },
+  "komisi": [
+    {
+      "nama": "Komisi Aspirasi",
+      "kepala": {
+        "nama": "Suma Yasa",
+        "nim": "123480024",
+        "foto": "",
+        "jabatan": "Kepala Komisi Aspirasi"
+      },
+      "peran": "Staff Komisi Aspirasi",
+      "staff": [
+        {
+          "nama": "Nadhif Aryaputra Prayogi",
+          "nim": "124480020"
+        }
+      ]
+    },
+    {
+      "nama": "Komisi Kajian",
+      "kepala": {
+        "nama": "Muhammad Zacky Arselan Sjah",
+        "nim": "123480074",
+        "foto": "",
+        "jabatan": "Kepala Komisi Kajian"
+      },
+      "peran": "Staff Komisi Kajian",
+      "staff": [
+        {
+          "nama": "Radhitya Hafiz Hariadi",
+          "nim": "124480026"
+        },
+        {
+          "nama": "Sandrak Antoni Sitorus",
+          "nim": "124480090"
+        }
+      ]
+    },
+    {
+      "nama": "Komisi Media",
+      "kepala": {
+        "nama": "Joel Evryanto Simanjuntak",
+        "nim": "123480066",
+        "foto": "/img/p-joel.jpg",
+        "jabatan": "Kepala Komisi Media"
+      },
+      "peran": "Staff Komisi Media",
+      "staff": [
+        {
+          "nama": "Nur Ichsan Mahendra",
+          "nim": "124480079"
+        },
+        {
+          "nama": "Muhammad Errol Dzakwan Putra",
+          "nim": "124480071"
+        }
+      ]
+    }
+  ],
+  "proker": [
+    {
+      "nama": "SENADA (Sekolah Nalar dan Akademik KESENATORAN)",
+      "keterangan": "Membekali calon anggota dan tim KESENATORAN dengan pemahaman tugas senator, legislasi, dan berpikir kritis."
+    },
+    {
+      "nama": "TELAK (Telaah dan Kajian)",
+      "keterangan": "Mengkaji aspirasi, isu nasional dan internasional, serta persoalan kelembagaan untuk menghasilkan bahan kajian."
+    },
+    {
+      "nama": "MEDIKA (Media Digital KESENATORAN)",
+      "keterangan": "Mempublikasikan informasi, kegiatan KESENATORAN, dan hasil kajian melalui media sosial."
+    }
+  ]
+}

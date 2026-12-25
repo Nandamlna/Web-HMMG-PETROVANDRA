@@ -1,0 +1,38 @@
+{
+  "nama": "HMMG PETROVANDRA",
+  "judulTab": "HMMG Petrovandra",
+  "logo": "/img/logo.webp",
+  "kepanjangan": "Himpunan Mahasiswa Rekayasa Minyak dan Gas",
+  "kabinet": "Kabinet Inkubator Harmoni",
+  "pengantar": "Website Resmi Himpunan Mahasiswa Rekayasa Minyak dan Gas (HMMG PETROVANDRA)",
+  "hakCipta": "© 2026 HMMG PETROVANDRA",
+  "visi": {
+    "judul": "VISI UTAMA",
+    "subjudul": "Haluan Kabinet",
+    "teks": "\"Menjadikan HMMG Petrovandra sebagai inkubator harmoni yang inovatif, apresiatif dan kolaboratif dalam menciptakan karya nyata demi membangun HMMG yang utuh dan berintegritas.\"",
+    "arah": "Arah Strategis: Kabinet Inkubator Harmoni"
+  },
+  "misi": {
+    "judul": "MISI & MATRIKS KERJA",
+    "subjudul": "3 Pilar Strategis",
+    "pilar": [
+      {
+        "label": "Pilar 01",
+        "nama": "HARMONI",
+        "teks": "Membangun komunikasi yang harmonis antara BPH, DPH, Senartor dan seluruh massa HMMG, serta dosen agar tercipta kerja sama yang sehat untuk kemajuan himpunan."
+      },
+      {
+        "label": "Pilar 02",
+        "nama": "INKLUSI",
+        "teks": "Menjadikan HMMG sebagai wadah yang nyaman dengan iklim apresiatif sebagai pondasi aktualisasi diri anggotanya."
+      },
+      {
+        "label": "Pilar 03",
+        "nama": "INOVASI",
+        "teks": "Mewadahi dan mendorong anggotanya untuk berkarnya nyata terutama diranah keilmuan Rekayasa Minyak dan Gas"
+      }
+    ]
+  },
+  "judulVideo": "Video Himpunan",
+  "video": []
+}

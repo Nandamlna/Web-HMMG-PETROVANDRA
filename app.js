@@ -1,0 +1,235 @@
+{
+document.documentElement.classList.add('js');
+const $ = id => document.getElementById(id);
+const { jabatan: J, kesekjenan: KS } = TULISAN;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const pressed = (box, v) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+
+/* ---------- Data turunan ---------- */
+const jabStaff = (s, d) => `Staff ${s.ahli ? 'Ahli ' : ''}Divisi ${d.singkat}`;
+const jabSekben = d => `${J.sekben} ${d.singkat}`;
+const semua = [];
+const tambah = (lembaga, nama, nim, jabatan) => semua.push({ lembaga, nama, nim, jabatan });
+tambah('BPH', ...BPH.ketua.slice(0, 2), J.ketua);
+tambah('BPH', ...BPH.kesekjenan.sekjen.slice(0, 2), J.sekjen);
+BPH.kesekjenan.inti.forEach(p => tambah('BPH', p[0], p[1], p[3]));
+BPH.departemen.forEach(d => {
+  tambah('BPH', d.kepala[0], d.kepala[1], `${J.kepalaDepartemen} ${d.singkat}`);
+  tambah('BPH', d.sekben[0], d.sekben[1], jabSekben(d));
+  d.divisi.forEach(v => {
+    tambah('BPH', v.kepala[0], v.kepala[1], `${J.kepalaDivisi} ${v.singkat}`);
+    v.staff.forEach(s => tambah('BPH', s.nama, s.nim, jabStaff(s, v)));
+  });
+});
+['DPH', 'KESENATORAN'].forEach(k => {
+  const l = LEMBAGA[k];
+  tambah(k, l.ketua[0], l.ketua[1], l.ketua[3]);
+  l.komisi.forEach(c => { tambah(k, c.kepala[0], c.kepala[1], c.kepala[3]); c.staff.forEach(s => tambah(k, s.nama, s.nim, c.peran)); });
+});
+
+/* ---------- Struktur ---------- */
+const st = { lem: 'BPH', mode: 'tree', unit: 'kesekjenan', q: '' };
+const foto = ([nama, , f]) => f ? `<img src="${esc(f)}" width="178" height="242" loading="lazy" alt="Foto ${esc(nama)}">` : `<div class="no" aria-hidden="true">${esc((nama || '?')[0])}</div>`;
+const orang = (p, jab) => `<div class="p">${foto(p)}<h4>${esc(p[0])}</h4><p>${esc(jab)}</p><p class="mute num">NIM ${p[1]}</p></div>`;
+const grup = (f, judul) => !f ? '' : `<figure><img src="${esc(f)}" width="878" height="339" loading="lazy" alt="Foto Bersama ${esc(judul)}"><figcaption>Foto Bersama ${esc(judul)}</figcaption></figure>`;
+const daftar = (arr, ket) => `<ul class="st">${arr.map(s => `<li><span>${esc(s.nama)}</span><span class="mute num">${s.nim}</span>${ket(s) ? `<small>${esc(ket(s))}</small>` : ''}</li>`).join('')}</ul>`;
+const puncak = (p, jab) => `<div class="ketua">${foto(p)}<div><p>${esc(jab)}</p><h3>${esc(p[0])}</h3><p class="mute num">NIM ${p[1]}</p></div></div>`;
+
+// Penampang reservoir di belakang program kerja. Lipatannya periodik supaya lapisan antar-kartu menyambung; kontak gas, minyak, dan air datar.
+const lapis = (() => {
+  const n = 40, k = x => (1 - Math.cos(2 * Math.PI * (x - .2))) / 2;
+  const bidang = (y, bawah = '100%') => `clip-path:polygon(${Array.from({ length: n + 1 }, (_, i) => `${i / n * 100}% ${y(k(i / n))}`)},100% ${bawah},0 ${bawah})`;
+  const lipat = (a, b) => t => `calc(${(a * (1 - t) + 100 * t).toFixed(2)}% - ${(b * t).toFixed(1)}px)`, datar = (y, a, b) => t => `max(${y},${lipat(a, b)(t)})`;
+  return [['penudung', bidang(lipat(5, 128))], ['gas', bidang(lipat(17, 62))], ['minyak', bidang(datar('42%', 17, 62))], ['air', bidang(datar('calc(100% - 88px)', 17, 62))], ['induk', bidang(t => `calc(100% - ${(46 - 34 * t).toFixed(1)}px)`)]]
+    .map(([c, gaya]) => `<i class="${c}" style="${gaya}"></i>`).join('');
+})();
+const menara = '<svg class="rig" viewBox="0 0 62 84" width="62" height="84" aria-hidden="true"><path d="M12 80 26 8h10l14 72M16 60h30M19.5 42h23M23 25h16M16 60l26.5-18M46 60 19.5 42M19.5 42 39 25M42.5 42 23 25M31 8v72" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 2h14v7H24zM4 78h54v5H4zM42 68h14v10H42z" fill="currentColor"/></svg>';
+// kelompok: [[judul, [{nama, keterangan}]]]; judul kosong = satu daftar tanpa pembagian
+const proker = kelompok => {
+  const ada = kelompok.filter(([, isi]) => (isi || []).length);
+  if (!ada.length) return '<div class="skb"><h3>Program Kerja</h3><p class="mute">Daftar program kerja belum diisi.</p></div>';
+  return `<div class="prk rise"><div class="prj"><h3>Program Kerja</h3><p class="num">${ada.reduce((n, [, isi]) => n + isi.length, 0)} program</p>
+    <ul class="ket">${[['penudung', 'Batuan penudung'], ['gas', 'Gas'], ['minyak', 'Minyak'], ['air', 'Air'], ['induk', 'Batuan induk']].map(([c, n]) => `<li><i class="${c}"></i>${n}</li>`).join('')}</ul></div>
+    <div class="klp">${ada.map(([judul, isi]) => `<div><div class="atas">${menara}<h4>${esc(judul)}</h4></div><div class="bumi">${lapis}<ul class="sumur" style="--n:${isi.length}">${isi.map((p, i) => `<li style="--i:${i}"><b>${esc(p.nama)}</b>${p.keterangan ? `<p>${esc(p.keterangan)}</p>` : ''}</li>`).join('')}</ul></div></div>`).join('')}</div></div>`;
+};
+const kolom = (judul, p, jab, isi = '') => `<div class="div"><h3>${esc(judul)}</h3>${orang(p, jab)}${isi}</div>`;
+const album = (...foto) => `<div class="album">${foto.map(f => grup(...f)).join('')}</div>`;
+
+function bagianKesekjenan() {
+  const k = BPH.kesekjenan;
+  return `<h2>${esc(KS.judul)}</h2>
+  ${puncak(k.sekjen, J.sekjen)}
+  <div class="cols" style="--n:${k.inti.length}">${k.inti.map(p => orang(p, p[3])).join('')}</div>
+  <div class="skb"><h3>${esc(KS.judulSekben)}</h3><p class="mute">${esc(KS.keteranganSekben)}</p>
+  ${daftar(BPH.departemen.map(d => ({ nama: d.sekben[0], nim: d.sekben[1], d })), s => jabSekben(s.d))}</div>
+  ${proker(k.proker.map(x => [x.kelompok, x.daftar]))}${album([k.foto, KS.menu], [k.fotoSekben, KS.fotoSekben])}`;
+}
+const bagianDept = d => `<h2>${esc(d.nama)}</h2>
+  ${puncak(d.kepala, `${J.kepalaDepartemen} ${d.singkat}`)}
+  <div class="cols" style="--n:${1 + d.divisi.length}">${kolom(J.kolomSekben, d.sekben, jabSekben(d))}${d.divisi.map(v => kolom(v.nama, v.kepala, `${J.kepalaDivisi} ${v.singkat}`, daftar(v.staff, s => s.ahli ? J.staffAhli : ''))).join('')}</div>
+  ${proker(d.divisi.map(v => [v.nama, v.proker]))}${album([d.foto, `Departemen ${d.nama}`], ...d.divisi.map(v => [v.foto, v.nama]))}`;
+const bagianKomisi = l => puncak(l.ketua, l.label) +
+  `<div class="cols" style="--n:${l.komisi.length}">${l.komisi.map(c => kolom(c.nama, c.kepala, c.kepala[3], daftar(c.staff, () => c.peran))).join('')}</div>
+  ${proker([['', l.proker]])}${album([l.foto, l.fotoJudul])}`;
+
+// Ikon menu unit menurut id-nya; unit baru atau yang berganti nama memakai tetes minyak.
+const IKON = {
+  kesekjenan: 'M6 4h12v16H6zM9 9h6M9 13h6M9 17h3',
+  eksternal: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM3 12h18M12 3c3 3 3.5 6 3.5 9s-.5 6-3.5 9c-3-3-3.5-6-3.5-9S9 6 12 3Z',
+  internal: 'M9 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM3 19c0-3.5 2.5-5.5 6-5.5s6 2 6 5.5M16 5.3a3 3 0 0 1 0 5.4M17.5 14c2.2.7 3.5 2.4 3.5 5',
+  medkominfo: 'M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Z',
+  psda: 'M2 9l10-5 10 5-10 5zM6 11.5V16c3.5 3 8.5 3 12 0v-4.5M22 9v6',
+  kaderisasi: 'M5 21V4M5 5c5-3 8 3 14 0v9c-6 3-9-3-14 0',
+  kewirausahaan: 'M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-6h4v6',
+};
+const ikon = id => `--ik:url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#eaf4fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IKON[id] || 'M12 3c4 5 6.5 8 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 11 8 8 12 3Z'}"/></svg>`)}')`;
+
+function gambarStruktur() {
+  pressed($('mode'), st.q ? 'dir' : st.mode); pressed($('lem'), st.q ? '' : st.lem);
+  const q = st.q.toLowerCase(), l = LEMBAGA[st.lem], anggota = semua.filter(p => p.lembaga === st.lem);
+  if (q || st.mode === 'dir') {
+    const hasil = q ? semua.filter(p => `${p.nama} ${p.nim} ${p.jabatan}`.toLowerCase().includes(q)) : anggota;
+    $('struk').innerHTML = `<div class="intro"><h2>${q ? `Hasil untuk "${esc(st.q)}"` : esc(l.judul)}</h2><p class="num mute">${hasil.length} / ${q ? semua.length : anggota.length} pengurus</p></div>` +
+      (hasil.length ? `<table><thead><tr><th>Nama</th><th>NIM</th><th>Jabatan</th><th>Lembaga</th></tr></thead><tbody>${hasil.map(p => `<tr><td>${esc(p.nama)}</td><td class="num">${p.nim}</td><td>${esc(p.jabatan)}</td><td>${p.lembaga}</td></tr>`).join('')}</tbody></table>`
+        : `<div class="kosong glass"><h3>Pengurus tidak ditemukan</h3><p>Periksa ejaan nama atau NIM, lalu coba lagi.</p></div>`);
+    return;
+  }
+  const intro = `<div class="intro"><div><h2>${esc(l.judul)}</h2><p>${esc(l.teks)}</p></div><div><b class="fig num">${anggota.length}</b><p>Aktif Terdaftar</p></div></div>`;
+  if (st.lem !== 'BPH') { $('struk').innerHTML = intro + `<div class="glass panel">${bagianKomisi(l)}</div>`; return; }
+  const jml = d => 2 + d.divisi.reduce((n, v) => n + 1 + v.staff.length, 0);
+  const unit = [['kesekjenan', KS.menu, 1 + BPH.kesekjenan.inti.length], ...BPH.departemen.map(d => [d.id, d.singkat, jml(d)])];
+  $('struk').innerHTML = intro + puncak(BPH.ketua, J.ketua) +
+    `<div id="viewer" class="glass"><div class="unit" role="group" aria-label="Kesekjenan dan departemen himpunan">${unit.map(([id, n, c]) => `<button class="btn" id="u-${id}" data-v="${id}" style="${ikon(id)}" aria-pressed="${id === st.unit}"><span>${esc(n)}<small>${c} pengurus</small></span></button>`).join('')}</div>
+    <div class="dep">${st.unit === 'kesekjenan' ? bagianKesekjenan() : bagianDept(BPH.departemen.find(d => d.id === st.unit))}</div></div>`;
+}
+$('struk').onclick = e => { const b = e.target.closest('.unit button'); if (b) { const x = b.parentElement.scrollLeft; st.unit = b.dataset.v; gambarStruktur(); document.querySelector('.unit').scrollLeft = x; $('u-' + st.unit).focus({ preventScroll: true }); } };
+$('mode').onclick = e => { if (e.target.dataset.v) { st.mode = e.target.dataset.v; st.q = $('cari').value = ''; gambarStruktur(); } };
+$('lem').onclick = e => { if (e.target.dataset.v) { st.lem = e.target.dataset.v; st.q = $('cari').value = ''; gambarStruktur(); } };
+$('cari').oninput = e => { st.q = e.target.value.trim(); gambarStruktur(); };
+
+/* ---------- Arsip ---------- */
+const isi = (sel, arr) => sel.insertAdjacentHTML('beforeend', [...new Set(arr)].sort().map(v => `<option>${esc(v)}</option>`).join(''));
+isi($('atipe'), ARSIP.map(a => a.tipe)); isi($('atahun'), ARSIP.map(a => a.tahun));
+const kunci = [...new Set(ARSIP.flatMap(a => a.kunci || []))].slice(0, 8);
+$('akunci').innerHTML = kunci.length ? 'Kata Kunci Populer: ' + kunci.map(k => `<button data-k="${esc(k)}">${esc(k)}</button>`).join('') : '';
+$('akunci').onclick = e => { if (e.target.dataset.k) { $('acari').value = e.target.dataset.k; gambarArsip(); } };
+function gambarArsip() {
+  const q = $('acari').value.trim().toLowerCase(), t = $('atipe').value, y = $('atahun').value;
+  const h = ARSIP.filter(a => (!t || a.tipe === t) && (!y || String(a.tahun) === y) && `${a.judul} ${a.penulis} ${(a.kunci || []).join(' ')}`.toLowerCase().includes(q));
+  $('arsip').innerHTML = h.length ? `<ul class="ars" style="padding-bottom:72px">${h.map(a => `<li><h3><a href="${/^https:\/\//.test(a.url) ? esc(a.url) : '#archives'}" target="_blank" rel="noopener">${esc(a.judul)}</a></h3><p class="mute">${esc(a.penulis)}, ${esc(a.tahun)}, ${esc(a.tipe)}</p></li>`).join('')}</ul>`
+    : `<div class="kosong glass"><h2>Arsip Tidak Ditemukan</h2><p>Kriteria kata kunci pencarian Anda tidak cocok dengan katalog kami. Coba periksa kembali ejaan atau pilih filter yang berbeda.</p></div>`;
+}
+['acari', 'atipe', 'atahun'].forEach(i => $(i).oninput = gambarArsip);
+
+/* ---------- Agenda ---------- */
+const hariIni = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
+const tgl = s => new Date(s + 'T12:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+const depan = AGENDA.filter(a => a.tanggal >= hariIni).sort((a, b) => a.tanggal.localeCompare(b.tanggal));
+const lalu = AGENDA.filter(a => a.tanggal < hariIni).sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+const isiGaleri = a => [a.foto.length && `${a.foto.length} foto`, a.video.length && `${a.video.length} video`].filter(Boolean).join(', ');
+const putar = (src, judul) => `<iframe src="${esc(src)}" title="${esc(judul)}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+let evf = depan.length ? 'next' : 'past';
+function gambarAgenda() {
+  pressed($('evf'), evf);
+  const d = evf === 'next' ? depan : lalu;
+  $('ev').innerHTML = d.length ? d.map(a => `<article class="ev glass rise">${a.foto.length ? `<img src="${esc(a.foto[0])}" width="978" height="548" loading="lazy" alt="${esc(a.judul)}">` : '<div class="no">Foto belum tersedia</div>'}
+    <div><p class="mute"><time datetime="${a.tanggal}">${tgl(a.tanggal)}</time>, ${esc(a.tempat)}</p><h2>${esc(a.judul)}</h2><p>${esc(a.teks)}</p>${a.foto.length + a.video.length ? `<button class="btn" data-i="${AGENDA.indexOf(a)}">Dokumentasi Kegiatan (${isiGaleri(a)})</button>` : ''}</div></article>`).join('')
+    : `<div class="kosong glass"><h2>Agenda Kosong</h2><p>Saat ini belum ada kegiatan terdaftar untuk kategori ini. Kontak Admin untuk pembaruan agenda.</p></div>`;
+}
+$('evf').onclick = e => { if (e.target.dataset.v) { evf = e.target.dataset.v; gambarAgenda(); } };
+$('ev').onclick = e => {
+  const b = e.target.closest('[data-i]'); if (!b) return;
+  const a = AGENDA[b.dataset.i], n = a.foto.length + a.video.length;
+  $('dlgi').innerHTML = `<div class="dt"><div><h2 id="dj">${esc(a.judul)}</h2><p class="mute">${tgl(a.tanggal)}, ${esc(a.tempat)}</p></div><button class="btn" data-tutup>Tutup</button></div>
+    <div class="gal" tabindex="0" aria-label="Galeri foto">${a.foto.map((f, i) => `<img src="${esc(f)}" alt="${esc(a.judul)}, foto ${i + 1}">`).join('')}${a.video.map(v => putar(v, 'Video ' + a.judul)).join('')}</div>
+    <div class="gn"><button class="btn" data-d="-1">Sebelumnya</button><button class="btn" data-d="1">Berikutnya</button><span class="num mute" id="gi">1 / ${n}</span></div><p class="dd">${esc(a.teks)}</p>`;
+  $('dlg').showModal();
+  const g = $('dlgi').querySelector('.gal'), pos = () => Math.round(g.scrollLeft / g.clientWidth);
+  const geser = d => g.scrollTo({ left: ((pos() + d + n) % n) * g.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  g.onscroll = () => $('gi').textContent = `${pos() + 1} / ${n}`;
+  $('dlgi').onclick = x => { if (x.target.dataset.d) geser(+x.target.dataset.d); if ('tutup' in x.target.dataset) $('dlg').close(); };
+  $('dlg').onkeydown = x => { const d = { ArrowLeft: -1, ArrowRight: 1 }[x.key]; if (d) { x.preventDefault(); geser(d); } };
+};
+$('dlg').onclose = () => $('dlgi').innerHTML = '';   // menghentikan video yang masih berputar
+$('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
+$('pita').innerHTML = [['kesekjenan', KS.menu, BPH.kesekjenan.foto], ...BPH.departemen.map(d => [d.id, 'Departemen ' + d.nama, d.foto])].filter(x => x[2]).map(([id, n, f]) => `<a href="#structure" data-unit="${id}"><span class="im"><img src="${esc(f)}" width="878" height="339" loading="lazy" alt="Foto Bersama ${esc(n)}"></span><span>Foto Bersama ${esc(n)}</span></a>`).join('');
+$('pita').onclick = e => { const a = e.target.closest('a'); if (a) { Object.assign(st, { lem: 'BPH', mode: 'tree', unit: a.dataset.unit, q: '' }); $('cari').value = ''; gambarStruktur(); } };
+document.querySelectorAll('[data-geser]').forEach(b => b.onclick = () => $('pita').scrollBy({ left: b.dataset.geser * ($('pita').firstElementChild.offsetWidth + 16), behavior: 'smooth' }));
+$('dekat').innerHTML = depan.length ? depan.slice(0, 3).map(a => `<p><b>${esc(a.judul)}</b>, ${tgl(a.tanggal)}, ${esc(a.tempat)}</p>`).join('') : '<p>Tidak ada agenda terdekat yang dijadwalkan</p>';
+
+/* ---------- Hall of Fame ---------- */
+const KAT = Object.fromEntries(Object.entries(TULISAN.kategori).map(([k, v]) => [k, v.nama]));
+let hf = '';
+function gambarHof() {
+  pressed($('hf'), hf);
+  const d = REKOR.filter(r => !hf || r[3] === hf);
+  $('hn').textContent = `${d.length} rekor`;
+  $('hof').innerHTML = d.map(([nama, nim, ang, kat, apa, oleh, f]) => `<li class="glass rise">${f ? `<div class="im"><img src="${esc(f)}" width="382" height="158" loading="lazy" alt="Poster apresiasi ${esc(nama)}"></div>` : ''}
+    <h2>${esc(nama)}</h2><p class="mute sm num">NIM ${nim}, Angkatan ${ang}</p><p class="k">${esc(KAT[kat])}</p><p class="t">${esc(apa)}</p><p class="mute sm">Penyelenggara: ${esc(oleh)}</p></li>`).join('');
+}
+$('hf').onclick = e => { if ('v' in e.target.dataset) { hf = e.target.dataset.v; gambarHof(); } };
+
+/* ---------- Beranda, kontak, navigasi, jam ---------- */
+$('pilar').innerHTML = (SITUS.misi.pilar || []).map(p => `<li><div><span class="mute sm">${esc(p.label)}</span><h3>${esc(p.nama)}</h3></div><p>${esc(p.teks)}</p></li>`).join('');
+$('vid').hidden = !SITUS.video.length;
+$('vid').lastElementChild.innerHTML = SITUS.video.map(v => `<li>${putar(v.src, v.judul)}<h3>${esc(v.judul)}</h3>${v.keterangan ? `<p class="mute">${esc(v.keterangan)}</p>` : ''}</li>`).join('');
+$('surel').textContent = KONTAK.email.alamat; $('surel').href = 'mailto:' + KONTAK.email.alamat;
+const telp = n => 'tel:' + String(n).replace(/[^\d+]/g, '').replace(/^0/, '+62');
+$('narahubung').innerHTML = (KONTAK.narahubung.daftar || []).map(o => `<li><span>${esc(o.nama)}</span><a href="${telp(o.nomor)}">${esc(o.nomor)}</a></li>`).join('');
+$('sosial').innerHTML = (KONTAK.sosial.daftar || []).filter(o => /^https:\/\//.test(o.tautan)).map(o => `<li><a href="${esc(o.tautan)}" target="_blank" rel="noopener"><b>${esc(o.nama)}</b><span>${esc(o.akun)}</span><span>${esc(o.keterangan)}</span></a></li>`).join('');
+$('stats').innerHTML = [['structure', semua.length], ['archives', ARSIP.length], ['events', AGENDA.length], ['halloffame', REKOR.length]]
+  .map(([h, n], i) => [h, n, TULISAN.statistik[i] || {}]).map(([h, n, t]) => `<a href="#${h}"><b class="num">${n}</b><span>${esc(t.nama)}</span><small>${esc(t.keterangan)}</small></a>`).join('');
+const halaman = [...document.querySelectorAll('[data-page]')];
+/* muncul saat digulir */
+const lihat = new IntersectionObserver(x => x.forEach(i => { if (i.isIntersecting) { i.target.classList.add('in-view'); lihat.unobserve(i.target); } }), { rootMargin: '0px 0px -6% 0px' });
+const pantau = () => document.querySelectorAll('.rise:not(.in-view)').forEach(e => lihat.observe(e));
+new MutationObserver(pantau).observe($('isi'), { childList: true, subtree: true });
+/* tampilan gelap/terang */
+const tampil = v => { v ? document.documentElement.dataset.look = v : delete document.documentElement.dataset.look; $('look').textContent = v ? 'Gelap' : 'Terang'; };
+let look = ''; try { look = localStorage.getItem('hmmg-look') || ''; } catch {}
+tampil(look);
+$('look').onclick = () => { look = look ? '' : 'light'; tampil(look); try { localStorage.setItem('hmmg-look', look); } catch {} };
+function rute(awal) {
+  const h = location.hash.replace(/^#\/?/, '') || 'home';   // tautan lama "#/structure" tetap berlaku
+  if (h === 'isi') return;
+  const p = halaman.find(x => x.dataset.page === h) || halaman[0];
+  halaman.forEach(x => x.hidden = x !== p);
+  document.querySelectorAll('#nav a').forEach(a => a.hash === '#' + p.dataset.page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  tutupMenu();
+  if (awal !== true) { scrollTo(0, 0); p.querySelector('h1').focus({ preventScroll: true }); }
+}
+const tutupMenu = () => { $('nav').classList.remove('open'); $('menu').setAttribute('aria-expanded', 'false'); };
+$('menu').onclick = () => $('menu').setAttribute('aria-expanded', $('nav').classList.toggle('open'));
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('nav').classList.contains('open')) { tutupMenu(); $('menu').focus(); } });
+$('skip').onclick = e => { e.preventDefault(); halaman.find(x => !x.hidden).querySelector('h1').focus(); };
+addEventListener('hashchange', rute);
+// Lima ketukan cepat pada logo kaki halaman membuka penyunting. Hanya jalan pintas: pengamannya login dan undangan di Pages CMS.
+let ketuk = [];
+document.querySelector('footer .b img').onclick = () => { const t = Date.now(); ketuk = [...ketuk.filter(x => t - x < 2500), t]; if (ketuk.length > 4) { ketuk = []; open('https://app.pagescms.org/', '_blank', 'noopener'); } };
+const jam = () => $('jam').textContent = 'WIB ' + new Date().toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' });
+jam(); setInterval(jam, 1000);
+gambarStruktur(); gambarArsip(); gambarAgenda(); gambarHof(); rute(true); pantau();
+}
+
+// Gelombang: tiga lapis, tiap lapis dua periode yang sama agar geserannya menyambung tanpa jeda.
+const ombak = [[1, 26, 2, 9, 34], [2, 17, 3, 8, 52], [2, 13, 5, 5, 72]].map(([a, h1, b, h2, y], i) => {
+  let d = 'M0 200';
+  for (let x = 0; x <= 2400; x += 20) { const t = x / 1200 * Math.PI * 2; d += `L${x} ${(y + h1 * Math.sin(a * t + i * 2) + h2 * Math.sin(b * t + i)).toFixed(1)}`; }
+  return `<svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path fill="currentColor" d="${d}L2400 200Z"/></svg>`;
+}).join('');
+// Kontur struktur: garis tertutup di sekitar ketua, tiap garis kelima lebih tebal seperti pada peta kontur.
+document.querySelector('.peta').innerHTML = `<svg class="kontur" viewBox="0 0 1600 860" preserveAspectRatio="xMidYMid slice">${Array.from({ length: 17 }, (_, i) => {
+  const r = 120 + i * 46, a = i / 16;
+  return `<path d="M${Array.from({ length: 160 }, (_, j) => { const t = j / 80 * Math.PI, k = r * (1 + (.05 + .13 * a) * Math.sin(2 * t + .6) + .07 * a * Math.sin(3 * t + 1.9) + .035 * Math.sin(5 * t + i * .12)); return `${(800 + 1.45 * k * Math.cos(t)).toFixed(1)} ${(400 + .92 * k * Math.sin(t)).toFixed(1)}`; }).join('L')}Z"/>`;
+}).join('')}</svg>`;
+document.querySelectorAll('.head,.hero,.peta').forEach(e => e.insertAdjacentHTML('beforeend', `<div class="laut" aria-hidden="true">${ombak}</div>`));
+
+// Angka statistik menghitung naik sekali ketika pertama terlihat.
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const lihat = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return; lihat.disconnect(); const t0 = performance.now(), b = [...e.target.querySelectorAll('b')].map(x => [x, +x.textContent]);
+    const naik = t => { const k = Math.min(1, Math.max(0, t - t0) / 1100); b.forEach(([x, n]) => x.textContent = Math.round(n * (1 - (1 - k) ** 3))); if (k < 1) requestAnimationFrame(naik); };
+    requestAnimationFrame(naik);
+  }, { threshold: .4 });
+  lihat.observe(document.getElementById('stats'));
+}
