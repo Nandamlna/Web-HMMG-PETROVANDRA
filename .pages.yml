@@ -757,14 +757,6 @@ content:
     - name: logoLink
       label: Logo lewat link Drive
       type: string
-    - name: garisKahim
-      label: Garis ke Ketua Himpunan
-      type: string
-      description: 'Contoh: Koordinasi. Tertulis di samping garis putus-putus.'
-    - name: garisDph
-      label: Garis ke Ketua DPH
-      type: string
-      description: 'Contoh: Koordinasi atau Pengawasan.'
     - name: label
       label: Sebutan ketua di bagan
       type: string

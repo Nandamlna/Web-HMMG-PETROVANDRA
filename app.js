@@ -84,8 +84,6 @@ const bagianKomisi = l => puncak(l.ketua, l.label) +
   `<div class="cols" style="--n:${l.komisi.length}">${l.komisi.map(c => kolom(c.nama, c.kepala, c.kepala[3], daftar(c.staff, () => c.peran))).join('')}</div>
   ${proker([['', l.proker]])}${album([l.foto, l.fotoJudul, l.atur])}`;
 
-// BSO: DPH dan BPH sejajar, BSO di bawah garis koordinasi keduanya.
-const simpul = (lem, jab, nama, garis) => `<div><div class="simpul"><b>${lem}</b><p>${esc(jab)}</p><h4>${esc(nama)}</h4></div>${garis ? `<span>${esc(garis)}</span>` : ''}</div>`;
 // Tanpa foto, orang (atau jabatan yang belum terisi) tampil sebagai kotak kecil, bukan bingkai foto kosong.
 const kotakBso = (jab, p = []) => p[0] ? `<div class="simpul"><p>${esc(jab)}</p><h4>${esc(p[0])}</h4>${p[1] ? `<p class="num">NIM ${esc(p[1])}</p>` : ''}</div>` : `<div class="simpul"><h4>${esc(jab)}</h4></div>`;
 const barisDivisi = (jab, nama, nim) => `<p>${esc(jab)}</p><h4>${esc(nama)}</h4>${nim ? `<p class="num">NIM ${esc(nim)}</p>` : ''}`;
@@ -97,8 +95,7 @@ const barisInti = o => {
   if (isi.length) isi.splice(t, 0, '<i class="poros"></i>');
   return atasBso(o.wakil) + (isi.length ? `<div class="cols inti" style="--t:${t}">${isi.join('')}</div>` : '');
 };
-const bagianBso = o => `<div class="glass panel bso"><div class="koor">${simpul('DPH', LEMBAGA.DPH.ketua[3], LEMBAGA.DPH.ketua[0], o.garisDph)}${simpul('BPH', J.ketua, BPH.ketua[0], o.garisKahim)}</div>
-  <div class="nama">${o.logo ? `<img src="${esc(o.logo)}" width="401" height="567" loading="lazy" alt="Logo ${esc(o.nama)}">` : ''}<div><h3>${esc(o.nama)}</h3><p class="mute">${esc(o.kepanjangan)}</p></div></div>
+const bagianBso = o => `<div class="glass panel bso"><div class="nama">${o.logo ? `<img src="${esc(o.logo)}" width="401" height="567" loading="lazy" alt="Logo ${esc(o.nama)}">` : ''}<div><h3>${esc(o.nama)}</h3><p class="mute">${esc(o.kepanjangan)}</p></div></div>
   ${o.judulInti ? `<h3 class="jd">${esc(o.judulInti)}</h3>` : ''}${atasBso(o.ketua, o.label)}${barisInti(o)}${o.komisi.length ? `<div class="turun">${o.judulDivisi ? `<h3>${esc(o.judulDivisi)}</h3>` : ''}</div><div class="cols divisi" style="--n:${Math.min(5, o.komisi.length)}">${o.komisi.map(c => !c.kepala[2] ? kotakDivisi(c) : c.kepala[0] ? kolom(c.nama, c.kepala, c.kepala[3], c.staff.length ? daftar(c.staff, s => s.jabatan || c.peran) : '') : `<div class="div"><h3>${esc(c.nama)}</h3>${daftar(c.staff, s => s.jabatan || c.peran)}</div>`).join('')}</div>` : ''}
   ${o.ketua[3] || o.inti.length || o.komisi.length ? '' : '<p class="mute kosongan">Susunan pengurus belum diisi.</p>'}${(o.proker || []).length ? proker([['', o.proker]]) : ''}${o.foto ? album([o.foto, o.fotoJudul || o.nama, o.atur]) : ''}</div>`;
 

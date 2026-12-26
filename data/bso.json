@@ -1,13 +1,11 @@
 {
   "judul": "IATMI SM ITERA",
-  "teks": "IATMI SM ITERA adalah Badan Semi Otonom (BSO) di bawah naungan HMMG PETROVANDRA yang memiliki kepengurusan sendiri dan berkoordinasi dengan Ketua Himpunan serta Ketua DPH.",
+  "teks": "IATMI SM ITERA adalah Seksi Mahasiswa dari Ikatan Ahli Teknik Perminyakan Indonesia (IATMI) di Institut Teknologi Sumatera. IATMI sendiri merupakan organisasi profesi di bidang teknik perminyakan yang berdiri sejak 7 Juni 1979. Melalui lima divisinya, IATMI SM ITERA bergerak di bidang riset dan pendidikan, hubungan masyarakat, sumber daya manusia, desain, serta pengembangan usaha.\n\nDi lingkungan HMMG PETROVANDRA, IATMI SM ITERA berstatus Badan Semi Otonom (BSO). Artinya, IATMI SM ITERA memiliki kepengurusan sendiri dan berkoordinasi dengan Ketua Himpunan serta Ketua DPH.",
   "organisasi": [
     {
       "nama": "IATMI SM ITERA",
       "kepanjangan": "Ikatan Ahli Teknik Perminyakan Indonesia\nSeksi Mahasiswa Institut Teknologi Sumatera",
       "logo": "/img/bso-iatmi.webp",
-      "garisKahim": "Koordinasi",
-      "garisDph": "Koordinasi",
       "label": "President",
       "judulInti": "Executive Board",
       "ketua": {
