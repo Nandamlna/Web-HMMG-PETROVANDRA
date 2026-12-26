@@ -12,13 +12,17 @@
         "nama": "Muhammad Dhorisfar Riguska",
         "nim": "123480053",
         "jabatan": "President",
-        "foto": ""
+        "foto": "",
+        "fotoLink": "https://drive.google.com/file/d/1XA9oIngIpdhtAogl9c55BcOo7E6TDF6T/view?usp=drive_link",
+        "fotoAtur": "50 97 1.39"
       },
       "wakil": {
         "nama": "Muhammad Al Faza Deannova",
         "nim": "123480028",
         "jabatan": "Vice President",
-        "foto": ""
+        "foto": "",
+        "fotoLink": "https://drive.google.com/file/d/1nafIKHlaNoVzHRUcsL-zWMwLEJldZflV/view?usp=sharing",
+        "fotoAtur": "46 100 1.25"
       },
       "inti": [
         {
