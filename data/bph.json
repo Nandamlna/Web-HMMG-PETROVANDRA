@@ -19,37 +19,41 @@
         "nama": "A. Ghibran Al Faqih",
         "nim": "123480054",
         "foto": "/img/p-ghibran.jpg",
-        "jabatan": "Sekertaris Umum 1",
         "fotoLink": "https://drive.google.com/file/d/1gTqPzICDHaz3KRnwRluwrN8V0AlwVRG2/view?usp=sharing",
-        "fotoAtur": "8 50 1"
+        "fotoAtur": "8 50 1",
+        "jabatan": "Sekertaris Umum 1"
       },
       {
         "nama": "Winda Jogita Siregar",
         "nim": "123480037",
         "foto": "/img/p-winda.jpg",
-        "jabatan": "Sekertaris Umum 2",
         "fotoLink": "https://drive.google.com/file/d/1KstpXZAdxxE9dY8uH8BWBO7SgbAemoYp/view?usp=sharing",
-        "fotoAtur": "53.5 50 1"
+        "fotoAtur": "53.5 50 1",
+        "jabatan": "Sekertaris Umum 2"
       },
       {
         "nama": "Levania Anggesta",
         "nim": "123480060",
         "foto": "/img/p-levania.jpg",
-        "jabatan": "Bendahara Umum 1",
         "fotoLink": "https://drive.google.com/file/d/1HEkailwM3Qf2xe0SN6G5iKg-1LSu5tv-/view?usp=drive_link",
-        "fotoAtur": "52 50 1.16"
+        "fotoAtur": "52 50 1.16",
+        "jabatan": "Bendahara Umum 1"
       },
       {
         "nama": "Depa Rouli Nainggolan",
         "nim": "123480034",
         "foto": "/img/p-depa.jpg",
-        "jabatan": "Bendahara Umum 2",
         "fotoLink": "https://drive.google.com/file/d/15S9Ks6fOisLY_qjHvllz09KdRhH_tyIp/view?usp=drive_link",
-        "fotoAtur": "48.5 50 1.17"
+        "fotoAtur": "48.5 50 1.17",
+        "jabatan": "Bendahara Umum 2"
       }
     ],
     "fotoBersama": "/img/g-kesekjenan.jpg",
+    "fotoBersamaLink": "https://drive.google.com/file/d/1ODQWGB2Iqdk7YW0uhdI_y4vQrDjOvI_4/view?usp=drive_link",
+    "fotoBersamaAtur": "50 27.5 1",
     "fotoSekben": "/img/g-kesekbenan.jpg",
+    "fotoSekbenLink": "https://drive.google.com/file/d/1QYC4VTcBSfGehP7kuE6n-IVXBXTry9V3/view?usp=drive_link",
+    "fotoSekbenAtur": "50 45.5 1",
     "proker": [
       {
         "kelompok": "Ketua Himpunan & Sekretaris Jendral",
@@ -113,17 +117,15 @@
           }
         ]
       }
-    ],
-    "fotoBersamaLink": "https://drive.google.com/file/d/1ODQWGB2Iqdk7YW0uhdI_y4vQrDjOvI_4/view?usp=drive_link",
-    "fotoBersamaAtur": "50 27.5 1",
-    "fotoSekbenLink": "https://drive.google.com/file/d/1QYC4VTcBSfGehP7kuE6n-IVXBXTry9V3/view?usp=drive_link",
-    "fotoSekbenAtur": "50 45.5 1"
+    ]
   },
   "departemen": [
     {
       "nama": "Eksternal",
       "singkat": "Eksternal",
       "fotoBersama": "/img/g-eksternal.jpg",
+      "fotoBersamaLink": "https://drive.google.com/file/d/1WWMzlCSE7Zs3kzvDoMCEDPAZBKZaRubt/view?usp=sharing",
+      "fotoBersamaAtur": "50 23 1",
       "kepala": {
         "nama": "Talentio Avicena",
         "nim": "123480010",
@@ -142,6 +144,8 @@
           "nama": "Divisi Ekstra Kampus",
           "singkat": "Ekstra Kampus",
           "fotoBersama": "/img/g-ekstra.jpg",
+          "fotoBersamaLink": "https://drive.google.com/file/d/1A991A_S9VKzZmmvFQusTkh8zW4gFqZS5/view?usp=sharing",
+          "fotoBersamaAtur": "50 22.5 1",
           "kepala": {
             "nama": "Rayhan Ramadhan Kesuma",
             "nim": "123480078",
@@ -205,14 +209,14 @@
             {
               "nama": "HMMG Peduli"
             }
-          ],
-          "fotoBersamaLink": "https://drive.google.com/file/d/1A991A_S9VKzZmmvFQusTkh8zW4gFqZS5/view?usp=sharing",
-          "fotoBersamaAtur": "50 22.5 1"
+          ]
         },
         {
           "nama": "Divisi Intra Kampus",
           "singkat": "Intra Kampus",
           "fotoBersama": "/img/g-intra.jpg",
+          "fotoBersamaLink": "https://drive.google.com/file/d/1X3B5HqUX01q4b2POLrkdrWIc6bdLHcSi/view?usp=drive_link",
+          "fotoBersamaAtur": "50 35 1",
           "kepala": {
             "nama": "Siska Anjelina",
             "nim": "123480072",
@@ -267,18 +271,16 @@
             {
               "nama": "HMMG Sigap"
             }
-          ],
-          "fotoBersamaLink": "https://drive.google.com/file/d/1X3B5HqUX01q4b2POLrkdrWIc6bdLHcSi/view?usp=drive_link",
-          "fotoBersamaAtur": "50 35 1"
+          ]
         }
-      ],
-      "fotoBersamaLink": "https://drive.google.com/file/d/1WWMzlCSE7Zs3kzvDoMCEDPAZBKZaRubt/view?usp=sharing",
-      "fotoBersamaAtur": "50 23 1"
+      ]
     },
     {
       "nama": "Internal",
       "singkat": "Internal",
       "fotoBersama": "/img/g-internal.jpg",
+      "fotoBersamaLink": "https://drive.google.com/file/d/1lTCuYOe77bRMRAtS-wCmN_cGJM26oa35/view?usp=drive_link",
+      "fotoBersamaAtur": "50 78 1",
       "kepala": {
         "nama": "Muhammad Raffi Anbiya",
         "nim": "123480070",
@@ -298,6 +300,8 @@
           "nama": "Divisi Harmonisasi",
           "singkat": "Harmonisasi",
           "fotoBersama": "/img/g-harmonisasi.jpg",
+          "fotoBersamaLink": "https://drive.google.com/file/d/1H8K1ussBncyvRf17P8yoU4AsYYCW4gk0/view?usp=sharing",
+          "fotoBersamaAtur": "53 39 1.23",
           "kepala": {
             "nama": "Fajri Fadillah",
             "nim": "123480011",
@@ -373,14 +377,14 @@
             {
               "nama": "Ngobar with HMMG"
             }
-          ],
-          "fotoBersamaLink": "https://drive.google.com/file/d/1H8K1ussBncyvRf17P8yoU4AsYYCW4gk0/view?usp=sharing",
-          "fotoBersamaAtur": "53 39 1.23"
+          ]
         },
         {
           "nama": "Divisi Kerohanian",
           "singkat": "Kerohanian",
           "fotoBersama": "/img/g-kerohanian.jpg",
+          "fotoBersamaLink": "https://drive.google.com/file/d/1GMZSSX6f4ediw2K7Vr_y6QiSZ6bmXYPF/view?usp=drive_link",
+          "fotoBersamaAtur": "50 50 1.15",
           "kepala": {
             "nama": "Raafi Agus Pratama",
             "nim": "123480058",
@@ -449,18 +453,16 @@
             {
               "nama": "Drilling Wisdom (Quotes)"
             }
-          ],
-          "fotoBersamaLink": "https://drive.google.com/file/d/1GMZSSX6f4ediw2K7Vr_y6QiSZ6bmXYPF/view?usp=drive_link",
-          "fotoBersamaAtur": "50 50 1.15"
+          ]
         }
-      ],
-      "fotoBersamaLink": "https://drive.google.com/file/d/1lTCuYOe77bRMRAtS-wCmN_cGJM26oa35/view?usp=drive_link",
-      "fotoBersamaAtur": "50 78 1"
+      ]
     },
     {
       "nama": "MEDKOMINFO (Media Komunikasi dan Informasi)",
       "singkat": "Medkominfo",
       "fotoBersama": "/img/g-medkominfo.jpg",
+      "fotoBersamaLink": "https://drive.google.com/file/d/1Fan0JMtNmcJj-HTb0pmydt4MDQOgav_o/view?usp=sharing",
+      "fotoBersamaAtur": "76 88.5 1.05",
       "kepala": {
         "nama": "Nanda Maulana Yusuf",
         "nim": "123480016",
@@ -480,6 +482,8 @@
           "nama": "Divisi Desain",
           "singkat": "Desain",
           "fotoBersama": "/img/g-desain.jpg",
+          "fotoBersamaLink": "https://drive.google.com/file/d/1KqHSJKAvn3G4O64LGD4CG6XaQwATk5Hr/view?usp=sharing",
+          "fotoBersamaAtur": "50 42 1",
           "kepala": {
             "nama": "Arifin Ilham Isyaqi",
             "nim": "123480029",
@@ -530,14 +534,13 @@
             {
               "nama": "Website HMMG PETROVANDRA"
             }
-          ],
-          "fotoBersamaLink": "https://drive.google.com/file/d/1KqHSJKAvn3G4O64LGD4CG6XaQwATk5Hr/view?usp=sharing",
-          "fotoBersamaAtur": "50 42 1"
+          ]
         },
         {
           "nama": "Divisi PUBDOK (Publikasi Dokumentasi)",
           "singkat": "Pubdok",
           "fotoBersama": "/img/g-pubdok.jpg",
+          "fotoBersamaLink": "https://drive.google.com/file/d/1OZLr_ktPWiEnve35g6jgFwDCZMghqsgz/view?usp=sharing",
           "kepala": {
             "nama": "Rafi Ramadhani Putra",
             "nim": "123480068",
@@ -596,17 +599,15 @@
             {
               "nama": "Konten Media Sosial"
             }
-          ],
-          "fotoBersamaLink": "https://drive.google.com/file/d/1OZLr_ktPWiEnve35g6jgFwDCZMghqsgz/view?usp=sharing"
+          ]
         }
-      ],
-      "fotoBersamaLink": "https://drive.google.com/file/d/1Fan0JMtNmcJj-HTb0pmydt4MDQOgav_o/view?usp=sharing",
-      "fotoBersamaAtur": "76 88.5 1.05"
+      ]
     },
     {
       "nama": "PSDA (Pengembangan Sumber Daya Anggota)",
       "singkat": "PSDA",
       "fotoBersama": "/img/g-psda.jpg",
+      "fotoBersamaLink": "https://drive.google.com/file/d/1VVisZI4eQXA1ihRkiXuuwMnhf8a49Key/view?usp=sharing",
       "kepala": {
         "nama": "Dedy Kurniawan S. Siburian",
         "nim": "123480055",
@@ -615,7 +616,7 @@
       },
       "sekben": {
         "nama": "Mercy Ernes Menoniat Laoli",
-        "nim": "124480017",
+        "nim": "124480043",
         "foto": "/img/p-mercy.jpg",
         "fotoLink": "https://drive.google.com/file/d/1zuLf5-EnxBFTCplABWrmkMDgZs7baKO-/view?usp=drive_link",
         "fotoAtur": "90.5 69.5 1.37"
@@ -625,6 +626,8 @@
           "nama": "Divisi Mikat (Minat dan Bakat)",
           "singkat": "Mikat",
           "fotoBersama": "/img/g-mikat.jpg",
+          "fotoBersamaLink": "https://drive.google.com/file/d/1j7QCrc-Fn2l1aY8zXYdXhGgNi8eedt8P/view?usp=drive_link",
+          "fotoBersamaAtur": "50 21.5 1",
           "kepala": {
             "nama": "Muhammad Jusuf Firdaus",
             "nim": "123480040",
@@ -682,14 +685,14 @@
             {
               "nama": "Ngebat (Ngeband Bareng Minat Bakat)"
             }
-          ],
-          "fotoBersamaLink": "https://drive.google.com/file/d/1j7QCrc-Fn2l1aY8zXYdXhGgNi8eedt8P/view?usp=drive_link",
-          "fotoBersamaAtur": "50 21.5 1"
+          ]
         },
         {
           "nama": "Divisi P2K (Pengembangan profesi dan keilmuan)",
           "singkat": "P2K",
           "fotoBersama": "/img/g-p2k.jpg",
+          "fotoBersamaLink": "https://drive.google.com/file/d/10Z51dMQ3S4aJSPB3bG6WOOPxSzVvidTV/view?usp=drive_link",
+          "fotoBersamaAtur": "50 5 1",
           "kepala": {
             "nama": "Riris Madeline Sunshine",
             "nim": "123480018",
@@ -742,17 +745,16 @@
             {
               "nama": "Migas Fair"
             }
-          ],
-          "fotoBersamaLink": "https://drive.google.com/file/d/10Z51dMQ3S4aJSPB3bG6WOOPxSzVvidTV/view?usp=drive_link",
-          "fotoBersamaAtur": "50 5 1"
+          ]
         }
-      ],
-      "fotoBersamaLink": "https://drive.google.com/file/d/1VVisZI4eQXA1ihRkiXuuwMnhf8a49Key/view?usp=sharing"
+      ]
     },
     {
       "nama": "Kaderisasi",
       "singkat": "Kaderisasi",
       "fotoBersama": "/img/g-kaderisasi.jpg",
+      "fotoBersamaLink": "https://drive.google.com/file/d/1zvw9pbmibEpPymZWuSCIJucdkVZ1pnl9/view?usp=drive_link",
+      "fotoBersamaAtur": "50 27 1",
       "kepala": {
         "nama": "Asril Mufli Hawari Sibuea",
         "nim": "123480013",
@@ -771,6 +773,8 @@
           "nama": "Divisi Eksekutor",
           "singkat": "Eksekutor",
           "fotoBersama": "/img/g-eksekutor.jpg",
+          "fotoBersamaLink": "https://drive.google.com/file/d/1e1mHvR09w-_4NPdf0jFYanK8lYvdCWZ7/view?usp=drive_link",
+          "fotoBersamaAtur": "50 56 1",
           "kepala": {
             "nama": "Sulaiman Hadi",
             "nim": "123480082",
@@ -840,14 +844,14 @@
             {
               "nama": "Inagurasi"
             }
-          ],
-          "fotoBersamaLink": "https://drive.google.com/file/d/1e1mHvR09w-_4NPdf0jFYanK8lYvdCWZ7/view?usp=drive_link",
-          "fotoBersamaAtur": "50 56 1"
+          ]
         },
         {
           "nama": "Divisi Konseptor",
           "singkat": "Konseptor",
           "fotoBersama": "/img/g-konseptor.jpg",
+          "fotoBersamaLink": "https://drive.google.com/file/d/1LHjsrTkDOBjHLJRJ4qoSqfJsZ2P2wuVS/view?usp=drive_link",
+          "fotoBersamaAtur": "50 41.5 1",
           "kepala": {
             "nama": "Michael Wiranata Sitompul",
             "nim": "123480046",
@@ -902,13 +906,9 @@
             {
               "nama": "Inagurasi"
             }
-          ],
-          "fotoBersamaLink": "https://drive.google.com/file/d/1LHjsrTkDOBjHLJRJ4qoSqfJsZ2P2wuVS/view?usp=drive_link",
-          "fotoBersamaAtur": "50 41.5 1"
+          ]
         }
-      ],
-      "fotoBersamaLink": "https://drive.google.com/file/d/1zvw9pbmibEpPymZWuSCIJucdkVZ1pnl9/view?usp=drive_link",
-      "fotoBersamaAtur": "50 27 1"
+      ]
     },
     {
       "nama": "Kewirausahaan",
