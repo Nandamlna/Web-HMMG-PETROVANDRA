@@ -876,11 +876,8 @@ content:
           label: Jabatan
           type: string
         label: Kepala divisi
-      - name: peran
-        label: Sebutan staff
-        type: string
       - name: staff
-        label: Staff
+        label: Wakil, sekretaris, dan anggota
         type: object
         list: true
         fields:
@@ -889,6 +886,9 @@ content:
           type: string
         - name: nim
           label: NIM
+          type: string
+        - name: jabatan
+          label: Jabatan
           type: string
     - name: proker
       label: Program kerja
