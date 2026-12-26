@@ -166,13 +166,18 @@ $('dekat').innerHTML = depan.length ? depan.slice(0, 3).map(a => `<p><b>${esc(a.
 /* ---------- Hall of Fame ---------- */
 const KAT = Object.fromEntries(Object.entries(TULISAN.kategori).map(([k, v]) => [k, v.nama]));
 // El Petrovandra: prestasi berbentuk "jenis | baris utama | baris kecil"; jenisnya menentukan bagian tempat kartunya tampil.
-const JENIS = ['Staff of The Year', 'Best Staff of The Departemen', 'Staff of The Month'];
-const jenisEl = r => JENIS.find(j => r[4].toLowerCase().startsWith(j.toLowerCase())) || JENIS[2];
+const JENIS = ['Staff of The Year', 'Department of The Year', 'Best Staff of The Departemen', 'Staff of The Month'];
+const jenisEl = r => JENIS.find(j => r[4].toLowerCase().startsWith(j.toLowerCase())) || JENIS[3];
 // Tahun ikut di belakang jenisnya ("Staff of The Year 2026"), jadi tiap tahun punya judul bagian sendiri.
 const judulEl = r => jenisEl(r) + (r[4].split('|')[0].match(/ \d{4}(?=\s*$)/) || [''])[0];
 const barisEl = r => r[4].split('|').map(x => x.trim()).filter(x => x && x.toLowerCase() !== judulEl(r).toLowerCase()).map((x, i) => `<p class="${i ? 'mute sm' : 't'}">${esc(x)}</p>`).join('');
 const kartuHof = r => {
   const [nama, nim, ang, kat, apa, oleh, f, a] = r, el = kat === 'EL';
+  // Department of The Year: yang ditonjolkan departemennya, lalu nama kepala departemennya.
+  if (el && jenisEl(r) === JENIS[1]) {
+    const dep = apa.split('|')[1]?.trim() || '';
+    return `<li class="glass rise"><h3>${esc(dep)}</h3><p class="mute sm">${esc(SITUS.kabinet)}</p><p class="k">${esc(KAT.EL.replace(/\(.*\)/, `(${judulEl(r)})`))}</p><p class="t">${esc(nama)}</p><p class="mute sm">Kepala ${esc(dep)}</p></li>`;
+  }
   return `<li class="glass rise${apa.includes('\n') ? ' penuh' : ''}">${f && SITUS.fotoRekor ? `<div class="im"><img src="${esc(f)}" width="382" height="158" loading="lazy" alt="Poster apresiasi ${esc(nama)}"${letak(a)}></div>` : ''}
     <h3>${esc(nama)}</h3>${nim ? `<p class="mute sm num">NIM ${esc(nim)}, Angkatan ${esc(ang)}</p>` : ''}<p class="k">${esc(el ? KAT.EL.replace(/\(.*\)/, `(${judulEl(r).replace(/ of The Departemen.*/, '')})`) : KAT[kat])}</p>${el ? barisEl(r) : `<p class="t">${esc(apa)}</p>${oleh && kat === 'KETUPLAK' ? `<p class="mute sm">Penyelenggara: ${esc(oleh)}</p>` : ''}`}</li>`;
 };
@@ -182,8 +187,12 @@ function gambarHof() {
   const d = REKOR.filter(r => !hf || r[3] === hf), el = d.filter(r => r[3] === 'EL');
   const bagian = (judul, isi, c = '') => isi.length ? `${judul ? `<h2 class="tk">${esc(judul)}</h2>` : ''}<ul class="hof ${c}">${isi.map(kartuHof).join('')}</ul>` : '';
   $('hn').textContent = `${d.length} rekor`;
+  const isiEl = t => el.filter(r => judulEl(r) === t), jenis = j => [...new Set(el.filter(r => jenisEl(r) === j).map(judulEl))].sort().reverse();
+  // Staff dan Department of The Year pada tahun yang sama tampil berdampingan.
+  const tahun = [...new Set([...jenis(JENIS[0]), ...jenis(JENIS[1])].map(t => t.match(/ \d{4}$|$/)[0]))].sort().reverse();
+  const puncak = tahun.map(y => `<div class="pasang">${[JENIS[0], JENIS[1]].map(j => isiEl(j + y)).map(x => x.length ? `<div>${bagian(judulEl(x[0]), x, 'puncak')}</div>` : '').join('')}</div>`).join('');
   const kabinet = isi => isi.length ? `<p class="kbn">${esc(SITUS.kabinet)}</p>` : '', milik = k => d.filter(r => r[3] === k);
-  $('hof').innerHTML = kabinet(el) + JENIS.map((j, i) => [...new Set(el.filter(r => jenisEl(r) === j).map(judulEl))].sort().reverse().map(t => bagian(t, el.filter(r => judulEl(r) === t), ['puncak', 'best', ''][i])).join('')).join('')
+  $('hof').innerHTML = kabinet(el) + puncak + JENIS.slice(2).map((j, i) => jenis(j).map(t => bagian(t, isiEl(t), i ? '' : 'best')).join('')).join('')
     + bagian(hf ? '' : KAT.LOMBA, milik('LOMBA')) + (hf ? kabinet(milik('KETUPLAK')) : '') + bagian(hf ? '' : KAT.KETUPLAK, milik('KETUPLAK'));
 }
 $('hf').onclick = e => { if ('v' in e.target.dataset) { hf = e.target.dataset.v; gambarHof(); } };
