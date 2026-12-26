@@ -127,12 +127,15 @@
       "kepala": {
         "nama": "Talentio Avicena",
         "nim": "123480010",
-        "foto": "/img/p-talentio.jpg"
+        "foto": "/img/p-talentio.jpg",
+        "fotoLink": "https://drive.google.com/file/d/1v56lNu0xXH8yxmQAriDU1SZ7RA4acu8d/view?usp=drive_link"
       },
       "sekben": {
         "nama": "Callysta Aurina Kania Hatta",
         "nim": "124480010",
-        "foto": "/img/p-callysta.jpg"
+        "foto": "/img/p-callysta.jpg",
+        "fotoLink": "https://drive.google.com/file/d/1zuLf5-EnxBFTCplABWrmkMDgZs7baKO-/view?usp=drive_link",
+        "fotoAtur": "57.5 0 1.51"
       },
       "divisi": [
         {
@@ -142,7 +145,8 @@
           "kepala": {
             "nama": "Rayhan Ramadhan Kesuma",
             "nim": "123480078",
-            "foto": "/img/p-rayhan.jpg"
+            "foto": "/img/p-rayhan.jpg",
+            "fotoLink": "https://drive.google.com/file/d/1xSs4NoB5njltgTfYHSdwKMkDE4QOyzs7/view?usp=drive_link"
           },
           "staff": [
             {
@@ -201,7 +205,9 @@
             {
               "nama": "HMMG Peduli"
             }
-          ]
+          ],
+          "fotoBersamaLink": "https://drive.google.com/file/d/1A991A_S9VKzZmmvFQusTkh8zW4gFqZS5/view?usp=sharing",
+          "fotoBersamaAtur": "50 22.5 1"
         },
         {
           "nama": "Divisi Intra Kampus",
@@ -210,7 +216,9 @@
           "kepala": {
             "nama": "Siska Anjelina",
             "nim": "123480072",
-            "foto": "/img/p-siska.jpg"
+            "foto": "/img/p-siska.jpg",
+            "fotoLink": "https://drive.google.com/file/d/1eekVGXyYv6YSXToJJswHEA-5GcIbiMBC/view?usp=drive_link",
+            "fotoAtur": "51 50 1"
           },
           "staff": [
             {
@@ -259,9 +267,13 @@
             {
               "nama": "HMMG Sigap"
             }
-          ]
+          ],
+          "fotoBersamaLink": "https://drive.google.com/file/d/1X3B5HqUX01q4b2POLrkdrWIc6bdLHcSi/view?usp=drive_link",
+          "fotoBersamaAtur": "50 35 1"
         }
-      ]
+      ],
+      "fotoBersamaLink": "https://drive.google.com/file/d/1WWMzlCSE7Zs3kzvDoMCEDPAZBKZaRubt/view?usp=sharing",
+      "fotoBersamaAtur": "50 23 1"
     },
     {
       "nama": "Internal",
