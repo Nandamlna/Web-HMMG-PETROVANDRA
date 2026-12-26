@@ -166,11 +166,13 @@ const KAT = Object.fromEntries(Object.entries(TULISAN.kategori).map(([k, v]) => 
 // El Petrovandra: prestasi berbentuk "jenis | baris utama | baris kecil"; jenisnya menentukan bagian tempat kartunya tampil.
 const JENIS = ['Staff of The Year', 'Best Staff of The Departemen', 'Staff of The Month'];
 const jenisEl = r => JENIS.find(j => r[4].toLowerCase().startsWith(j.toLowerCase())) || JENIS[2];
-const barisEl = r => r[4].split('|').map(x => x.trim()).filter(x => x && x.toLowerCase() !== jenisEl(r).toLowerCase()).map((x, i) => `<p class="${i ? 'mute sm' : 't'}">${esc(x)}</p>`).join('');
+// Tahun ikut di belakang jenisnya ("Staff of The Year 2026"), jadi tiap tahun punya judul bagian sendiri.
+const judulEl = r => jenisEl(r) + (r[4].split('|')[0].match(/ \d{4}(?=\s*$)/) || [''])[0];
+const barisEl = r => r[4].split('|').map(x => x.trim()).filter(x => x && x.toLowerCase() !== judulEl(r).toLowerCase()).map((x, i) => `<p class="${i ? 'mute sm' : 't'}">${esc(x)}</p>`).join('');
 const kartuHof = r => {
   const [nama, nim, ang, kat, apa, oleh, f, a] = r, el = kat === 'EL';
   return `<li class="glass rise">${f && SITUS.fotoRekor ? `<div class="im"><img src="${esc(f)}" width="382" height="158" loading="lazy" alt="Poster apresiasi ${esc(nama)}"${letak(a)}></div>` : ''}
-    <h3>${esc(nama)}</h3>${nim ? `<p class="mute sm num">NIM ${esc(nim)}, Angkatan ${esc(ang)}</p>` : ''}<p class="k">${esc(el ? KAT.EL.replace(/\(.*\)/, `(${jenisEl(r).replace(' of The Departemen', '')})`) : KAT[kat])}</p>${el ? barisEl(r) : `<p class="t">${esc(apa)}</p>${oleh ? `<p class="mute sm">Penyelenggara: ${esc(oleh)}</p>` : ''}`}</li>`;
+    <h3>${esc(nama)}</h3>${nim ? `<p class="mute sm num">NIM ${esc(nim)}, Angkatan ${esc(ang)}</p>` : ''}<p class="k">${esc(el ? KAT.EL.replace(/\(.*\)/, `(${judulEl(r).replace(/ of The Departemen.*/, '')})`) : KAT[kat])}</p>${el ? barisEl(r) : `<p class="t">${esc(apa)}</p>${oleh ? `<p class="mute sm">Penyelenggara: ${esc(oleh)}</p>` : ''}`}</li>`;
 };
 let hf = '';
 function gambarHof() {
@@ -178,7 +180,7 @@ function gambarHof() {
   const d = REKOR.filter(r => !hf || r[3] === hf), el = d.filter(r => r[3] === 'EL');
   const bagian = (judul, isi, c = '') => isi.length ? `${judul ? `<h2 class="tk">${esc(judul)}</h2>` : ''}<ul class="hof ${c}">${isi.map(kartuHof).join('')}</ul>` : '';
   $('hn').textContent = `${d.length} rekor`;
-  $('hof').innerHTML = (el.length ? `<p class="kbn">${esc(SITUS.kabinet)}</p>` : '') + JENIS.map((j, i) => bagian(j, el.filter(r => jenisEl(r) === j), ['puncak', 'best', ''][i])).join('')
+  $('hof').innerHTML = (el.length ? `<p class="kbn">${esc(SITUS.kabinet)}</p>` : '') + JENIS.map((j, i) => [...new Set(el.filter(r => jenisEl(r) === j).map(judulEl))].sort().reverse().map(t => bagian(t, el.filter(r => judulEl(r) === t), ['puncak', 'best', ''][i])).join('')).join('')
     + ['LOMBA', 'KETUPLAK'].map(k => bagian(hf ? '' : KAT[k], d.filter(r => r[3] === k))).join('');
 }
 $('hf').onclick = e => { if ('v' in e.target.dataset) { hf = e.target.dataset.v; gambarHof(); } };

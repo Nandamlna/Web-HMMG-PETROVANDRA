@@ -159,12 +159,12 @@ async function simpan() {
 // [kunci, sebutan, jenis, keterangan]. "baris" = satu link per baris, "koma" = dipisah koma.
 const DRIVE = 'Akses berkasnya harus "Siapa saja yang memiliki link".';
 const ISIAN = {
-  rekor: [['nama', 'Nama'], ['nim', 'NIM', 'nim'], ['angkatan', 'Angkatan', 'tahun'], ['kategori', 'Kategori', 'kategori'], ['prestasi', 'Prestasi', 'panjang', 'Untuk El Petrovandra, terisi otomatis dari NIM. Sesuaikan bulannya, jangan hapus tanda |.'], ['penyelenggara', 'Penyelenggara'], ['fotoLink', 'Link Google Drive untuk foto', 'link', DRIVE]],
+  rekor: [['nama', 'Nama'], ['nim', 'NIM', 'nim'], ['angkatan', 'Angkatan', 'tahun'], ['kategori', 'Kategori', 'kategori'], ['prestasi', 'Prestasi', 'panjang', 'Untuk El Petrovandra, terisi otomatis dari NIM. Sesuaikan bulan atau tahunnya, jangan hapus tanda |.'], ['penyelenggara', 'Penyelenggara'], ['fotoLink', 'Link Google Drive untuk foto', 'link', DRIVE]],
   agenda: [['judul', 'Judul'], ['tanggal', 'Tanggal', 'date'], ['tempat', 'Tempat'], ['teks', 'Keterangan', 'panjang'], ['fotoLink', 'Link Google Drive untuk foto', 'baris', 'Satu link per baris, satu link untuk satu foto. ' + DRIVE], ['videoLink', 'Link video Drive atau YouTube', 'baris', 'Satu link per baris. Boleh kosong.']],
   arsip: [['judul', 'Judul'], ['penulis', 'Penulis'], ['tipe', 'Tipe dokumen', 'tipe', 'Contoh: Laporan, Makalah, Modul.'], ['tahun', 'Tahun terbit', 'tahun'], ['kunci', 'Kata kunci', 'koma', 'Pisahkan dengan koma. Boleh kosong.'], ['url', 'Link dokumen', 'url', 'Link https. Bila dari Drive, aksesnya harus "Siapa saja yang memiliki link".']],
 };
 const JUDUL = { rekor: 'nama', agenda: 'judul', arsip: 'judul' }, SEBUT = { rekor: 'penghargaan', agenda: 'kegiatan', arsip: 'dokumen' };
-// Penghargaan El Petrovandra ditulis "jenis | baris utama | baris kecil"; unitnya dicari lewat NIM di data pengurus.
+// Penghargaan El Petrovandra ditulis "jenis tahun | baris utama | baris kecil" (Staff of The Month tanpa tahun di depan); unitnya dicari lewat NIM di data pengurus.
 const JENIS = ['Staff of The Month', 'Best Staff of The Departemen', 'Staff of The Year'];
 const jenisEl = t => JENIS.find(j => t.toLowerCase().startsWith(j.toLowerCase()));
 function unit(nim) {
@@ -177,7 +177,8 @@ function isiEl() {
   const lama = borang.prestasi, u = unit(borang.nim), jenis = $('[data-jenis] select').value;
   if (borang.kategori !== 'EL' || !u || (lama && !jenisEl(lama))) return;
   const bulan = jenisEl(lama) === JENIS[0] && lama.split('|')[1]?.trim() || new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
-  $('[data-k=prestasi]').value = borang.prestasi = [jenis, ...(jenis === JENIS[0] ? [bulan, u.join(' - ')] : jenis === JENIS[1] ? u : [SITUS.kabinet, u.join(' - ')])].join(' | ');
+  const tahun = lama.split('|')[0].match(/\d{4}/)?.[0] || new Date().getFullYear();
+  $('[data-k=prestasi]').value = borang.prestasi = [jenis === JENIS[0] ? jenis : `${jenis} ${tahun}`, ...(jenis === JENIS[0] ? [bulan, u.join(' - ')] : jenis === JENIS[1] ? u : [SITUS.kabinet, u.join(' - ')])].join(' | ');
 }
 const banyak = j => j === 'baris' || j === 'koma', pecah = (t, j) => t.split(j === 'koma' ? ',' : /\s+/).map(x => x.trim()).filter(Boolean);
 // Bentuk isian yang seragam, supaya data lama dan data yang diketik bisa dibandingkan.
