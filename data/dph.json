@@ -8,7 +8,8 @@
     "nama": "Arif Rahman",
     "nim": "123480076",
     "foto": "/img/p-arif.jpg",
-    "jabatan": "Ketua DPH"
+    "jabatan": "Ketua DPH",
+    "fotoLink": "https://drive.google.com/file/d/1vKXtpVXVz37BDL1DN6pkLv4kjwkE4YnP/view?usp=sharing"
   },
   "komisi": [
     {
@@ -17,7 +18,9 @@
         "nama": "Yovanka Hayu",
         "nim": "123480023",
         "foto": "/img/p-yovanka.jpg",
-        "jabatan": "Sekertaris DPH"
+        "jabatan": "Sekertaris DPH",
+        "fotoLink": "https://drive.google.com/file/d/19qAIOY_gMP5XSza-E2ckJcvZvS-Okh9g/view?usp=sharing",
+        "fotoAtur": "37.5 28 1.46"
       },
       "peran": "Staff Sekertaris",
       "staff": [
@@ -33,7 +36,8 @@
         "nama": "Abdurrafi Fahry Arridho",
         "nim": "123480035",
         "foto": "/img/p-abdurrafi.jpg",
-        "jabatan": "Kepala Komisi Pengawasan dan Evaluasi"
+        "jabatan": "Kepala Komisi Pengawasan dan Evaluasi",
+        "fotoLink": "https://drive.google.com/file/d/1QmSqAvC7mtQqeNm3wAoFUC0tRjMjdp77/view?usp=drive_link"
       },
       "peran": "Staff Komisi Pengawasan dan Evaluasi",
       "staff": [
@@ -53,7 +57,9 @@
         "nama": "Hougen Zeulansen Hutagalung",
         "nim": "124480056",
         "foto": "/img/p-hougen.jpg",
-        "jabatan": "Kepala Komisi Tata Kelola dan Sistem"
+        "jabatan": "Kepala Komisi Tata Kelola dan Sistem",
+        "fotoLink": "https://drive.google.com/file/d/1_amXukZ_hwAusa413LdRPzuXosBBpDx9/view?usp=drive_link",
+        "fotoAtur": "41 26 1.91"
       },
       "peran": "Staff Komisi Tata Kelola dan Sistem",
       "staff": [
@@ -93,5 +99,7 @@
       "nama": "PEMIRA HMMG 2026",
       "keterangan": "Menyelenggarakan pemilihan Ketua BPH, Ketua DPH, dan senator periode berikutnya secara demokratis."
     }
-  ]
+  ],
+  "fotoBersamaLink": "https://drive.google.com/file/d/1gPR-HMI3F3kwprn2owq3DYf9igFyWAhX/view?usp=sharing",
+  "fotoBersamaAtur": "50 22 1"
 }
