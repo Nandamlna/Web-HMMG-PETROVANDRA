@@ -159,11 +159,20 @@ async function simpan() {
 // [kunci, sebutan, jenis, keterangan]. "baris" = satu link per baris, "koma" = dipisah koma.
 const DRIVE = 'Akses berkasnya harus "Siapa saja yang memiliki link".';
 const ISIAN = {
-  rekor: [['nama', 'Nama'], ['nim', 'NIM', 'nim'], ['angkatan', 'Angkatan', 'tahun'], ['kategori', 'Kategori', 'kategori'], ['prestasi', 'Prestasi', 'panjang'], ['penyelenggara', 'Penyelenggara'], ['fotoLink', 'Link Google Drive untuk foto', 'link', DRIVE]],
+  rekor: [['nama', 'Nama'], ['nim', 'NIM', 'nim'], ['angkatan', 'Angkatan', 'tahun'], ['kategori', 'Kategori', 'kategori'], ['prestasi', 'Prestasi', 'panjang', 'Untuk El Petrovandra, terisi otomatis dari NIM. Sesuaikan bulannya.'], ['penyelenggara', 'Penyelenggara'], ['fotoLink', 'Link Google Drive untuk foto', 'link', DRIVE]],
   agenda: [['judul', 'Judul'], ['tanggal', 'Tanggal', 'date'], ['tempat', 'Tempat'], ['teks', 'Keterangan', 'panjang'], ['fotoLink', 'Link Google Drive untuk foto', 'baris', 'Satu link per baris, satu link untuk satu foto. ' + DRIVE], ['videoLink', 'Link video Drive atau YouTube', 'baris', 'Satu link per baris. Boleh kosong.']],
   arsip: [['judul', 'Judul'], ['penulis', 'Penulis'], ['tipe', 'Tipe dokumen', 'tipe', 'Contoh: Laporan, Makalah, Modul.'], ['tahun', 'Tahun terbit', 'tahun'], ['kunci', 'Kata kunci', 'koma', 'Pisahkan dengan koma. Boleh kosong.'], ['url', 'Link dokumen', 'url', 'Link https. Bila dari Drive, aksesnya harus "Siapa saja yang memiliki link".']],
 };
 const JUDUL = { rekor: 'nama', agenda: 'judul', arsip: 'judul' }, SEBUT = { rekor: 'penghargaan', agenda: 'kegiatan', arsip: 'dokumen' };
+// El Petrovandra: "Staff of The Month | Bulan Tahun | Departemen - Divisi", unitnya dicari lewat NIM di data pengurus.
+function isiEl() {
+  const awal = 'Staff of The Month', lama = borang.prestasi;
+  if (borang.kategori !== 'EL' || (lama && !lama.startsWith(awal))) return;
+  for (const d of data.bph.departemen) for (const v of d.divisi) if ([v.kepala, ...v.staff].some(s => s.nim === borang.nim)) {
+    const bulan = lama.split('|')[1]?.trim() || new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+    $('[data-k=prestasi]').value = borang.prestasi = `${awal} | ${bulan} | Departemen ${d.singkat} - Divisi ${v.singkat}`;
+  }
+}
 const banyak = j => j === 'baris' || j === 'koma', pecah = (t, j) => t.split(j === 'koma' ? ',' : /\s+/).map(x => x.trim()).filter(Boolean);
 // Bentuk isian yang seragam, supaya data lama dan data yang diketik bisa dibandingkan.
 function bentuk(x = {}) {
@@ -195,6 +204,7 @@ function gambarData() {
   kotak.querySelectorAll('[data-k]').forEach(m => m.oninput = () => {
     const k = m.dataset.k, j = ISIAN[tab].find(x => x[0] === k)[2], sampul = foto && fotoData()[0];
     borang[k] = banyak(j) ? pecah(m.value, j) : j === 'tahun' ? (m.value === '' ? '' : +m.value) : m.value.trim();
+    if (tab === 'rekor' && (k === 'nim' || k === 'kategori')) isiEl();
     if (k === 'fotoLink') { gantiSampul(sampul); tampilFoto(); }
     kabar('');
   });
