@@ -38,9 +38,12 @@ LEMBAGA.BSO.organisasi.forEach(o => {
 const st = { lem: 'BPH', unit: 'kesekjenan', q: '' };
 // Letak foto dari panel admin: "x y perbesaran". Titik tumpu sama dengan posisi, jadi foto tidak pernah lepas dari bingkainya.
 const letak = a => { const [x, y, z] = String(a || '').split(' ').map(Number); return z >= 1 ? ` style="object-position:${x}% ${y}%;transform-origin:${x}% ${y}%;scale:${z}"` : ''; };
-const foto = ([nama, , f, , a]) => f ? `<span class="bk"><img src="${esc(f)}" width="178" height="242" loading="lazy" alt="Foto ${esc(nama)}"${letak(a)}></span>` : `<div class="no" aria-hidden="true">${esc((nama || '?')[0])}</div>`;
+// Foto Drive diminta seukuran bingkainya, bukan selalu 1600 piksel; foto yang diperbesar lewat panel mendapat ukuran lebih besar.
+const potret = (f, a) => f.replace('sz=w1600', `sz=h${Math.min(1600, Math.round(900 * (+String(a || '').split(' ')[2] || 1)))}`);
+const pilihan = (f, ukuran) => f.includes('sz=w1600') ? ` srcset="${[800, 1200, 1600].map(w => `${esc(f.replace('w1600', 'w' + w))} ${w}w`)}" sizes="${ukuran}"` : '';
+const foto = ([nama, , f, , a]) => f ? `<span class="bk"><img src="${esc(potret(f, a))}" width="178" height="242" loading="lazy" alt="Foto ${esc(nama)}"${letak(a)}></span>` : `<div class="no" aria-hidden="true">${esc((nama || '?')[0])}</div>`;
 const orang = (p, jab) => `<div class="p">${foto(p)}<h4>${esc(p[0])}</h4><p>${esc(jab)}</p>${p[1] ? `<p class="mute num">NIM ${esc(p[1])}</p>` : ''}</div>`;
-const grup = (f, judul, a) => !f ? '' : `<figure><span class="bk"><img src="${esc(f)}" width="1600" height="900" loading="lazy" alt="Foto Bersama ${esc(judul)}"${letak(a)}></span><figcaption>Foto Bersama ${esc(judul)}</figcaption></figure>`;
+const grup = (f, judul, a) => !f ? '' : `<figure><span class="bk"><img src="${esc(f)}"${pilihan(f, '(max-width:1060px) 94vw, 970px')} width="1600" height="900" loading="lazy" alt="Foto Bersama ${esc(judul)}"${letak(a)}></span><figcaption>Foto Bersama ${esc(judul)}</figcaption></figure>`;
 const daftar = (arr, ket) => `<ul class="st">${arr.map(s => `<li><span>${esc(s.nama)}</span><span class="mute num">${s.nim}</span>${ket(s) ? `<small>${esc(ket(s))}</small>` : ''}</li>`).join('')}</ul>`;
 const puncak = (p, jab) => `<div class="ketua">${foto(p)}<div><p>${esc(jab)}</p><h3>${esc(p[0])}</h3>${p[1] ? `<p class="mute num">NIM ${esc(p[1])}</p>` : ''}</div></div>`;
 
@@ -182,7 +185,7 @@ $('ev').onclick = e => {
 $('dlg').onclose = () => $('dlgi').innerHTML = '';   // menghentikan video yang masih berputar
 $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
 $('pita').innerHTML = [['kesekjenan', KS.menu, BPH.kesekjenan.foto, BPH.kesekjenan.atur], ['kesekjenan', KS.fotoSekben, BPH.kesekjenan.fotoSekben, BPH.kesekjenan.aturSekben], ...BPH.departemen.map(d => [d.id, 'Departemen ' + d.nama, d.foto, d.atur]),
-  ...['DPH', 'KESENATORAN'].map(k => ['', LEMBAGA[k].fotoJudul, LEMBAGA[k].foto, LEMBAGA[k].atur, k])].filter(x => x[2]).map(([id, n, f, a, lem = 'BPH']) => `<a href="#structure" data-lem="${lem}" data-unit="${id || 'kesekjenan'}"><span class="im"><img src="${esc(f)}" width="878" height="339" loading="lazy" alt="Foto Bersama ${esc(n)}"${letak(a)}></span><span>Foto Bersama ${esc(n)}</span></a>`).join('');
+  ...['DPH', 'KESENATORAN'].map(k => ['', LEMBAGA[k].fotoJudul, LEMBAGA[k].foto, LEMBAGA[k].atur, k])].filter(x => x[2]).map(([id, n, f, a, lem = 'BPH']) => `<a href="#structure" data-lem="${lem}" data-unit="${id || 'kesekjenan'}"><span class="im"><img src="${esc(f)}"${pilihan(f, 'min(86vw,760px)')} width="878" height="339" loading="lazy" alt="Foto Bersama ${esc(n)}"${letak(a)}></span><span>Foto Bersama ${esc(n)}</span></a>`).join('');
 $('pita').onclick = e => { const a = e.target.closest('a'); if (a) { Object.assign(st, { lem: a.dataset.lem, unit: a.dataset.unit, q: '' }); $('cari').value = ''; gambarStruktur(); } };
 document.querySelectorAll('[data-geser]').forEach(b => b.onclick = () => $('pita').scrollBy({ left: b.dataset.geser * ($('pita').firstElementChild.offsetWidth + 16), behavior: 'smooth' }));
 $('dekat').innerHTML = depan.length ? depan.slice(0, 3).map(a => `<p><b>${esc(a.judul)}</b>, ${tgl(a.tanggal)}${di(a)}</p>`).join('') : '<p>Tidak ada agenda terdekat yang dijadwalkan</p>';
@@ -267,7 +270,7 @@ gambarStruktur(); gambarArsip(); gambarAgenda(); gambarHof(); rute(true); pantau
 const ombak = [[1, 26, 2, 9, 34], [2, 17, 3, 8, 52], [2, 13, 5, 5, 72]].map(([a, h1, b, h2, y], i) => {
   let d = 'M0 200';
   for (let x = 0; x <= 2400; x += 20) { const t = x / 1200 * Math.PI * 2; d += `L${x} ${(y + h1 * Math.sin(a * t + i * 2) + h2 * Math.sin(b * t + i)).toFixed(1)}`; }
-  return `<svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path fill="currentColor" d="${d}L2400 200Z"/></svg>`;
+  return `<i><svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path fill="currentColor" d="${d}L2400 200Z"/></svg></i>`;   // <i> yang bergeser: elemen HTML digerakkan GPU, svg tidak
 }).join('');
 // Kontur struktur: garis tertutup di sekitar ketua, tiap garis kelima lebih tebal seperti pada peta kontur.
 document.querySelector('.peta').innerHTML = `<svg class="kontur" viewBox="0 0 1600 860" preserveAspectRatio="xMidYMid slice">${Array.from({ length: 17 }, (_, i) => {
@@ -275,6 +278,19 @@ document.querySelector('.peta').innerHTML = `<svg class="kontur" viewBox="0 0 16
   return `<path d="M${Array.from({ length: 160 }, (_, j) => { const t = j / 80 * Math.PI, k = r * (1 + (.05 + .13 * a) * Math.sin(2 * t + .6) + .07 * a * Math.sin(3 * t + 1.9) + .035 * Math.sin(5 * t + i * .12)); return `${(800 + 1.45 * k * Math.cos(t)).toFixed(1)} ${(400 + .92 * k * Math.sin(t)).toFixed(1)}`; }).join('L')}Z"/>`;
 }).join('')}</svg>`;
 document.querySelectorAll('.head,.hero,.peta').forEach(e => e.insertAdjacentHTML('beforeend', `<div class="laut" aria-hidden="true">${ombak}</div>`));
+
+// Ponsel dan tablet: gerak hias kecil yang harus digambar prosesor cukup 12 kali per detik, dan berhenti selama layar digulir atau di luar layar.
+if (matchMedia('(pointer:coarse)').matches) {
+  const hias = new Set(['riak', 'arus', 'apung', 'alir']); let jalan = [], gulir = 0;
+  const ambil = () => document.getAnimations().forEach(a => { if (hias.has(a.animationName) && a.playState === 'running') { a.pause(); jalan.push(a); } });
+  ambil(); addEventListener('animationstart', e => { if (hias.has(e.animationName)) ambil(); });
+  addEventListener('scroll', () => gulir = performance.now(), { passive: true });
+  setInterval(() => {
+    const t = performance.now(); if (document.hidden || t - gulir < 150) return;
+    jalan = jalan.filter(a => a.playState !== 'idle' && a.effect.target.isConnected);
+    jalan.filter(a => { const r = a.effect.target.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; }).forEach(a => a.currentTime = t);
+  }, 80);
+}
 
 // Angka statistik menghitung naik sekali ketika pertama terlihat.
 if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {

@@ -20,7 +20,7 @@ vec3 toWorld(vec3 p){float c=cos(rb),s=sin(rb);p.yz=vec2(p.y*c-p.z*s,p.y*s+p.z*c
 float tetes(vec3 p){float b=max(p.y-.35,0.);p.x-=.15*b*b;vec2 q=vec2(length(p.xz),p.y);float k=.4667,a=.8844,e=dot(q,vec2(-k,a));
  if(e<0.)return length(q)-1.;if(e>a*2.1)return length(q-vec2(0,2.1))-.02;return dot(q,vec2(a,k))-1.;}
 float iris(vec3 q,float h,float c){vec2 d=vec2(tetes(q+vec3(0,c,0)),abs(q.y)-h)+.03;return min(max(d.x,d.y),0.)+length(max(d,0.))-.03;}
-vec2 map(vec3 p){vec2 m=vec2(9.,0.);for(int i=0;i<5;i++){vec4 g=S[i];float v=iris(p-vec3(g.z,g.x,g.w),g.y,C[i]);if(v<m.x)m=vec2(v,float(i));}return m;}
+vec2 map(vec3 p){vec2 m=vec2(9.,0.);for(int i=0;i<5;i++){vec4 g=S[i];if(abs(p.y-g.x)-g.y>=m.x)continue;float v=iris(p-vec3(g.z,g.x,g.w),g.y,C[i]);if(v<m.x)m=vec2(v,float(i));}return m;}
 vec3 env(vec3 r){r=normalize(r);float a=atan(r.x,r.z);vec3 c=mix(mix(vec3(.012,.05,.09),vec3(.06,.15,.25),r.y*.5+.5),mix(vec3(.55,.6,.6),vec3(.97,.99,.99),r.y*.5+.5),L);
  float k=smoothstep(.34,.26,abs(a+1.05))*smoothstep(-.75,-.6,r.y)*smoothstep(.85,.7,r.y);c+=k*mix(vec3(1.7,1.75,1.75),vec3(.9),L);
  k=smoothstep(.12,.07,abs(a-1.5))*smoothstep(.8,.6,abs(r.y));c+=k*mix(vec3(1.5,1.3,1.),vec3(.5),L);
@@ -52,7 +52,7 @@ const P = gl && gl.createProgram();
 if (gl) { gl.attachShader(P, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}')); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, F)); gl.linkProgram(P); }
 if (!gl || !gl.getProgramParameter(P, gl.LINK_STATUS)) batal();
 else {
-  gl.useProgram(P);
+  gl.useProgram(P); gl.enable(gl.SCISSOR_TEST);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const pa = gl.getAttribLocation(P, 'p'); gl.enableVertexAttribArray(pa); gl.vertexAttribPointer(pa, 2, gl.FLOAT, false, 0, 0);
   const U = Object.fromEntries([...'RYLASCX'].map(k => [k, gl.getUniformLocation(P, k)])), hex = v => [1, 3, 5].map(i => parseInt(v.trim().slice(i, i + 2), 16) / 255);
@@ -61,24 +61,31 @@ else {
   let yaw = .6, spin = 0, gap = calm ? .07 : .5, out = [0, 0, 0, 0, 0], over = -1, last = 0, res = 1, slow = 0, W = 0, Hh = 0, sx = 0, box = [];
   const tags = tujuan.map((a, i) => { const b = document.createElement('a'); b.className = 'tag'; b.href = a.getAttribute('href'); b.textContent = a.textContent; b.onmouseenter = b.onfocus = () => over = i; b.onmouseleave = b.onblur = () => over = -1; rig.append(b); return b; });
   // ponsel dan tablet dibatasi 1,5 piksel per titik: lebih ringan dan hemat baterai
-  const size = () => { W = rig.clientWidth; Hh = rig.clientHeight; if (!W) return; sx = Math.min(.26, Math.max(0, W / Hh - .43)); const d = Math.min(devicePixelRatio || 1, matchMedia('(pointer:coarse)').matches ? 1.5 : 2) * res; cv.width = W * d; cv.height = Hh * d; gl.viewport(0, 0, cv.width, cv.height); };
+  const sentuh = matchMedia('(pointer:coarse)').matches, size = () => { W = rig.clientWidth; Hh = rig.clientHeight; if (!W) return; sx = Math.min(.26, Math.max(0, W / Hh - .43)); const d = Math.min(devicePixelRatio || 1, sentuh ? 1.5 : 2) * res; cv.width = W * d; cv.height = Hh * d; gl.viewport(0, 0, cv.width, cv.height); };
   const proj = (x, y, z) => { const y1 = y * Math.cos(TB) - z * Math.sin(TB), z1 = y * Math.sin(TB) + z * Math.cos(TB); return [W / 2 + sx * Hh / 2 + (x * Math.cos(TA) - y1 * Math.sin(TA)) * FL / (D - z1) * Hh / 2, Hh / 2 - (x * Math.sin(TA) + y1 * Math.cos(TA)) * FL / (D - z1) * Hh / 2]; };
   const draw = () => {
     if (!W) return;
     const s = getComputedStyle(root), g = []; let y = H.reduce((a, b) => a + b) + gap * 2; box = [];
+    const px = [], py = [];
     H.forEach((h, i) => {
       const cy = y - h; y -= h * 2 + gap; const ox = out[i] * .3, oz = out[i] * .3, b = Math.max(C[i] - .35, 0), x = ox + .15 * b * b;
       g.push(cy, h, ox, oz); const c = proj(x, cy, oz), e = proj(x - RR[i], cy, oz); box.push([c[1], h * FL / D * Hh / 2]);
+      for (const a of [-1, 1]) for (const b of [-1, 1]) for (const d of [-1, 1]) { const q = proj(x + a * (RR[i] + .2), cy + b * (h + .1), oz + d * RR[i]); px.push(q[0]); py.push(q[1]); }
       tags[i].style.transform = `translate(${Math.max(4, e[0] - tags[i].offsetWidth - 12)}px,${e[1] - 22}px)`; tags[i].classList.toggle('on', i === over);
     });
     gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.Y, yaw); gl.uniform1f(U.X, sx); gl.uniform1f(U.L, root.dataset.look === 'light' ? 1 : 0);
     gl.uniform3fv(U.A, hex(s.getPropertyValue('--laut'))); gl.uniform4fv(U.S, new Float32Array(g));
+    // hanya kotak di sekitar tetes yang dihitung; sisanya memang kosong
+    const d = cv.width / W, x0 = Math.max(0, Math.floor(Math.min(...px) * d)), y1 = Math.min(cv.height, Math.ceil(Math.max(...py) * d));
+    gl.scissor(x0, cv.height - y1, Math.max(0, Math.ceil(Math.max(...px) * d) - x0), Math.max(0, y1 - Math.max(0, Math.floor(Math.min(...py) * d))));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   // irisan makin renggang ketika beranda digulir
   const renggang = () => .07 + .2 * Math.min(1, Math.max(0, scrollY / (innerHeight * 1.6)));
+  // selama digulir di ponsel, tetes digambar lebih jarang supaya gulirannya tetap lancar
+  let gulir = -1e3; if (sentuh) addEventListener('scroll', () => gulir = performance.now(), { passive: true });
   const tick = now => {
-    requestAnimationFrame(tick); const dt = now - last; if (document.hidden || dt < 24) return; last = now;
+    requestAnimationFrame(tick); const dt = now - last; if (document.hidden || dt < (now - gulir < 150 ? 48 : sentuh ? 32 : 24)) return; last = now;
     const r = rig.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
     slow = dt > 60 ? slow + 1 : 0; if (slow > 20 && res > .4) { res *= .7; slow = 0; size(); }
     const k = Math.min(dt, 60) / 1000; spin *= .94; yaw += k * .16 + spin; gap += (renggang() - gap) * .07; out = out.map((v, i) => v + ((i === over ? 1 : 0) - v) * .12); draw();

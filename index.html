@@ -7,10 +7,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Website Resmi Himpunan Mahasiswa Rekayasa Minyak dan Gas (HMMG PETROVANDRA)">
 <link rel="icon" href="img/ikon.png">
-<link rel="preload" href="app.js?v=31" as="script">
-<link rel="preload" href="tetes.js?v=31" as="script">
+<link rel="preload" href="app.js?v=32" as="script">
+<link rel="preload" href="tetes.js?v=32" as="script">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&display=swap">
 <style>
 :root{color-scheme:dark;--laut:#248ae4;--c2:#248ae4;--on:#021828;--mark:#7dbbf0;--bg:#021828;--ink:#eaf4fc;--mute:#9fb8cc;--line:rgb(234 244 252/.15);--soft:rgb(234 244 252/.06);--glass:rgb(6 33 56/.7);--rim:rgb(234 244 252/.16);--p1:#0b3355;--p2:#165a94;--puncak:#0f4474;--bar:68px}
 :root[data-look=light]{color-scheme:light;--mark:#1766ad;--bg:#eaf4fc;--ink:#021828;--mute:#40596d;--line:rgb(2 24 40/.15);--soft:rgb(36 138 228/.09);--glass:rgb(255 255 255/.7);--rim:#fff;--p1:#d3e7f8;--p2:#a5cdf0;--puncak:#c9e2f7}
@@ -54,8 +54,8 @@ button,.btn,input,select{font:inherit;color:inherit;min-height:48px;border-radiu
 .mute{color:var(--mute)}.sm{font-size:15.5px}.num{font-variant-numeric:tabular-nums}
 input,select{width:100%;padding:0 16px;border:1px solid var(--line);background:var(--soft)}input::placeholder{color:var(--mute);opacity:1}option{background:var(--bg);color:var(--ink)}
 /* gelombang laut dari logo: di beranda memudar ke latar, di pita judul menjadi tepi bawahnya */
-.laut{position:absolute;inset:auto 0 0;height:104px;z-index:-1;overflow:hidden;pointer-events:none;color:var(--bg)}.laut svg{position:absolute;bottom:-1px;left:0;height:100%;width:max(200%,2400px);animation:hanyut 46s linear infinite}
-.laut svg:nth-child(1){opacity:.3}.laut svg:nth-child(2){opacity:.5;animation-duration:34s;animation-direction:reverse}.laut svg:nth-child(3){animation-duration:58s}@keyframes hanyut{to{transform:translateX(-50%)}}
+.laut{position:absolute;inset:auto 0 0;height:104px;z-index:-1;overflow:hidden;pointer-events:none;color:var(--bg)}.laut i{position:absolute;bottom:-1px;left:0;height:100%;width:max(200%,2400px);animation:hanyut 46s linear infinite}.laut svg{display:block;width:100%;height:100%}
+.laut i:nth-child(1){opacity:.3}.laut i:nth-child(2){opacity:.5;animation-duration:34s;animation-direction:reverse}.laut i:nth-child(3){animation-duration:58s}@keyframes hanyut{to{transform:translateX(-50%)}}
 /* latar sepanjang halaman: gradasi naik turun perlahan dengan garis kontur, dari bawah pita judul sampai kaki halaman */
 section[data-page]{position:relative;isolation:isolate;--mulai:360px;--ayun:1500px}section:is([data-page=archives],[data-page=events],[data-page=contact]){--ayun:100%}section[data-page=home]{--mulai:100svh}section[data-page=structure]{--mulai:1330px}section[data-page=structure]:has(table,#struk .kosong){--mulai:440px}
 section[data-page]::before{content:"";position:absolute;inset:var(--mulai) 0 0;z-index:-1;background:linear-gradient(transparent calc(100% - min(200px,24%)),var(--bg)),linear-gradient(var(--bg),transparent min(180px,16%)),url(img/kontur.svg) 50% 0/1600px,linear-gradient(var(--bg),var(--puncak) 50%,var(--bg)) 0 0/100% var(--ayun)}
@@ -96,7 +96,7 @@ nav a:hover{color:var(--ink);background:var(--soft)}nav a[aria-current]{color:va
 <style>
 .awal{display:grid;grid-template-columns:minmax(0,1fr) 43%;column-gap:12px}
 .hero{min-height:calc(100svh - var(--bar));display:flex;flex-direction:column;justify-content:center;padding-block:40px}
-.hero{position:relative;z-index:0}.hero .laut{left:calc(-1*max(20px,50vw - 640px));right:auto;width:100vw;height:min(46vh,400px);color:var(--c2);-webkit-mask:linear-gradient(#000,transparent 92%);mask:linear-gradient(#000,transparent 92%)}.hero .laut svg:nth-child(1){opacity:.1}.hero .laut svg:nth-child(2){opacity:.12}.hero .laut svg:nth-child(3){opacity:.16}
+.hero{position:relative;z-index:0}.hero .laut{left:calc(-1*max(20px,50vw - 640px));right:auto;width:100vw;height:min(46vh,400px);color:var(--c2);-webkit-mask:linear-gradient(#000,transparent 92%);mask:linear-gradient(#000,transparent 92%)}.hero .laut i:nth-child(1){opacity:.1}.hero .laut i:nth-child(2){opacity:.12}.hero .laut i:nth-child(3){opacity:.16}
 .hero .lg{height:108px;width:auto;align-self:flex-start;margin-bottom:26px}.hero h1{font-size:clamp(46px,6.5vw,98px)}
 .kab{font-size:clamp(20px,1.9vw,26px);margin-top:26px;color:var(--mark);font-weight:520}.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--mute);margin:8px 0 30px;max-width:32em}
 .act{display:flex;flex-wrap:wrap;gap:10px}
@@ -337,6 +337,6 @@ footer .z{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px
 </div></footer>
 
 <!-- Naikkan angka v di berkas ini setiap kali skrip atau gaya diubah, supaya browser tidak memadukan halaman baru dengan skrip lama. -->
-<script src="muat.js?v=31"></script>
+<script src="muat.js?v=32"></script>
 </body>
 </html>
