@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Website Resmi Himpunan Mahasiswa Rekayasa Minyak dan Gas (HMMG PETROVANDRA)">
 <link rel="icon" href="img/ikon.png">
-<link rel="preload" href="app.js?v=19" as="script">
-<link rel="preload" href="tetes.js?v=19" as="script">
+<link rel="preload" href="app.js?v=20" as="script">
+<link rel="preload" href="tetes.js?v=20" as="script">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <style>
@@ -215,9 +215,12 @@ figure{margin:0}figure img{width:100%}figure .bk{border-radius:14px}figure .pas 
 @media(hover:hover){.sumur li:hover::before{transform:scale(1.35)}}
 .js .prk .sumur::before{clip-path:inset(-3px -3px 100% -3px)}.js .prk .sumur li{opacity:0}
 .js .prk.in-view .sumur::before{clip-path:inset(-3px);transition:clip-path calc(var(--n)*.2s) .25s linear}.js .prk.in-view .sumur li{opacity:1;transition:opacity .4s calc(var(--i)*.2s + .35s)}
-.koor{--gr:2px dashed var(--mark);display:grid;grid-template-columns:1fr 1fr;max-width:860px;margin:auto;position:relative;padding-bottom:44px}.koor>div{position:relative;padding:0 12px 56px;text-align:center}.koor>div::before{content:"";position:absolute;bottom:0;left:50%;height:56px;border-left:var(--gr)}.koor::before{content:"";position:absolute;bottom:44px;left:25%;right:25%;border-top:var(--gr)}.koor::after{content:"";position:absolute;bottom:0;left:50%;height:44px;border-left:var(--gr)}
-.simpul{height:100%;padding:18px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}.simpul p{font-size:15.5px;color:var(--mute)}.simpul h4{margin-top:4px;font-size:clamp(17px,1.8vw,22px);font-weight:520}.koor span{position:absolute;bottom:15px;left:50%;translate:-50%;z-index:1;padding:1px 10px;border-radius:8px;background:var(--p1);font-size:15px;color:var(--mark)}
-.bso .nama{text-align:center;padding-bottom:36px}.bso .nama img{display:block;width:min(190px,48vw);height:auto;margin:0 auto 22px;border-radius:4px}.bso .nama h3{font-size:clamp(27px,3vw,40px);font-weight:480;letter-spacing:-.03em}.bso .nama p{max-width:52ch;margin:8px auto 0}.bso .cols+.cols{margin-top:48px}.kosongan{text-align:center;padding-top:28px;border-top:1px solid var(--line)}
+.koor{--gr:2px dashed var(--mark);--sela:clamp(7px,1.8vw,22px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px;margin:auto;position:relative;padding-bottom:40px}.koor>div{position:relative;padding:0 var(--sela) 56px;text-align:center}
+.koor>div:not(:last-child)::before{content:"";position:absolute;bottom:0;left:50%;height:56px;border-left:var(--gr)}.koor::before{content:"";position:absolute;bottom:40px;left:16.667%;right:50%;border-top:var(--gr)}.koor::after{content:"";position:absolute;bottom:0;left:33.333%;height:40px;border-left:var(--gr)}
+.simpul{position:relative;height:100%;padding:16px 8px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}.koor>div:not(:last-child) .simpul::after{content:"";position:absolute;top:50%;left:100%;width:calc(2*var(--sela) + 2px);border-top:var(--gr)}.simpul b{font-size:clamp(12.5px,1.6vw,17px);font-weight:560;color:var(--mark)}.simpul p{font-size:clamp(13px,1.3vw,15.5px);line-height:1.35;color:var(--mute)}.simpul h4{margin-top:4px;font-size:clamp(15px,1.8vw,22px);font-weight:520;line-height:1.2;overflow-wrap:anywhere}
+.koor span{position:absolute;bottom:15px;left:50%;translate:-50%;z-index:1;padding:1px 8px;border-radius:8px;background:var(--p1);font-size:clamp(13px,1.3vw,15px);color:var(--mark)}
+.bso .nama{--lg:min(180px,34vw);display:flex;align-items:center;gap:clamp(16px,2.6vw,32px);max-width:980px;margin:0 auto 40px}.bso .nama img{flex:none;margin-left:calc(33.333% - var(--lg)/2);width:var(--lg);height:auto;border-radius:4px}.bso .nama h3{font-size:clamp(23px,3vw,40px);font-weight:480;letter-spacing:-.03em;line-height:1.1}.bso .nama p{max-width:40ch;margin-top:8px;font-size:clamp(14px,1.3vw,17px)}
+.bso .cols+.cols{margin-top:48px}.kosongan{text-align:center;padding-top:28px;border-top:1px solid var(--line)}
 .skb{margin-top:52px}.skb h3{font-size:26px;font-weight:500;margin-bottom:10px}
 .st{margin-top:14px}.st li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 14px;padding:10px 0;border-top:1px solid var(--line);line-height:1.35}.st small{grid-column:1/-1;font-size:14.5px;color:var(--mark)}
 .panel{padding:clamp(20px,3vw,42px);margin-bottom:96px}
@@ -334,6 +337,6 @@ footer .z{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px
 </div></footer>
 
 <!-- Naikkan angka v di berkas ini setiap kali skrip atau gaya diubah, supaya browser tidak memadukan halaman baru dengan skrip lama. -->
-<script src="muat.js?v=19"></script>
+<script src="muat.js?v=20"></script>
 </body>
 </html>

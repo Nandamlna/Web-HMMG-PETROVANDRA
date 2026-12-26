@@ -81,10 +81,10 @@ const bagianKomisi = l => puncak(l.ketua, l.label) +
   `<div class="cols" style="--n:${l.komisi.length}">${l.komisi.map(c => kolom(c.nama, c.kepala, c.kepala[3], daftar(c.staff, () => c.peran))).join('')}</div>
   ${proker([['', l.proker]])}${album([l.foto, l.fotoJudul, l.atur])}`;
 
-// BSO: garis putus-putus ke Ketua Himpunan dan Ketua DPH; hubungannya koordinasi, bukan komando.
-const simpul = (jab, nama, garis) => `<div><div class="simpul"><p>${esc(jab)}</p><h4>${esc(nama)}</h4></div>${garis ? `<span>${esc(garis)}</span>` : ''}</div>`;
-const bagianBso = o => `<div class="glass panel bso"><div class="koor">${simpul(J.ketua, BPH.ketua[0], o.garisKahim)}${simpul(LEMBAGA.DPH.ketua[3], LEMBAGA.DPH.ketua[0], o.garisDph)}</div>
-  <div class="nama">${o.logo ? `<img src="${esc(o.logo)}" width="401" height="567" loading="lazy" alt="Logo ${esc(o.nama)}">` : ''}<h3>${esc(o.nama)}</h3><p class="mute">${esc(o.kepanjangan)}</p></div>
+// BSO: DPH, BPH, dan KESENATORAN sejajar; BSO di bawah garis koordinasi DPH dan BPH.
+const simpul = (lem, jab, nama, garis) => `<div><div class="simpul"><b>${lem}</b><p>${esc(jab)}</p><h4>${esc(nama)}</h4></div>${garis ? `<span>${esc(garis)}</span>` : ''}</div>`;
+const bagianBso = o => `<div class="glass panel bso"><div class="koor">${simpul('DPH', LEMBAGA.DPH.ketua[3], LEMBAGA.DPH.ketua[0], o.garisDph)}${simpul('BPH', J.ketua, BPH.ketua[0], o.garisKahim)}${simpul('SENAT', LEMBAGA.KESENATORAN.ketua[3], LEMBAGA.KESENATORAN.ketua[0])}</div>
+  <div class="nama">${o.logo ? `<img src="${esc(o.logo)}" width="401" height="567" loading="lazy" alt="Logo ${esc(o.nama)}">` : ''}<div><h3>${esc(o.nama)}</h3><p class="mute">${esc(o.kepanjangan)}</p></div></div>
   ${o.ketua[0] ? puncak(o.ketua, o.ketua[3] || o.label) : ''}${o.inti.length ? `<div class="cols" style="--n:${o.inti.length}">${o.inti.map(p => orang(p, p[3])).join('')}</div>` : ''}${o.komisi.length ? `<div class="cols" style="--n:${Math.min(4, o.komisi.length)}">${o.komisi.map(c => c.kepala[0] ? kolom(c.nama, c.kepala, c.kepala[3], c.staff.length ? daftar(c.staff, () => c.peran) : '') : `<div class="div"><h3>${esc(c.nama)}</h3>${daftar(c.staff, () => c.peran)}</div>`).join('')}</div>` : ''}
   ${o.ketua[0] || o.inti.length || o.komisi.length ? '' : '<p class="mute kosongan">Susunan pengurus belum diisi.</p>'}${(o.proker || []).length ? proker([['', o.proker]]) : ''}${o.foto ? album([o.foto, o.fotoJudul || o.nama, o.atur]) : ''}</div>`;
 
