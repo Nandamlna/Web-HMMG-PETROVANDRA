@@ -182,7 +182,7 @@ function gambarHof() {
   $('hn').textContent = `${d.length} rekor`;
   const kabinet = isi => isi.length ? `<p class="kbn">${esc(SITUS.kabinet)}</p>` : '', milik = k => d.filter(r => r[3] === k);
   $('hof').innerHTML = kabinet(el) + JENIS.map((j, i) => [...new Set(el.filter(r => jenisEl(r) === j).map(judulEl))].sort().reverse().map(t => bagian(t, el.filter(r => judulEl(r) === t), ['puncak', 'best', ''][i])).join('')).join('')
-    + bagian(hf ? '' : KAT.LOMBA, milik('LOMBA')) + kabinet(milik('KETUPLAK')) + bagian(hf ? '' : KAT.KETUPLAK, milik('KETUPLAK'));
+    + bagian(hf ? '' : KAT.LOMBA, milik('LOMBA')) + (hf ? kabinet(milik('KETUPLAK')) : '') + bagian(hf ? '' : KAT.KETUPLAK, milik('KETUPLAK'));
 }
 $('hf').onclick = e => { if ('v' in e.target.dataset) { hf = e.target.dataset.v; gambarHof(); } };
 
