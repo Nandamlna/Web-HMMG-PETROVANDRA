@@ -135,7 +135,7 @@ let evf = depan.length ? 'next' : 'past';
 function gambarAgenda() {
   pressed($('evf'), evf);
   const d = evf === 'next' ? depan : lalu;
-  $('ev').innerHTML = d.length ? d.map(a => `<article class="ev glass rise">${a.foto.length ? `<img src="${esc(a.foto[0])}" width="978" height="548" loading="lazy" alt="${esc(a.judul)}">` : '<div class="no">Foto belum tersedia</div>'}
+  $('ev').innerHTML = d.length ? d.map(a => `<article class="ev glass rise">${a.foto.length ? `<div class="im"><img src="${esc(a.foto[0])}" width="978" height="548" loading="lazy" alt="${esc(a.judul)}"${letak(a.fotoAtur)}></div>` : '<div class="no">Foto belum tersedia</div>'}
     <div><p class="mute"><time datetime="${a.tanggal}">${tgl(a.tanggal)}</time>, ${esc(a.tempat)}</p><h2>${esc(a.judul)}</h2><p>${esc(a.teks)}</p>${a.foto.length + a.video.length ? `<button class="btn" data-i="${AGENDA.indexOf(a)}">Dokumentasi Kegiatan (${isiGaleri(a)})</button>` : ''}</div></article>`).join('')
     : `<div class="kosong glass"><h2>Agenda Kosong</h2><p>Saat ini belum ada kegiatan terdaftar untuk kategori ini. Kontak Admin untuk pembaruan agenda.</p></div>`;
 }
@@ -167,7 +167,7 @@ function gambarHof() {
   pressed($('hf'), hf);
   const d = REKOR.filter(r => !hf || r[3] === hf);
   $('hn').textContent = `${d.length} rekor`;
-  $('hof').innerHTML = d.map(([nama, nim, ang, kat, apa, oleh, f]) => `<li class="glass rise">${f ? `<div class="im"><img src="${esc(f)}" width="382" height="158" loading="lazy" alt="Poster apresiasi ${esc(nama)}"></div>` : ''}
+  $('hof').innerHTML = d.map(([nama, nim, ang, kat, apa, oleh, f, a]) => `<li class="glass rise">${f ? `<div class="im"><img src="${esc(f)}" width="382" height="158" loading="lazy" alt="Poster apresiasi ${esc(nama)}"${letak(a)}></div>` : ''}
     <h2>${esc(nama)}</h2><p class="mute sm num">NIM ${nim}, Angkatan ${ang}</p><p class="k">${esc(KAT[kat])}</p><p class="t">${esc(apa)}</p><p class="mute sm">Penyelenggara: ${esc(oleh)}</p></li>`).join('');
 }
 $('hf').onclick = e => { if ('v' in e.target.dataset) { hf = e.target.dataset.v; gambarHof(); } };

@@ -132,6 +132,9 @@ content:
     type: string
     list: true
     description: Satu tautan per video. Untuk Drive, atur aksesnya ke siapa saja yang memiliki link.
+  - name: fotoAtur
+    type: string
+    hidden: true
 - name: rekor
   label: Hall of Fame
   type: file
@@ -177,6 +180,9 @@ content:
     label: Poster apresiasi lewat link Drive
     type: string
     description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+  - name: fotoAtur
+    type: string
+    hidden: true
 - name: arsip
   label: Arsip Teknis
   type: file

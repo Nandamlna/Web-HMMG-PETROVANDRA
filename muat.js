@@ -17,7 +17,7 @@
     const lembaga = l => ({ ...l, foto: F(l, 'fotoBersama'), atur: l.fotoBersamaAtur, ketua: P(l.ketua), komisi: (l.komisi || []).map(c => ({ ...c, kepala: P(c.kepala), staff: c.staff || [] })) });
     const k = bph.kesekjenan;
     Object.assign(window, {
-      GAMBAR: gambar,
+      GAMBAR: gambar, VIDEO: video,
       BPH: {
         ketua: P(bph.ketua),
         kesekjenan: { sekjen: P(k.sekjen), inti: (k.inti || []).map(P), foto: F(k, 'fotoBersama'), atur: k.fotoBersamaAtur, fotoSekben: F(k, 'fotoSekben'), aturSekben: k.fotoSekbenAtur, proker: k.proker || [] },
@@ -25,7 +25,7 @@
           divisi: (d.divisi || []).map(v => ({ ...v, foto: F(v, 'fotoBersama'), atur: v.fotoBersamaAtur, kepala: P(v.kepala), staff: v.staff || [] })) })),
       },
       LEMBAGA: { BPH: { judul: bph.judul, teks: bph.teks }, DPH: lembaga(dph), KESENATORAN: lembaga(sen) },
-      REKOR: rekor.map(r => [r.nama, r.nim, r.angkatan, r.kategori, r.prestasi, r.penyelenggara, F(r, 'foto')]),
+      REKOR: rekor.map(r => [r.nama, r.nim, r.angkatan, r.kategori, r.prestasi, r.penyelenggara, F(r, 'foto'), r.fotoAtur]),
       AGENDA: agenda.map(a => ({ ...a, foto: [...(a.foto || []).map(g), ...(a.fotoLink || []).map(gambar)].filter(Boolean), video: (a.videoLink || []).map(video).filter(Boolean) })), ARSIP: arsip,
       SITUS: { ...SITUS, video: (SITUS.video || []).map(v => ({ ...v, src: video(v.link) })).filter(v => v.src) }, KONTAK, TULISAN,
     });

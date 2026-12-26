@@ -50,9 +50,9 @@ Lakukan setelah versi baru diperiksa di alamat github.io.
 - `index.html` tidak bisa dibuka langsung dari folder. Untuk mencoba di komputer: `python -m http.server`, lalu buka http://localhost:8000.
 - Repositori publik berarti seluruh isinya terbaca siapa pun. Jangan menyimpan nomor pribadi atau kata sandi di sini.
 
-## Panel atur foto
+## Panel admin
 
-Ketuk logo di kaki halaman lima kali, masukkan kata sandi admin, lalu pilih foto, tempel link Drive, geser, dan simpan. Panel ini mengurus foto struktural; nama, jabatan, dan isian lain lewat Pages CMS.
+Ketuk logo di kaki halaman lima kali, lalu masukkan kata sandi admin. Isinya empat tab: foto pengurus, Hall of Fame, agenda, dan arsip. Tiga tab terakhir bisa menambah, mengubah, dan menghapus data; foto ditempel lewat link Drive. Nama pengurus, jabatan, dan isian lain lewat Pages CMS.
 
 Kata sandi diperiksa oleh server kecil di Netlify (`netlify/functions/panel.mjs`, proyek `hmmg-petrovandra`). Dua rahasianya disimpan di **Netlify > Project configuration > Environment variables**, tidak pernah di repositori ini:
 
