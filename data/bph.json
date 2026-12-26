@@ -610,12 +610,15 @@
       "kepala": {
         "nama": "Dedy Kurniawan S. Siburian",
         "nim": "123480055",
-        "foto": "/img/p-dedy.jpg"
+        "foto": "/img/p-dedy.jpg",
+        "fotoLink": "https://drive.google.com/file/d/1yUdle2U9YBs5YN20kTHWjnuCHvuFxBOK/view?usp=sharing"
       },
       "sekben": {
         "nama": "Mercy Ernes Menoniat Laoli",
         "nim": "124480017",
-        "foto": "/img/p-mercy.jpg"
+        "foto": "/img/p-mercy.jpg",
+        "fotoLink": "https://drive.google.com/file/d/1zuLf5-EnxBFTCplABWrmkMDgZs7baKO-/view?usp=drive_link",
+        "fotoAtur": "90.5 69.5 1.37"
       },
       "divisi": [
         {
@@ -625,7 +628,9 @@
           "kepala": {
             "nama": "Muhammad Jusuf Firdaus",
             "nim": "123480040",
-            "foto": "/img/p-jusuf.jpg"
+            "foto": "/img/p-jusuf.jpg",
+            "fotoLink": "https://drive.google.com/file/d/1UraAvbMThosj2S_cY6P90dXbCQwA98YW/view?usp=sharing",
+            "fotoAtur": "52.5 60 1.54"
           },
           "staff": [
             {
@@ -677,7 +682,9 @@
             {
               "nama": "Ngebat (Ngeband Bareng Minat Bakat)"
             }
-          ]
+          ],
+          "fotoBersamaLink": "https://drive.google.com/file/d/1j7QCrc-Fn2l1aY8zXYdXhGgNi8eedt8P/view?usp=drive_link",
+          "fotoBersamaAtur": "50 21.5 1"
         },
         {
           "nama": "Divisi P2K (Pengembangan profesi dan keilmuan)",
@@ -686,7 +693,9 @@
           "kepala": {
             "nama": "Riris Madeline Sunshine",
             "nim": "123480018",
-            "foto": "/img/p-riris.jpg"
+            "foto": "/img/p-riris.jpg",
+            "fotoLink": "https://drive.google.com/file/d/19RPpCJayJigAXSKqY3lPsnk6qejGH7wB/view?usp=drive_link",
+            "fotoAtur": "10.5 75 1.22"
           },
           "staff": [
             {
@@ -733,9 +742,12 @@
             {
               "nama": "Migas Fair"
             }
-          ]
+          ],
+          "fotoBersamaLink": "https://drive.google.com/file/d/10Z51dMQ3S4aJSPB3bG6WOOPxSzVvidTV/view?usp=drive_link",
+          "fotoBersamaAtur": "50 5 1"
         }
-      ]
+      ],
+      "fotoBersamaLink": "https://drive.google.com/file/d/1VVisZI4eQXA1ihRkiXuuwMnhf8a49Key/view?usp=sharing"
     },
     {
       "nama": "Kaderisasi",
