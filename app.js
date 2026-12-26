@@ -163,13 +163,15 @@ $('dekat').innerHTML = depan.length ? depan.slice(0, 3).map(a => `<p><b>${esc(a.
 
 /* ---------- Hall of Fame ---------- */
 const KAT = Object.fromEntries(Object.entries(TULISAN.kategori).map(([k, v]) => [k, v.nama]));
+// El Petrovandra: bulan dan unit di baris sendiri; "Staff of The Month" sudah tertulis di kategorinya.
+const barisEl = t => t.split('|').map(x => x.trim()).filter(x => x && !/^staff of the month$/i.test(x)).map(x => `<p class="t">${esc(x)}</p>`).join('');
 let hf = '';
 function gambarHof() {
   pressed($('hf'), hf);
   const d = REKOR.filter(r => !hf || r[3] === hf);
   $('hn').textContent = `${d.length} rekor`;
   $('hof').innerHTML = d.map(([nama, nim, ang, kat, apa, oleh, f, a]) => `<li class="glass rise">${f && SITUS.fotoRekor ? `<div class="im"><img src="${esc(f)}" width="382" height="158" loading="lazy" alt="Poster apresiasi ${esc(nama)}"${letak(a)}></div>` : ''}
-    <h2>${esc(nama)}</h2>${nim ? `<p class="mute sm num">NIM ${esc(nim)}, Angkatan ${esc(ang)}</p>` : ''}<p class="k">${esc(KAT[kat])}</p><p class="t">${esc(apa)}</p>${oleh ? `<p class="mute sm">Penyelenggara: ${esc(oleh)}</p>` : ''}</li>`).join('');
+    <h2>${esc(nama)}</h2>${nim ? `<p class="mute sm num">NIM ${esc(nim)}, Angkatan ${esc(ang)}</p>` : ''}<p class="k">${esc(KAT[kat])}</p>${kat === 'EL' ? barisEl(apa) : `<p class="t">${esc(apa)}</p>`}${oleh && kat !== 'EL' ? `<p class="mute sm">Penyelenggara: ${esc(oleh)}</p>` : ''}</li>`).join('');
 }
 $('hf').onclick = e => { if ('v' in e.target.dataset) { hf = e.target.dataset.v; gambarHof(); } };
 
