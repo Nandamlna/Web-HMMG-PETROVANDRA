@@ -36,6 +36,11 @@ function susun() {
     const l = data[f]; o(g, f, ['ketua'], l.ketua.jabatan);
     l.komisi.forEach((c, i) => o(g, f, ['komisi', i, 'kepala'], c.kepala.jabatan)); b(g, f, [], 'fotoBersama', l.fotoJudul);
   });
+  (data.bso?.organisasi || []).forEach((l, n) => {
+    const j = ['organisasi', n];
+    [['ketua'], ['wakil'], ...l.inti.map((_, i) => ['inti', i])].forEach(x => { const p = di(l, x); if (p?.nama) o(l.nama, 'bso', [...j, ...x], p.jabatan); });
+    b(l.nama, 'bso', j, 'fotoBersama', l.nama);
+  });
 }
 const angka = a => { const n = String(a || '').split(' ').map(Number); return n.length === 3 && n.every(Number.isFinite) && n[2] >= 1 ? n : [50, 50, 1]; };
 const asli = s => { const x = di(data[s.file], s.jalur); return { link: x[s.k + 'Link'] || '', atur: angka(x[s.k + 'Atur']), unggah: (x[s.k] || '').replace(/^\//, '') }; };
@@ -129,7 +134,7 @@ function pasang() {
 function tampil() {
   const s = slot[kini], d = isi(kini), f = $('.bing'), src = alamat(d);
   $('select').value = kini; if ($('[type=text]').value.trim() !== d.link) $('[type=text]').value = d.link;
-  f.classList.toggle('lebar', !!s.bersama); f.classList.toggle('utuh', !!s.bersama && s.jalur.includes('divisi')); $('.nm b').textContent = s.nama; $('.nm span').textContent = s.jab || 'Foto bersama';
+  f.classList.toggle('lebar', !!s.bersama); f.classList.toggle('utuh', !!s.bersama && (s.file === 'bso' || s.jalur.includes('divisi'))); $('.nm b').textContent = s.nama; $('.nm span').textContent = s.jab || 'Foto bersama';
   const salah = t => { f.innerHTML = `<p>${t}</p>`; if (draf.has(kini)) draf.get(kini).rusak = true; };
   if (src) {
     if (draf.has(kini)) draf.get(kini).rusak = true;   // baru dianggap baik setelah fotonya benar-benar termuat

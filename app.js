@@ -121,7 +121,9 @@ function gambarStruktur() {
         : `<div class="kosong glass"><h3>Pengurus tidak ditemukan</h3><p>Periksa ejaan nama atau NIM, lalu coba lagi.</p></div>`);
     return;
   }
-  const intro = `<div class="intro"><div><h2>${esc(l.judul)}</h2><p>${esc(l.teks)}</p></div>${anggota.length ? `<div><b class="fig num">${anggota.length}</b><p>Aktif Terdaftar</p></div>` : ''}</div>`;
+  // Divisi BSO hanya menampilkan namanya; jumlah pengurusnya diisi lewat "jumlah" di data/bso.json.
+  const banyak = st.lem === 'BSO' ? l.organisasi.reduce((n, o) => n + [o.ketua, o.wakil, ...o.inti].filter(p => p[0]).length + o.komisi.reduce((m, c) => m + (c.jumlah || !!c.kepala[0] + c.staff.length), 0), 0) : anggota.length;
+  const intro = `<div class="intro"><div><h2>${esc(l.judul)}</h2><p>${esc(l.teks)}</p></div>${banyak ? `<div><b class="fig num">${banyak}</b><p>Aktif Terdaftar</p></div>` : ''}</div>`;
   if (st.lem === 'BSO') { $('struk').innerHTML = intro + l.organisasi.map(bagianBso).join(''); return; }
   if (st.lem !== 'BPH') { $('struk').innerHTML = intro + `<div class="glass panel">${bagianKomisi(l)}</div>`; return; }
   const jml = d => 2 + d.divisi.reduce((n, v) => n + 1 + v.staff.length, 0);

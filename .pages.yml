@@ -845,6 +845,10 @@ content:
       - name: nama
         label: Nama divisi
         type: string
+      - name: jumlah
+        label: Jumlah pengurus divisi
+        type: number
+        description: 'Termasuk kepala, wakil, sekretaris, dan staf. Dijumlahkan di Aktif Terdaftar.'
       - name: kepala
         type: object
         fields:

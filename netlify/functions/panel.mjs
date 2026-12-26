@@ -3,7 +3,7 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 
 const API = 'https://api.github.com/repos/Nandamlna/Web-HMMG-PETROVANDRA/contents/data/';
-const BERKAS = ['bph', 'dph', 'kesenatoran'], FOTO = ['foto', 'fotoBersama', 'fotoSekben'];
+const BERKAS = ['bph', 'dph', 'kesenatoran', 'bso'], FOTO = ['foto', 'fotoBersama', 'fotoSekben'];
 const ASAL = ['https://hmmgpetrovandra.dev', 'https://www.hmmgpetrovandra.dev'];
 const gagal = (status, pesan) => Object.assign(Error(pesan), { status });
 // Isian daftar: [sebutan, pemeriksa(nilai, isi lama)]. Foto unggahan hanya boleh dipertahankan atau dihapus, tidak bisa diarahkan ke berkas lain.

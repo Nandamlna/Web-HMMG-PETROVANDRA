@@ -11,55 +11,67 @@
       "ketua": {
         "nama": "Muhammad Dhorisfar Riguska",
         "nim": "123480053",
-        "jabatan": "President"
+        "jabatan": "President",
+        "foto": ""
       },
       "wakil": {
         "nama": "Muhammad Al Faza Deannova",
         "nim": "123480028",
-        "jabatan": "Vice President"
+        "jabatan": "Vice President",
+        "foto": ""
       },
       "inti": [
         {
           "nama": "Ilyasa Harmadika",
           "nim": "123480003",
-          "jabatan": "Secretary I"
+          "jabatan": "Secretary I",
+          "foto": ""
         },
         {
           "nama": "Leoni Cindi",
           "nim": "123480073",
-          "jabatan": "Secretary II"
+          "jabatan": "Secretary II",
+          "foto": ""
         },
         {
           "nama": "Andina Salsabila",
           "nim": "123480056",
-          "jabatan": "Treasurer I"
+          "jabatan": "Treasurer I",
+          "foto": ""
         },
         {
           "nama": "Cici Nurainy",
           "nim": "123480032",
-          "jabatan": "Treasurer II"
+          "jabatan": "Treasurer II",
+          "foto": ""
         }
       ],
       "fotoJudul": "IATMI SM ITERA",
       "judulDivisi": "Division",
       "komisi": [
         {
-          "nama": "Public Relation"
+          "nama": "Public Relation",
+          "jumlah": 11
         },
         {
-          "nama": "Research Development and Education"
+          "nama": "Research Development and Education",
+          "jumlah": 12
         },
         {
-          "nama": "Human Resource & Internal Relation"
+          "nama": "Human Resource & Internal Relation",
+          "jumlah": 11
         },
         {
-          "nama": "Design and Creative"
+          "nama": "Design and Creative",
+          "jumlah": 10
         },
         {
-          "nama": "Business Development and Operation"
+          "nama": "Business Development and Operation",
+          "jumlah": 12
         }
       ],
-      "proker": []
+      "proker": [],
+      "fotoBersama": ""
     }
   ]
 }
