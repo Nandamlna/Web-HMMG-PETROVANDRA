@@ -756,12 +756,15 @@
       "kepala": {
         "nama": "Asril Mufli Hawari Sibuea",
         "nim": "123480013",
-        "foto": "/img/p-asril.jpg"
+        "foto": "/img/p-asril.jpg",
+        "fotoLink": "https://drive.google.com/file/d/1X-Low2ZhAFCFl5gPlh5nn8Sem6nbCazB/view?usp=drive_link"
       },
       "sekben": {
         "nama": "Yolla Arly Rhamadany",
         "nim": "124480033",
-        "foto": "/img/p-yolla.jpg"
+        "foto": "/img/p-yolla.jpg",
+        "fotoLink": "https://drive.google.com/file/d/1yHU6bgzu-JxmkpeIN58vttKR2aTzRRI0/view?usp=drive_link",
+        "fotoAtur": "23 100 1.35"
       },
       "divisi": [
         {
@@ -771,7 +774,9 @@
           "kepala": {
             "nama": "Sulaiman Hadi",
             "nim": "123480082",
-            "foto": "/img/p-sulaiman.jpg"
+            "foto": "/img/p-sulaiman.jpg",
+            "fotoLink": "https://drive.google.com/file/d/1LipQx9fS5UwtKFL2zmGiBN5wDQcpSEMD/view?usp=drive_link",
+            "fotoAtur": "50 36.5 1.34"
           },
           "staff": [
             {
@@ -835,7 +840,9 @@
             {
               "nama": "Inagurasi"
             }
-          ]
+          ],
+          "fotoBersamaLink": "https://drive.google.com/file/d/1e1mHvR09w-_4NPdf0jFYanK8lYvdCWZ7/view?usp=drive_link",
+          "fotoBersamaAtur": "50 56 1"
         },
         {
           "nama": "Divisi Konseptor",
@@ -844,7 +851,9 @@
           "kepala": {
             "nama": "Michael Wiranata Sitompul",
             "nim": "123480046",
-            "foto": "/img/p-michael.jpg"
+            "foto": "/img/p-michael.jpg",
+            "fotoLink": "https://drive.google.com/file/d/1QVzr8Lw8tXSHX0v3pRMmRvVeB2xhtVqa/view?usp=drive_link",
+            "fotoAtur": "66 6.5 1.47"
           },
           "staff": [
             {
@@ -893,9 +902,13 @@
             {
               "nama": "Inagurasi"
             }
-          ]
+          ],
+          "fotoBersamaLink": "https://drive.google.com/file/d/1LHjsrTkDOBjHLJRJ4qoSqfJsZ2P2wuVS/view?usp=drive_link",
+          "fotoBersamaAtur": "50 41.5 1"
         }
-      ]
+      ],
+      "fotoBersamaLink": "https://drive.google.com/file/d/1zvw9pbmibEpPymZWuSCIJucdkVZ1pnl9/view?usp=drive_link",
+      "fotoBersamaAtur": "50 27 1"
     },
     {
       "nama": "Kewirausahaan",
