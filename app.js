@@ -156,8 +156,9 @@ $('ev').onclick = e => {
 };
 $('dlg').onclose = () => $('dlgi').innerHTML = '';   // menghentikan video yang masih berputar
 $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
-$('pita').innerHTML = [['kesekjenan', KS.menu, BPH.kesekjenan.foto, BPH.kesekjenan.atur], ...BPH.departemen.map(d => [d.id, 'Departemen ' + d.nama, d.foto, d.atur])].filter(x => x[2]).map(([id, n, f, a]) => `<a href="#structure" data-unit="${id}"><span class="im"><img src="${esc(f)}" width="878" height="339" loading="lazy" alt="Foto Bersama ${esc(n)}"${letak(a)}></span><span>Foto Bersama ${esc(n)}</span></a>`).join('');
-$('pita').onclick = e => { const a = e.target.closest('a'); if (a) { Object.assign(st, { lem: 'BPH', mode: 'tree', unit: a.dataset.unit, q: '' }); $('cari').value = ''; gambarStruktur(); } };
+$('pita').innerHTML = [['kesekjenan', KS.menu, BPH.kesekjenan.foto, BPH.kesekjenan.atur], ['kesekjenan', KS.fotoSekben, BPH.kesekjenan.fotoSekben, BPH.kesekjenan.aturSekben], ...BPH.departemen.map(d => [d.id, 'Departemen ' + d.nama, d.foto, d.atur]),
+  ...['DPH', 'KESENATORAN'].map(k => ['', LEMBAGA[k].fotoJudul, LEMBAGA[k].foto, LEMBAGA[k].atur, k])].filter(x => x[2]).map(([id, n, f, a, lem = 'BPH']) => `<a href="#structure" data-lem="${lem}" data-unit="${id || 'kesekjenan'}"><span class="im"><img src="${esc(f)}" width="878" height="339" loading="lazy" alt="Foto Bersama ${esc(n)}"${letak(a)}></span><span>Foto Bersama ${esc(n)}</span></a>`).join('');
+$('pita').onclick = e => { const a = e.target.closest('a'); if (a) { Object.assign(st, { lem: a.dataset.lem, mode: 'tree', unit: a.dataset.unit, q: '' }); $('cari').value = ''; gambarStruktur(); } };
 document.querySelectorAll('[data-geser]').forEach(b => b.onclick = () => $('pita').scrollBy({ left: b.dataset.geser * ($('pita').firstElementChild.offsetWidth + 16), behavior: 'smooth' }));
 $('dekat').innerHTML = depan.length ? depan.slice(0, 3).map(a => `<p><b>${esc(a.judul)}</b>, ${tgl(a.tanggal)}${di(a)}</p>`).join('') : '<p>Tidak ada agenda terdekat yang dijadwalkan</p>';
 
