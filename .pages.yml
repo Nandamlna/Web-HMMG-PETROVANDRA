@@ -726,6 +726,140 @@ content:
     - name: keterangan
       label: Keterangan
       type: text
+- name: bso
+  label: Badan Semi Otonom (BSO)
+  type: file
+  path: data/bso.json
+  fields:
+  - name: judul
+    label: Judul
+    type: string
+    required: true
+  - name: teks
+    label: Penjelasan
+    type: text
+    required: true
+  - name: organisasi
+    label: Organisasi
+    type: object
+    list: true
+    fields:
+    - name: nama
+      label: Nama organisasi
+      type: string
+      required: true
+    - name: kepanjangan
+      label: Kepanjangan
+      type: string
+    - name: logo
+      label: Logo
+      type: image
+    - name: logoLink
+      label: Logo lewat link Drive
+      type: string
+    - name: garisKahim
+      label: Garis ke Ketua Himpunan
+      type: string
+      description: 'Contoh: Koordinasi. Tertulis di samping garis putus-putus.'
+    - name: garisDph
+      label: Garis ke Ketua DPH
+      type: string
+      description: 'Contoh: Koordinasi atau Pengawasan.'
+    - name: label
+      label: Sebutan ketua di bagan
+      type: string
+    - name: ketua
+      type: object
+      fields:
+      - name: nama
+        label: Nama
+        type: string
+      - name: nim
+        label: NIM
+        type: string
+      - name: foto
+        label: Foto (tegak 3 banding 4)
+        type: image
+      - name: fotoLink
+        label: Foto lewat link Drive
+        type: string
+        description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+      - name: fotoAtur
+        type: string
+        hidden: true
+      - name: jabatan
+        label: Jabatan
+        type: string
+      label: Ketua
+    - name: komisi
+      label: Bidang atau divisi
+      type: object
+      list: true
+      fields:
+      - name: nama
+        label: Nama bidang
+        type: string
+      - name: kepala
+        type: object
+        fields:
+        - name: nama
+          label: Nama
+          type: string
+        - name: nim
+          label: NIM
+          type: string
+        - name: foto
+          label: Foto (tegak 3 banding 4)
+          type: image
+        - name: fotoLink
+          label: Foto lewat link Drive
+          type: string
+          description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+        - name: fotoAtur
+          type: string
+          hidden: true
+        - name: jabatan
+          label: Jabatan
+          type: string
+        label: Kepala bidang
+      - name: peran
+        label: Sebutan staff
+        type: string
+      - name: staff
+        label: Staff
+        type: object
+        list: true
+        fields:
+        - name: nama
+          label: Nama
+          type: string
+        - name: nim
+          label: NIM
+          type: string
+    - name: proker
+      label: Program kerja
+      type: object
+      list: true
+      fields:
+      - name: nama
+        label: Nama program
+        type: string
+      - name: keterangan
+        label: Keterangan
+        type: text
+    - name: fotoBersama
+      label: Foto bersama
+      type: image
+    - name: fotoBersamaLink
+      label: Foto bersama lewat link Drive
+      type: string
+      description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+    - name: fotoBersamaAtur
+      type: string
+      hidden: true
+    - name: fotoJudul
+      label: Judul foto bersama
+      type: string
 - name: kontak
   label: Hubungi Kami (email, nomor, media sosial)
   type: file

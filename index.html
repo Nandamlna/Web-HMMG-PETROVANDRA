@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Website Resmi Himpunan Mahasiswa Rekayasa Minyak dan Gas (HMMG PETROVANDRA)">
 <link rel="icon" href="img/ikon.png">
-<link rel="preload" href="app.js?v=17" as="script">
-<link rel="preload" href="tetes.js?v=17" as="script">
+<link rel="preload" href="app.js?v=18" as="script">
+<link rel="preload" href="tetes.js?v=18" as="script">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <style>
@@ -195,7 +195,7 @@ nav a:hover{color:var(--ink);background:var(--soft)}nav a[aria-current]{color:va
 .dep{border-left:1px solid var(--line);padding:clamp(20px,3vw,42px);animation:up .5s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{opacity:0;transform:translateY(20px)}}.dep>h2{margin-bottom:26px}
 .dep .ketua .bk{width:220px}.album{display:grid;gap:32px;margin-top:56px}
 figure{margin:0}figure img{width:100%}figure .bk{border-radius:14px}figure .pas img{aspect-ratio:878/339;object-fit:cover}figcaption{font-size:15px;color:var(--mute);padding-top:9px}
-.p img,.p .no,.ketua .no{width:100%;aspect-ratio:3/4;object-fit:cover}.p .bk,.p .no,.ketua .no{border-radius:12px}.no{display:grid;place-items:center;background:var(--soft);color:var(--mark);font-size:52px;font-weight:440}
+.p img,.p .no,.ketua .no{width:100%;aspect-ratio:3/4;object-fit:cover}.p .bk,.p .no,.ketua .no{border-radius:12px}.ketua .no{width:200px;flex:none}.no{display:grid;place-items:center;background:var(--soft);color:var(--mark);font-size:52px;font-weight:440}
 .p h4{margin:12px 0 3px}.p p{font-size:15.5px;line-height:1.4;color:var(--mute)}
 .cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:32px;position:relative;padding-top:28px}
 .cols::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--mark);animation:in .7s cubic-bezier(.2,.8,.2,1)}.cols>*{position:relative;animation:up .55s .15s cubic-bezier(.2,.8,.2,1) backwards}.cols>:nth-child(2){animation-delay:.24s}.cols>:nth-child(3){animation-delay:.33s}.cols>:nth-child(4){animation-delay:.42s}.cols>*::before{content:"";position:absolute;top:-28px;left:20px;height:17px;border-left:1px solid var(--mark)}
@@ -215,13 +215,16 @@ figure{margin:0}figure img{width:100%}figure .bk{border-radius:14px}figure .pas 
 @media(hover:hover){.sumur li:hover::before{transform:scale(1.35)}}
 .js .prk .sumur::before{clip-path:inset(-3px -3px 100% -3px)}.js .prk .sumur li{opacity:0}
 .js .prk.in-view .sumur::before{clip-path:inset(-3px);transition:clip-path calc(var(--n)*.2s) .25s linear}.js .prk.in-view .sumur li{opacity:1;transition:opacity .4s calc(var(--i)*.2s + .35s)}
+.koor{--gr:2px dashed var(--mark);display:grid;grid-template-columns:1fr 1fr;max-width:860px;margin:auto;position:relative;padding-bottom:44px}.koor>div{position:relative;padding:0 12px 56px;text-align:center}.koor>div::before{content:"";position:absolute;bottom:0;left:50%;height:56px;border-left:var(--gr)}.koor::before{content:"";position:absolute;bottom:44px;left:25%;right:25%;border-top:var(--gr)}.koor::after{content:"";position:absolute;bottom:0;left:50%;height:44px;border-left:var(--gr)}
+.simpul{height:100%;padding:18px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}.simpul p{font-size:15.5px;color:var(--mute)}.simpul h4{margin-top:4px;font-size:clamp(17px,1.8vw,22px);font-weight:520}.koor span{position:absolute;bottom:15px;left:50%;translate:-50%;z-index:1;padding:1px 10px;border-radius:8px;background:var(--p1);font-size:15px;color:var(--mark)}
+.bso .nama{text-align:center;padding-bottom:36px}.bso .nama img{display:block;width:min(190px,48vw);height:auto;margin:0 auto 22px;border-radius:4px}.bso .nama h3{font-size:clamp(27px,3vw,40px);font-weight:480;letter-spacing:-.03em}.bso .nama p{max-width:52ch;margin:8px auto 0}.kosongan{text-align:center;padding-top:28px;border-top:1px solid var(--line)}
 .skb{margin-top:52px}.skb h3{font-size:26px;font-weight:500;margin-bottom:10px}
 .st{margin-top:14px}.st li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 14px;padding:10px 0;border-top:1px solid var(--line);line-height:1.35}.st small{grid-column:1/-1;font-size:14.5px;color:var(--mark)}
 .panel{padding:clamp(20px,3vw,42px);margin-bottom:96px}
 
 table{width:100%;border-collapse:collapse;font-size:16.5px;margin-bottom:96px}th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:400}td{color:var(--mute)}td:first-child{color:var(--ink);font-weight:520}tbody tr{transition:background .2s}tbody tr:hover{background:var(--soft)}
 @media(max-width:1060px){.tools{grid-template-columns:minmax(0,1fr)}.cols{gap:32px 20px}.div>h3{min-height:3.6em}.cols[style*=":4"]:has(.div){grid-template-columns:1fr 1fr}#viewer{grid-template-columns:minmax(0,1fr)}.unit{position:static;display:flex;overflow-x:auto;border-radius:18px 18px 0 0;border-bottom:1px solid var(--line)}.unit button{flex:none}.dep{border-left:0}}
-@media(max-width:640px){.intro{grid-template-columns:minmax(0,1fr)}.ketua{gap:18px}.ketua .bk,.dep .ketua .bk{width:140px;flex:none}.cols{gap:40px 16px;grid-template-columns:1fr 1fr}.cols:has(.div),.cols[style*=":4"]:has(.div){grid-template-columns:minmax(0,1fr)}.div>h3{min-height:0}
+@media(max-width:640px){.intro{grid-template-columns:minmax(0,1fr)}.ketua{gap:18px}.ketua :is(.bk,.no),.dep .ketua .bk{width:140px;flex:none}.cols{gap:40px 16px;grid-template-columns:1fr 1fr}.cols:has(.div),.cols[style*=":4"]:has(.div){grid-template-columns:minmax(0,1fr)}.div>h3{min-height:0}
 thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:0}}
 </style>
 <section data-page="structure" hidden>
@@ -230,7 +233,7 @@ thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(-
     <div class="tools">
       <input id="cari" type="search" placeholder="Cari Pengurus / NIM / Jabatan..." aria-label="Cari pengurus, NIM, atau jabatan">
       <div class="seg" id="mode" role="group" aria-label="Tampilan"><button data-v="tree">Bagan Tree</button><button data-v="dir">Direktori</button></div>
-      <div class="seg" id="lem" role="group" aria-label="Lembaga"><button data-v="BPH">BPH</button><button data-v="DPH">DPH</button><button data-v="KESENATORAN">KESENATORAN</button></div>
+      <div class="seg" id="lem" role="group" aria-label="Lembaga"><button data-v="BPH">BPH</button><button data-v="DPH">DPH</button><button data-v="KESENATORAN">KESENATORAN</button><button data-v="BSO">BSO</button></div>
     </div>
     <div class="bagan"><div class="peta" aria-hidden="true"></div><div id="struk" aria-live="polite"></div></div>
   </div>
@@ -332,6 +335,6 @@ footer .z{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px
 </div></footer>
 
 <!-- Naikkan angka v di berkas ini setiap kali skrip atau gaya diubah, supaya browser tidak memadukan halaman baru dengan skrip lama. -->
-<script src="muat.js?v=17"></script>
+<script src="muat.js?v=18"></script>
 </body>
 </html>

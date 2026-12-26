@@ -28,6 +28,11 @@ BPH.departemen.forEach(d => {
   l.komisi.forEach(c => { tambah(k, c.kepala[0], c.kepala[1], c.kepala[3]); c.staff.forEach(s => tambah(k, s.nama, s.nim, c.peran)); });
 });
 
+LEMBAGA.BSO.organisasi.forEach(o => {
+  if (o.ketua[0]) tambah('BSO', o.ketua[0], o.ketua[1], `${o.ketua[3] || o.label} ${o.nama}`);
+  o.komisi.forEach(c => { if (c.kepala[0]) tambah('BSO', c.kepala[0], c.kepala[1], `${c.kepala[3] || c.nama} ${o.nama}`); c.staff.forEach(s => tambah('BSO', s.nama, s.nim, `${c.peran || 'Staff ' + c.nama} ${o.nama}`)); });
+});
+
 /* ---------- Struktur ---------- */
 const st = { lem: 'BPH', mode: 'tree', unit: 'kesekjenan', q: '' };
 // Letak foto dari panel admin: "x y perbesaran". Titik tumpu sama dengan posisi, jadi foto tidak pernah lepas dari bingkainya.
@@ -75,6 +80,13 @@ const bagianKomisi = l => puncak(l.ketua, l.label) +
   `<div class="cols" style="--n:${l.komisi.length}">${l.komisi.map(c => kolom(c.nama, c.kepala, c.kepala[3], daftar(c.staff, () => c.peran))).join('')}</div>
   ${proker([['', l.proker]])}${album([l.foto, l.fotoJudul, l.atur])}`;
 
+// BSO: garis putus-putus ke Ketua Himpunan dan Ketua DPH; hubungannya koordinasi, bukan komando.
+const simpul = (jab, nama, garis) => `<div><div class="simpul"><p>${esc(jab)}</p><h4>${esc(nama)}</h4></div>${garis ? `<span>${esc(garis)}</span>` : ''}</div>`;
+const bagianBso = o => `<div class="glass panel bso"><div class="koor">${simpul(J.ketua, BPH.ketua[0], o.garisKahim)}${simpul(LEMBAGA.DPH.ketua[3], LEMBAGA.DPH.ketua[0], o.garisDph)}</div>
+  <div class="nama">${o.logo ? `<img src="${esc(o.logo)}" width="401" height="567" loading="lazy" alt="Logo ${esc(o.nama)}">` : ''}<h3>${esc(o.nama)}</h3><p class="mute">${esc(o.kepanjangan)}</p></div>
+  ${o.ketua[0] ? puncak(o.ketua, o.ketua[3] || o.label) : ''}${o.komisi.length ? `<div class="cols" style="--n:${Math.min(4, o.komisi.length)}">${o.komisi.map(c => c.kepala[0] ? kolom(c.nama, c.kepala, c.kepala[3], daftar(c.staff, () => c.peran)) : `<div class="div"><h3>${esc(c.nama)}</h3>${daftar(c.staff, () => c.peran)}</div>`).join('')}</div>` : ''}
+  ${o.ketua[0] || o.komisi.length ? '' : '<p class="mute kosongan">Susunan pengurus belum diisi.</p>'}${(o.proker || []).length ? proker([['', o.proker]]) : ''}${o.foto ? album([o.foto, o.fotoJudul || o.nama, o.atur]) : ''}</div>`;
+
 // Ikon menu unit menurut id-nya; unit baru atau yang berganti nama memakai tetes minyak.
 const IKON = {
   kesekjenan: 'M6 4h12v16H6zM9 9h6M9 13h6M9 17h3',
@@ -94,10 +106,11 @@ function gambarStruktur() {
     const hasil = q ? semua.filter(p => `${p.nama} ${p.nim} ${p.jabatan}`.toLowerCase().includes(q)) : anggota;
     $('struk').innerHTML = `<div class="intro"><h2>${q ? `Hasil untuk "${esc(st.q)}"` : esc(l.judul)}</h2><p class="num mute">${hasil.length} / ${q ? semua.length : anggota.length} pengurus</p></div>` +
       (hasil.length ? `<table><thead><tr><th>Nama</th><th>NIM</th><th>Jabatan</th><th>Lembaga</th></tr></thead><tbody>${hasil.map(p => `<tr><td>${esc(p.nama)}</td><td class="num">${p.nim}</td><td>${esc(p.jabatan)}</td><td>${p.lembaga}</td></tr>`).join('')}</tbody></table>`
-        : `<div class="kosong glass"><h3>Pengurus tidak ditemukan</h3><p>Periksa ejaan nama atau NIM, lalu coba lagi.</p></div>`);
+        : `<div class="kosong glass">${q ? '<h3>Pengurus tidak ditemukan</h3><p>Periksa ejaan nama atau NIM, lalu coba lagi.</p>' : '<h3>Belum ada data pengurus</h3><p>Susunan pengurus lembaga ini belum diisi.</p>'}</div>`);
     return;
   }
-  const intro = `<div class="intro"><div><h2>${esc(l.judul)}</h2><p>${esc(l.teks)}</p></div><div><b class="fig num">${anggota.length}</b><p>Aktif Terdaftar</p></div></div>`;
+  const intro = `<div class="intro"><div><h2>${esc(l.judul)}</h2><p>${esc(l.teks)}</p></div>${anggota.length ? `<div><b class="fig num">${anggota.length}</b><p>Aktif Terdaftar</p></div>` : ''}</div>`;
+  if (st.lem === 'BSO') { $('struk').innerHTML = intro + l.organisasi.map(bagianBso).join(''); return; }
   if (st.lem !== 'BPH') { $('struk').innerHTML = intro + `<div class="glass panel">${bagianKomisi(l)}</div>`; return; }
   const jml = d => 2 + d.divisi.reduce((n, v) => n + 1 + v.staff.length, 0);
   const unit = [['kesekjenan', KS.menu, 1 + BPH.kesekjenan.inti.length], ...BPH.departemen.map(d => [d.id, d.singkat, jml(d)])];
@@ -205,7 +218,7 @@ $('surel').textContent = KONTAK.email.alamat; $('surel').href = 'mailto:' + KONT
 const telp = n => 'tel:' + String(n).replace(/[^\d+]/g, '').replace(/^0/, '+62');
 $('narahubung').innerHTML = (KONTAK.narahubung.daftar || []).map(o => `<li><span>${esc(o.nama)}</span><a href="${telp(o.nomor)}">${esc(o.nomor)}</a></li>`).join('');
 $('sosial').innerHTML = (KONTAK.sosial.daftar || []).filter(o => /^https:\/\//.test(o.tautan)).map(o => `<li><a href="${esc(o.tautan)}" target="_blank" rel="noopener"><b>${esc(o.nama)}</b><span>${esc(o.akun)}</span><span>${esc(o.keterangan)}</span></a></li>`).join('');
-$('stats').innerHTML = [['structure', semua.length], ['archives', ARSIP.length], ['events', AGENDA.length], ['halloffame', REKOR.length]]
+$('stats').innerHTML = [['structure', semua.filter(p => p.lembaga !== 'BSO').length], ['archives', ARSIP.length], ['events', AGENDA.length], ['halloffame', REKOR.length]]
   .map(([h, n], i) => [h, n, TULISAN.statistik[i] || {}]).map(([h, n, t]) => `<a href="#${h}"><b class="num">${n}</b><span>${esc(t.nama)}</span><small>${esc(t.keterangan)}</small></a>`).join('');
 const halaman = [...document.querySelectorAll('[data-page]')];
 /* muncul saat digulir */
