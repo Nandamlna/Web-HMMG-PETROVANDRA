@@ -917,12 +917,15 @@
       "kepala": {
         "nama": "Tiara Resti Giviani",
         "nim": "123480005",
-        "foto": "/img/p-tiara.jpg"
+        "foto": "/img/p-tiara.jpg",
+        "fotoLink": "https://drive.google.com/file/d/1qNfjxi6tg-onBpGcKdfsOgmN6Z1v1bkR/view?usp=sharing"
       },
       "sekben": {
         "nama": "Jullya Dwi Cahyani",
         "nim": "124480037",
-        "foto": "/img/p-jullya.jpg"
+        "foto": "/img/p-jullya.jpg",
+        "fotoLink": "https://drive.google.com/file/d/1yHU6bgzu-JxmkpeIN58vttKR2aTzRRI0/view?usp=drive_link",
+        "fotoAtur": "64.5 100 1.36"
       },
       "divisi": [
         {
@@ -932,7 +935,9 @@
           "kepala": {
             "nama": "Marsha Andara Putri Mahdya",
             "nim": "123480062",
-            "foto": "/img/p-marsha.jpg"
+            "foto": "/img/p-marsha.jpg",
+            "fotoLink": "https://drive.google.com/file/d/10ieYi0LiN0tu0CY9scAwrGm-4XdikGuX/view?usp=drive_link",
+            "fotoAtur": "35 59.5 1.65"
           },
           "staff": [
             {
@@ -976,7 +981,8 @@
             {
               "nama": "HMMG Station"
             }
-          ]
+          ],
+          "fotoBersamaLink": "https://drive.google.com/file/d/1AAP5KAQP9kETgYDodwdPl4GABi0cX87Y/view?usp=drive_link"
         },
         {
           "nama": "Divisi Pengadaan",
@@ -985,7 +991,9 @@
           "kepala": {
             "nama": "Alfikri Erzameinazir",
             "nim": "123480012",
-            "foto": "/img/p-alfikri.jpg"
+            "foto": "/img/p-alfikri.jpg",
+            "fotoLink": "https://drive.google.com/file/d/10ieYi0LiN0tu0CY9scAwrGm-4XdikGuX/view?usp=drive_link",
+            "fotoAtur": "63 19 1.62"
           },
           "staff": [
             {
@@ -1021,9 +1029,13 @@
             {
               "nama": "HMMG Store"
             }
-          ]
+          ],
+          "fotoBersamaLink": "https://drive.google.com/file/d/16w6CDznZCX72uhucR6rf10tV3g-oAx2J/view?usp=drive_link",
+          "fotoBersamaAtur": "50 57.5 1"
         }
-      ]
+      ],
+      "fotoBersamaLink": "https://drive.google.com/file/d/1t8BwveGmf1W83uOGaSml-rux40BEvWzI/view?usp=sharing",
+      "fotoBersamaAtur": "50 40.5 1"
     }
   ]
 }
