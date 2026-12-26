@@ -8,7 +8,8 @@
     "nama": "Kardoufa Al Ghifary",
     "nim": "123480007",
     "foto": "/img/p-kardoufa.jpg",
-    "jabatan": "Ketua Senat"
+    "jabatan": "Ketua Senat",
+    "fotoLink": "https://drive.google.com/file/d/1KJlqBliMpFEMa7ejcsT40IxF9pGOoUuJ/view?usp=drive_link"
   },
   "komisi": [
     {
@@ -53,7 +54,8 @@
         "nama": "Joel Evryanto Simanjuntak",
         "nim": "123480066",
         "foto": "/img/p-joel.jpg",
-        "jabatan": "Kepala Komisi Media"
+        "jabatan": "Kepala Komisi Media",
+        "fotoLink": "https://drive.google.com/file/d/1P7h4PFXnSW720bmbrwc34sruaOas_iSs/view?usp=drive_link"
       },
       "peran": "Staff Komisi Media",
       "staff": [
@@ -81,5 +83,7 @@
       "nama": "MEDIKA (Media Digital KESENATORAN)",
       "keterangan": "Mempublikasikan informasi, kegiatan KESENATORAN, dan hasil kajian melalui media sosial."
     }
-  ]
+  ],
+  "fotoBersamaLink": "https://drive.google.com/file/d/1QXMdpsoDXfjiDlYy9zEuH3kUXvgI7TPL/view?usp=drive_link",
+  "fotoBersamaAtur": "50 37 1"
 }
