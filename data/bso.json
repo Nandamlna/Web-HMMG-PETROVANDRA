@@ -4,11 +4,43 @@
   "organisasi": [
     {
       "nama": "IATMI SM ITERA",
-      "kepanjangan": "Ikatan Ahli Teknik Perminyakan Indonesia, Seksi Mahasiswa Institut Teknologi Sumatera",
+      "kepanjangan": "Ikatan Ahli Teknik Perminyakan Indonesia Seksi Mahasiswa Institut Teknologi Sumatera",
       "logo": "/img/bso-iatmi.webp",
       "garisKahim": "Koordinasi",
       "garisDph": "Koordinasi",
       "label": "Presiden",
+      "ketua": {
+        "nama": "",
+        "nim": "",
+        "jabatan": "Presiden"
+      },
+      "wakil": {
+        "nama": "",
+        "nim": "",
+        "jabatan": "Vice President"
+      },
+      "inti": [
+        {
+          "nama": "",
+          "nim": "",
+          "jabatan": "Sekretaris I"
+        },
+        {
+          "nama": "",
+          "nim": "",
+          "jabatan": "Sekretaris II"
+        },
+        {
+          "nama": "",
+          "nim": "",
+          "jabatan": "Bendahara I"
+        },
+        {
+          "nama": "",
+          "nim": "",
+          "jabatan": "Bendahara II"
+        }
+      ],
       "fotoJudul": "IATMI SM ITERA",
       "komisi": [],
       "proker": []

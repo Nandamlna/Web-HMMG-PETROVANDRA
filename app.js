@@ -30,7 +30,7 @@ BPH.departemen.forEach(d => {
 
 LEMBAGA.BSO.organisasi.forEach(o => {
   if (o.ketua[0]) tambah('BSO', o.ketua[0], o.ketua[1], `${o.ketua[3] || o.label} ${o.nama}`);
-  o.inti.forEach(p => tambah('BSO', p[0], p[1], `${p[3]} ${o.nama}`));
+  [o.wakil, ...o.inti].filter(p => p[0]).forEach(p => tambah('BSO', p[0], p[1], `${p[3]} ${o.nama}`));
   o.komisi.forEach(c => { if (c.kepala[0]) tambah('BSO', c.kepala[0], c.kepala[1], `${c.kepala[3] || c.nama} ${o.nama}`); c.staff.forEach(s => tambah('BSO', s.nama, s.nim, `${c.peran || 'Staff ' + c.nama} ${o.nama}`)); });
 });
 
@@ -83,10 +83,13 @@ const bagianKomisi = l => puncak(l.ketua, l.label) +
 
 // BSO: DPH dan BPH sejajar, BSO di bawah garis koordinasi keduanya.
 const simpul = (lem, jab, nama, garis) => `<div><div class="simpul"><b>${lem}</b><p>${esc(jab)}</p><h4>${esc(nama)}</h4></div>${garis ? `<span>${esc(garis)}</span>` : ''}</div>`;
+// Jabatan yang belum ada orangnya tampil sebagai kotak kecil, bukan bingkai foto kosong.
+const kosongBso = jab => `<div class="simpul"><h4>${esc(jab)}</h4><p>Belum diisi</p></div>`;
+const atasBso = (p, jab) => p[0] ? puncak(p, p[3] || jab) : p[3] ? `<div class="ketua">${kosongBso(p[3])}</div>` : '';
 const bagianBso = o => `<div class="glass panel bso"><div class="koor">${simpul('DPH', LEMBAGA.DPH.ketua[3], LEMBAGA.DPH.ketua[0], o.garisDph)}${simpul('BPH', J.ketua, BPH.ketua[0], o.garisKahim)}</div>
   <div class="nama">${o.logo ? `<img src="${esc(o.logo)}" width="401" height="567" loading="lazy" alt="Logo ${esc(o.nama)}">` : ''}<div><h3>${esc(o.nama)}</h3><p class="mute">${esc(o.kepanjangan)}</p></div></div>
-  ${o.ketua[0] ? puncak(o.ketua, o.ketua[3] || o.label) : ''}${o.inti.length ? `<div class="cols" style="--n:${o.inti.length}">${o.inti.map(p => orang(p, p[3])).join('')}</div>` : ''}${o.komisi.length ? `<div class="cols" style="--n:${Math.min(4, o.komisi.length)}">${o.komisi.map(c => c.kepala[0] ? kolom(c.nama, c.kepala, c.kepala[3], c.staff.length ? daftar(c.staff, () => c.peran) : '') : `<div class="div"><h3>${esc(c.nama)}</h3>${daftar(c.staff, () => c.peran)}</div>`).join('')}</div>` : ''}
-  ${o.ketua[0] || o.inti.length || o.komisi.length ? '' : '<p class="mute kosongan">Susunan pengurus belum diisi.</p>'}${(o.proker || []).length ? proker([['', o.proker]]) : ''}${o.foto ? album([o.foto, o.fotoJudul || o.nama, o.atur]) : ''}</div>`;
+  ${atasBso(o.ketua, o.label)}${atasBso(o.wakil)}${o.inti.length ? `<div class="cols" style="--n:${o.inti.length}">${o.inti.map(p => p[0] ? orang(p, p[3]) : kosongBso(p[3])).join('')}</div>` : ''}${o.komisi.length ? `<div class="cols" style="--n:${Math.min(4, o.komisi.length)}">${o.komisi.map(c => c.kepala[0] ? kolom(c.nama, c.kepala, c.kepala[3], c.staff.length ? daftar(c.staff, () => c.peran) : '') : `<div class="div"><h3>${esc(c.nama)}</h3>${daftar(c.staff, () => c.peran)}</div>`).join('')}</div>` : ''}
+  ${o.ketua[3] || o.inti.length || o.komisi.length ? '' : '<p class="mute kosongan">Susunan pengurus belum diisi.</p>'}${(o.proker || []).length ? proker([['', o.proker]]) : ''}${o.foto ? album([o.foto, o.fotoJudul || o.nama, o.atur]) : ''}</div>`;
 
 // Ikon menu unit menurut id-nya; unit baru atau yang berganti nama memakai tetes minyak.
 const IKON = {

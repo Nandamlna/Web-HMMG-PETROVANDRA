@@ -790,11 +790,33 @@ content:
       - name: jabatan
         label: Jabatan
         type: string
-      label: Ketua
+      label: Presiden
     - fields:
       - label: Nama
         name: nama
-        required: true
+        type: string
+      - label: NIM
+        name: nim
+        type: string
+      - label: Foto (tegak 3 banding 4)
+        name: foto
+        type: image
+      - description: 'Tempel tautan Google Drive (akses: siapa saja yang memiliki link). Bila diisi, foto unggahan di atasnya diabaikan.'
+        label: Foto lewat link Drive
+        name: fotoLink
+        type: string
+      - hidden: true
+        name: fotoAtur
+        type: string
+      - label: Jabatan
+        name: jabatan
+        type: string
+      label: Vice President
+      name: wakil
+      type: object
+    - fields:
+      - label: Nama
+        name: nama
         type: string
       - label: NIM
         name: nim
@@ -813,7 +835,7 @@ content:
         name: jabatan
         required: true
         type: string
-      label: Pengurus inti (Vice President, Sekretaris, Bendahara)
+      label: Sekretaris dan Bendahara
       list: true
       name: inti
       type: object
