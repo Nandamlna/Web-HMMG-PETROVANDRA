@@ -13,7 +13,7 @@
     "angkatan": 2024,
     "kategori": "KETUPLAK",
     "prestasi": "Ketua Pelaksana SG + Petrodiesa x Petrolympic 2026",
-    "penyelenggara": "Departemen PSDA"
+    "penyelenggara": "Departemen Internal"
   },
   {
     "nama": "Aulia Rahman Saleh",
@@ -60,6 +60,8 @@
   },
   {
     "nama": "Muhammad Najib",
+    "nim": "123480001",
+    "angkatan": 2023,
     "kategori": "LOMBA",
     "prestasi": "Juara 2 2026 CMCC ID PUBG Campus Challenge ITERA"
   },
