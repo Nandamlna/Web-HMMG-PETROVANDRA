@@ -52,7 +52,7 @@ const gayaPanel = `#panel{width:min(980px,calc(100vw - 24px))}#panel .isi{displa
 #panel textarea{font:inherit;color:inherit;border-radius:10px;padding-block:12px;min-height:112px;resize:vertical;line-height:1.45;overflow-wrap:anywhere}#panel .seg{padding:0 24px;margin-bottom:22px;border-bottom:1px solid var(--line)}:root[data-look=light] #panel input[type=date]{color-scheme:light}#panel input[type=date]{color-scheme:dark}
 #panel .bing.b-rekor{aspect-ratio:382/158;width:100%}#panel .bing.b-agenda{aspect-ratio:16/9;width:100%}#panel .kecil{display:flex;flex-wrap:wrap;gap:10px;width:100%}#panel .kecil figure{width:92px}#panel .kecil :is(img,.x){width:92px;height:64px;object-fit:cover;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:13px;color:var(--mute);text-align:center}#panel .kecil button{min-height:44px;width:100%;padding:0;border:0;background:none;font-size:15px;text-decoration:underline;text-underline-offset:3px}#panel .geser{width:100%}#panel .geser label{margin-bottom:6px}
 #panel input[type=range]{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--c2);background:none}#panel .cek{display:flex;gap:10px;align-items:center;font-weight:400}#panel .cek input{width:22px;min-height:22px;height:22px;flex:none}
-#panel .lihat{align-self:start;display:grid;justify-items:center;gap:14px}#panel .bing{position:relative;overflow:hidden;border-radius:14px;touch-action:none;cursor:grab;background:var(--soft);aspect-ratio:3/4;width:min(100%,270px);display:grid;place-items:center}#panel .bing.lebar{aspect-ratio:878/339;width:100%}#panel .bing:active{cursor:grabbing}
+#panel .lihat{align-self:start;display:grid;justify-items:center;gap:14px}#panel .bing{position:relative;overflow:hidden;border-radius:14px;touch-action:none;cursor:grab;background:var(--soft);aspect-ratio:3/4;width:min(100%,270px);display:grid;place-items:center}#panel .bing.lebar{aspect-ratio:878/339;width:100%}#panel .bing.utuh{aspect-ratio:16/9}#panel .bing:active{cursor:grabbing}
 #panel .bing img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}#panel .bing p{padding:20px;color:var(--mute);text-align:center;font-size:15px}#panel .nm{text-align:center}#panel .nm b{display:block;font-size:19px;font-weight:520}
 #panel .aksi{display:flex;flex-wrap:wrap;gap:12px;padding:18px 24px 24px;border-top:1px solid var(--line);align-items:center}#panel .kabar{flex:1 1 220px;font-size:15px;color:var(--mute)}#panel .kabar.salah{color:#ff9d8f}#panel .kabar.baik{color:var(--mark)}:root[data-look=light] #panel .kabar.salah{color:#a8210f}
 #panel .btn:disabled{opacity:.45;pointer-events:none}#panel .masuk{padding:0 24px 24px;max-width:620px}
@@ -129,7 +129,7 @@ function pasang() {
 function tampil() {
   const s = slot[kini], d = isi(kini), f = $('.bing'), src = alamat(d);
   $('select').value = kini; if ($('[type=text]').value.trim() !== d.link) $('[type=text]').value = d.link;
-  f.classList.toggle('lebar', !!s.bersama); $('.nm b').textContent = s.nama; $('.nm span').textContent = s.jab || 'Foto bersama';
+  f.classList.toggle('lebar', !!s.bersama); f.classList.toggle('utuh', !!s.bersama && s.jalur.includes('divisi')); $('.nm b').textContent = s.nama; $('.nm span').textContent = s.jab || 'Foto bersama';
   const salah = t => { f.innerHTML = `<p>${t}</p>`; if (draf.has(kini)) draf.get(kini).rusak = true; };
   if (src) {
     if (draf.has(kini)) draf.get(kini).rusak = true;   // baru dianggap baik setelah fotonya benar-benar termuat

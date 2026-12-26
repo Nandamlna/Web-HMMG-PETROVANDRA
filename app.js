@@ -40,7 +40,7 @@ const st = { lem: 'BPH', unit: 'kesekjenan', q: '' };
 const letak = a => { const [x, y, z] = String(a || '').split(' ').map(Number); return z >= 1 ? ` style="object-position:${x}% ${y}%;transform-origin:${x}% ${y}%;scale:${z}"` : ''; };
 const foto = ([nama, , f, , a]) => f ? `<span class="bk"><img src="${esc(f)}" width="178" height="242" loading="lazy" alt="Foto ${esc(nama)}"${letak(a)}></span>` : `<div class="no" aria-hidden="true">${esc((nama || '?')[0])}</div>`;
 const orang = (p, jab) => `<div class="p">${foto(p)}<h4>${esc(p[0])}</h4><p>${esc(jab)}</p>${p[1] ? `<p class="mute num">NIM ${esc(p[1])}</p>` : ''}</div>`;
-const grup = (f, judul, a) => !f ? '' : `<figure><span class="bk${letak(a) && ' pas'}"><img src="${esc(f)}" width="878" height="339" loading="lazy" alt="Foto Bersama ${esc(judul)}"${letak(a)}></span><figcaption>Foto Bersama ${esc(judul)}</figcaption></figure>`;
+const grup = (f, judul, a) => !f ? '' : `<figure><span class="bk"><img src="${esc(f)}" width="1600" height="900" loading="lazy" alt="Foto Bersama ${esc(judul)}"${letak(a)}></span><figcaption>Foto Bersama ${esc(judul)}</figcaption></figure>`;
 const daftar = (arr, ket) => `<ul class="st">${arr.map(s => `<li><span>${esc(s.nama)}</span><span class="mute num">${s.nim}</span>${ket(s) ? `<small>${esc(ket(s))}</small>` : ''}</li>`).join('')}</ul>`;
 const puncak = (p, jab) => `<div class="ketua">${foto(p)}<div><p>${esc(jab)}</p><h3>${esc(p[0])}</h3>${p[1] ? `<p class="mute num">NIM ${esc(p[1])}</p>` : ''}</div></div>`;
 
