@@ -86,11 +86,11 @@ const simpul = (lem, jab, nama, garis) => `<div><div class="simpul"><b>${lem}</b
 // Jabatan yang belum ada orangnya tampil sebagai kotak kecil, bukan bingkai foto kosong.
 const kosongBso = jab => `<div class="simpul"><h4>${esc(jab)}</h4><p>Belum diisi</p></div>`;
 const atasBso = (p, jab) => p[0] ? puncak(p, p[3] || jab) : p[3] ? `<div class="ketua">${kosongBso(p[3])}</div>` : '';
-// Wakil di tengah, diapit sekretaris dan bendahara yang sejajar; divisi turun langsung dari wakil.
+// Di bawah wakil: sekretaris di kiri, bendahara di kanan; garis tengahnya lurus dari wakil ke divisi.
 const barisInti = o => {
-  const t = Math.ceil(o.inti.length / 2), kartu = p => p[0] ? orang(p, p[3]) : kosongBso(p[3]), isi = o.inti.map(kartu);
-  if (o.wakil[0] || o.wakil[3]) isi.splice(t, 0, kartu(o.wakil).replace('class="', 'class="wakil '));
-  return isi.length ? `<div class="cols inti" style="--n:${isi.length}">${isi.join('')}</div>` : '';
+  const t = Math.ceil(o.inti.length / 2), isi = o.inti.map(p => p[0] ? orang(p, p[3]) : kosongBso(p[3]));
+  if (isi.length) isi.splice(t, 0, '<i class="poros"></i>');
+  return atasBso(o.wakil) + (isi.length ? `<div class="cols inti" style="--t:${t}">${isi.join('')}</div>` : '');
 };
 const bagianBso = o => `<div class="glass panel bso"><div class="koor">${simpul('DPH', LEMBAGA.DPH.ketua[3], LEMBAGA.DPH.ketua[0], o.garisDph)}${simpul('BPH', J.ketua, BPH.ketua[0], o.garisKahim)}</div>
   <div class="nama">${o.logo ? `<img src="${esc(o.logo)}" width="401" height="567" loading="lazy" alt="Logo ${esc(o.nama)}">` : ''}<div><h3>${esc(o.nama)}</h3><p class="mute">${esc(o.kepanjangan)}</p></div></div>
