@@ -768,6 +768,9 @@ content:
     - name: label
       label: Sebutan ketua di bagan
       type: string
+    - name: judulInti
+      label: Judul pengurus inti
+      type: string
     - name: ketua
       type: object
       fields:
@@ -839,13 +842,16 @@ content:
       list: true
       name: inti
       type: object
+    - name: judulDivisi
+      label: Judul bagian divisi
+      type: string
     - name: komisi
-      label: Bidang atau divisi
+      label: Divisi
       type: object
       list: true
       fields:
       - name: nama
-        label: Nama bidang
+        label: Nama divisi
         type: string
       - name: kepala
         type: object
@@ -869,7 +875,7 @@ content:
         - name: jabatan
           label: Jabatan
           type: string
-        label: Kepala bidang
+        label: Kepala divisi
       - name: peran
         label: Sebutan staff
         type: string

@@ -9,6 +9,7 @@
       "garisKahim": "Koordinasi",
       "garisDph": "Koordinasi",
       "label": "Presiden",
+      "judulInti": "Executive Board",
       "ketua": {
         "nama": "",
         "nim": "",
@@ -42,7 +43,54 @@
         }
       ],
       "fotoJudul": "IATMI SM ITERA",
-      "komisi": [],
+      "judulDivisi": "Divisi",
+      "komisi": [
+        {
+          "nama": "Public Relation",
+          "kepala": {
+            "nama": "",
+            "nim": "",
+            "jabatan": "Kepala Divisi"
+          },
+          "staff": []
+        },
+        {
+          "nama": "Research Development and Education",
+          "kepala": {
+            "nama": "",
+            "nim": "",
+            "jabatan": "Kepala Divisi"
+          },
+          "staff": []
+        },
+        {
+          "nama": "Human Resource & Internal Relation",
+          "kepala": {
+            "nama": "",
+            "nim": "",
+            "jabatan": "Kepala Divisi"
+          },
+          "staff": []
+        },
+        {
+          "nama": "Design and Creative",
+          "kepala": {
+            "nama": "",
+            "nim": "",
+            "jabatan": "Kepala Divisi"
+          },
+          "staff": []
+        },
+        {
+          "nama": "Business Development and Operation",
+          "kepala": {
+            "nama": "",
+            "nim": "",
+            "jabatan": "Kepala Divisi"
+          },
+          "staff": []
+        }
+      ],
       "proker": []
     }
   ]
