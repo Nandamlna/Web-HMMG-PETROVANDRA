@@ -27,19 +27,25 @@
         "nama": "Winda Jogita Siregar",
         "nim": "123480037",
         "foto": "/img/p-winda.jpg",
-        "jabatan": "Sekertaris Umum 2"
+        "jabatan": "Sekertaris Umum 2",
+        "fotoLink": "https://drive.google.com/file/d/1KstpXZAdxxE9dY8uH8BWBO7SgbAemoYp/view?usp=sharing",
+        "fotoAtur": "53.5 50 1"
       },
       {
         "nama": "Levania Anggesta",
         "nim": "123480060",
         "foto": "/img/p-levania.jpg",
-        "jabatan": "Bendahara Umum 1"
+        "jabatan": "Bendahara Umum 1",
+        "fotoLink": "https://drive.google.com/file/d/1HEkailwM3Qf2xe0SN6G5iKg-1LSu5tv-/view?usp=drive_link",
+        "fotoAtur": "52 50 1.16"
       },
       {
         "nama": "Depa Rouli Nainggolan",
         "nim": "123480034",
         "foto": "/img/p-depa.jpg",
-        "jabatan": "Bendahara Umum 2"
+        "jabatan": "Bendahara Umum 2",
+        "fotoLink": "https://drive.google.com/file/d/15S9Ks6fOisLY_qjHvllz09KdRhH_tyIp/view?usp=drive_link",
+        "fotoAtur": "48.5 50 1.17"
       }
     ],
     "fotoBersama": "/img/g-kesekjenan.jpg",
@@ -107,7 +113,11 @@
           }
         ]
       }
-    ]
+    ],
+    "fotoBersamaLink": "https://drive.google.com/file/d/1ODQWGB2Iqdk7YW0uhdI_y4vQrDjOvI_4/view?usp=drive_link",
+    "fotoBersamaAtur": "50 27.5 1",
+    "fotoSekbenLink": "https://drive.google.com/file/d/1QYC4VTcBSfGehP7kuE6n-IVXBXTry9V3/view?usp=drive_link",
+    "fotoSekbenAtur": "50 45.5 1"
   },
   "departemen": [
     {
