@@ -164,7 +164,7 @@ $('dekat').innerHTML = depan.length ? depan.slice(0, 3).map(a => `<p><b>${esc(a.
 /* ---------- Hall of Fame ---------- */
 const KAT = Object.fromEntries(Object.entries(TULISAN.kategori).map(([k, v]) => [k, v.nama]));
 // El Petrovandra: bulan dan unit di baris sendiri; "Staff of The Month" sudah tertulis di kategorinya.
-const barisEl = t => t.split('|').map(x => x.trim()).filter(x => x && !/^staff of the month$/i.test(x)).map(x => `<p class="t">${esc(x)}</p>`).join('');
+const barisEl = t => t.split('|').map(x => x.trim()).filter(x => x && !/^staff of the month$/i.test(x)).map((x, i) => `<p class="${i ? 'mute sm' : 't'}">${esc(x)}</p>`).join('');
 let hf = '';
 function gambarHof() {
   pressed($('hf'), hf);
