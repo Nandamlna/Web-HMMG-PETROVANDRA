@@ -180,8 +180,9 @@ function gambarHof() {
   const d = REKOR.filter(r => !hf || r[3] === hf), el = d.filter(r => r[3] === 'EL');
   const bagian = (judul, isi, c = '') => isi.length ? `${judul ? `<h2 class="tk">${esc(judul)}</h2>` : ''}<ul class="hof ${c}">${isi.map(kartuHof).join('')}</ul>` : '';
   $('hn').textContent = `${d.length} rekor`;
-  $('hof').innerHTML = (el.length ? `<p class="kbn">${esc(SITUS.kabinet)}</p>` : '') + JENIS.map((j, i) => [...new Set(el.filter(r => jenisEl(r) === j).map(judulEl))].sort().reverse().map(t => bagian(t, el.filter(r => judulEl(r) === t), ['puncak', 'best', ''][i])).join('')).join('')
-    + ['LOMBA', 'KETUPLAK'].map(k => bagian(hf ? '' : KAT[k], d.filter(r => r[3] === k))).join('');
+  const kabinet = isi => isi.length ? `<p class="kbn">${esc(SITUS.kabinet)}</p>` : '', milik = k => d.filter(r => r[3] === k);
+  $('hof').innerHTML = kabinet(el) + JENIS.map((j, i) => [...new Set(el.filter(r => jenisEl(r) === j).map(judulEl))].sort().reverse().map(t => bagian(t, el.filter(r => judulEl(r) === t), ['puncak', 'best', ''][i])).join('')).join('')
+    + bagian(hf ? '' : KAT.LOMBA, milik('LOMBA')) + kabinet(milik('KETUPLAK')) + bagian(hf ? '' : KAT.KETUPLAK, milik('KETUPLAK'));
 }
 $('hf').onclick = e => { if ('v' in e.target.dataset) { hf = e.target.dataset.v; gambarHof(); } };
 
