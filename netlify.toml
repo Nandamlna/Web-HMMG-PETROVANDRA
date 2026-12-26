@@ -1,0 +1,5 @@
+# Netlify hanya menjalankan server panel (netlify/functions). Webnya sendiri tayang dari GitHub Pages.
+# Deploy dilewati bila yang berubah cuma isi web, supaya kredit tidak terpakai setiap kali admin menyimpan.
+[build]
+  publish = "."
+  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify netlify.toml"
