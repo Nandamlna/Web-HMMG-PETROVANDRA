@@ -52,7 +52,13 @@
             "nim": "123480064",
             "jabatan": "Head of Division"
           },
-          "staff": []
+          "staff": [
+            {
+              "nama": "Surya Abinata H",
+              "nim": "123480084"
+            }
+          ],
+          "peran": "Vice Head of Division"
         },
         {
           "nama": "Research Development and Education",
@@ -61,7 +67,13 @@
             "nim": "123480016",
             "jabatan": "Head of Division"
           },
-          "staff": []
+          "staff": [
+            {
+              "nama": "Fajri Fadillah",
+              "nim": "123480011"
+            }
+          ],
+          "peran": "Vice Head of Division"
         },
         {
           "nama": "Human Resource & Internal Relation",
@@ -70,7 +82,13 @@
             "nim": "123480077",
             "jabatan": "Head of Division"
           },
-          "staff": []
+          "staff": [
+            {
+              "nama": "Rafi Shidqi Pratama",
+              "nim": "123480057"
+            }
+          ],
+          "peran": "Vice Head of Division"
         },
         {
           "nama": "Design and Creative",
@@ -79,7 +97,13 @@
             "nim": "123480068",
             "jabatan": "Head of Division"
           },
-          "staff": []
+          "staff": [
+            {
+              "nama": "Nadya Hadiyatul Maula",
+              "nim": "123480015"
+            }
+          ],
+          "peran": "Vice Head of Division"
         },
         {
           "nama": "Business Development and Operation",
@@ -88,7 +112,13 @@
             "nim": "123480012",
             "jabatan": "Head of Division"
           },
-          "staff": []
+          "staff": [
+            {
+              "nama": "Rizky Oktariano Agev Kurniawan",
+              "nim": "123480026"
+            }
+          ],
+          "peran": "Vice Head of Division"
         }
       ],
       "proker": []
