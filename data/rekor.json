@@ -1,7 +1,78 @@
 [
   {
+    "nama": "Zia Danish Permana Tera",
+    "nim": "124480046",
+    "angkatan": 2024,
+    "kategori": "EL",
+    "prestasi": "Staff of The Month | Oktober 2026",
+    "penyelenggara": "HMMG PETROVANDRA"
+  },
+  {
+    "nama": "Nouval Yasya Zulkarnain",
+    "nim": "124480007",
+    "angkatan": 2024,
+    "kategori": "KETUPLAK",
+    "prestasi": "Ketua Pelaksana SG + Petrodiesa x Petrolympic 2026",
+    "penyelenggara": "Departemen PSDA"
+  },
+  {
+    "nama": "Aulia Rahman Saleh",
+    "nim": "124480085",
+    "angkatan": 2024,
+    "kategori": "KETUPLAK",
+    "prestasi": "Ketua Pelaksana First Gathering Kebumian 2026"
+  },
+  {
+    "nama": "Haqqi Ourieck Putera",
+    "nim": "124480086",
+    "angkatan": 2024,
+    "kategori": "KETUPLAK",
+    "prestasi": "Ketua Pelaksana Benchmarking HMTM SPRUDA x HMMG PETROVANDRA",
+    "penyelenggara": "Departemen Eksternal"
+  },
+  {
+    "nama": "Radja Ahmad Ruyyan",
+    "nim": "124480032",
+    "angkatan": 2024,
+    "kategori": "LOMBA",
+    "prestasi": "Juara 1 2026 CMCC ID PUBG Campus Challenge ITERA"
+  },
+  {
+    "nama": "Abdurrafi Fahry Arridho",
+    "nim": "123480035",
+    "angkatan": 2023,
+    "kategori": "LOMBA",
+    "prestasi": "Juara 1 2026 CMCC ID PUBG Campus Challenge ITERA"
+  },
+  {
+    "nama": "Michael Wiranata Sitompul",
+    "nim": "123480046",
+    "angkatan": 2023,
+    "kategori": "LOMBA",
+    "prestasi": "Juara 1 2026 CMCC ID PUBG Campus Challenge ITERA"
+  },
+  {
+    "nama": "Alif Fajar Ivano",
+    "nim": "123480047",
+    "angkatan": 2023,
+    "kategori": "LOMBA",
+    "prestasi": "Juara 1 2026 CMCC ID PUBG Campus Challenge ITERA"
+  },
+  {
+    "nama": "Muhammad Najib",
+    "kategori": "LOMBA",
+    "prestasi": "Juara 2 2026 CMCC ID PUBG Campus Challenge ITERA"
+  },
+  {
+    "nama": "Rafi Ramadhani Putra",
+    "nim": "123480068",
+    "angkatan": 2023,
+    "kategori": "LOMBA",
+    "prestasi": "Juara 2 2026 CMCC ID PUBG Campus Challenge ITERA"
+  },
+  {
     "nama": "Nouval yasya zulkarnain",
-    "nim": "124480008",
+    "nim": "124480007",
     "angkatan": 2024,
     "kategori": "EL",
     "prestasi": "Staff of The Month | September 2026",

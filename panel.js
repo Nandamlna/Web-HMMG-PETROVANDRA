@@ -185,10 +185,10 @@ function medan([k, nama, jenis, ket]) {
   return `<label>${nama}${s}${ket ? `<small>${ket}</small>` : ''}</label>`;
 }
 function gambarData() {
-  const d = data[tab] || [], baru = pilih < 0, foto = tab !== 'arsip';
+  const d = data[tab] || [], baru = pilih < 0, foto = tab === 'agenda' || (tab === 'rekor' && SITUS.fotoRekor);
   kotak.innerHTML = atas() + `<form><div class="isi data"><div>
       <label>Pilih ${SEBUT[tab]}<select data-pilih><option value="-1">+ Tambah ${SEBUT[tab]} baru</option>${d.map((x, i) => `<option value="${i}"${i === pilih ? ' selected' : ''}>${esc(x[JUDUL[tab]])}${tab === 'rekor' ? `, ${esc(x.prestasi)}` : tab === 'agenda' ? `, ${esc(x.tanggal)}` : ''}</option>`).join('')}</select></label>
-      ${ISIAN[tab].map(medan).join('')}${tab === 'arsip' ? `<datalist id="tipe-arsip">${[...new Set(d.map(x => x.tipe))].map(t => `<option value="${esc(t)}">`).join('')}</datalist>` : ''}</div>
+      ${ISIAN[tab].filter(([k]) => foto || k !== 'fotoLink').map(medan).join('')}${tab === 'arsip' ? `<datalist id="tipe-arsip">${[...new Set(d.map(x => x.tipe))].map(t => `<option value="${esc(t)}">`).join('')}</datalist>` : ''}</div>
     ${foto ? `<div class="lihat"><div class="bing b-${tab}"></div><p class="mute" style="font-size:15px">${tab === 'agenda' ? 'Foto pertama menjadi sampul. Geser untuk mengatur posisinya.' : 'Tampilan di kartu. Geser untuk mengatur posisinya.'}</p><div class="geser">${geseran}</div><div class="kecil"></div></div>` : ''}</div>
     <div class="aksi"><button class="btn on" data-simpan>${baru ? 'Tambahkan' : 'Simpan perubahan'}</button>${baru ? '' : `<button class="btn" type="button" data-hapus>Hapus ${SEBUT[tab]}</button>`}<p class="kabar" role="status"></p><button class="btn" type="button" data-keluar>Keluar</button></div></form>`;
   $('[data-pilih]').onchange = e => { if (sibuk || !relakan()) return e.target.value = pilih; bukaData(+e.target.value); gambarTab(); $('[data-pilih]').focus(); };

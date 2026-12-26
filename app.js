@@ -127,6 +127,7 @@ function gambarArsip() {
 /* ---------- Agenda ---------- */
 const hariIni = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
 const tgl = s => new Date(s + 'T12:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+const di = a => a.tempat ? `, ${esc(a.tempat)}` : '';
 const depan = AGENDA.filter(a => a.tanggal >= hariIni).sort((a, b) => a.tanggal.localeCompare(b.tanggal));
 const lalu = AGENDA.filter(a => a.tanggal < hariIni).sort((a, b) => b.tanggal.localeCompare(a.tanggal));
 const isiGaleri = a => [a.foto.length && `${a.foto.length} foto`, a.video.length && `${a.video.length} video`].filter(Boolean).join(', ');
@@ -135,15 +136,15 @@ let evf = depan.length ? 'next' : 'past';
 function gambarAgenda() {
   pressed($('evf'), evf);
   const d = evf === 'next' ? depan : lalu;
-  $('ev').innerHTML = d.length ? d.map(a => `<article class="ev glass rise">${a.foto.length ? `<div class="im"><img src="${esc(a.foto[0])}" width="978" height="548" loading="lazy" alt="${esc(a.judul)}"${letak(a.fotoAtur)}></div>` : '<div class="no">Foto belum tersedia</div>'}
-    <div><p class="mute"><time datetime="${a.tanggal}">${tgl(a.tanggal)}</time>, ${esc(a.tempat)}</p><h2>${esc(a.judul)}</h2><p>${esc(a.teks)}</p>${a.foto.length + a.video.length ? `<button class="btn" data-i="${AGENDA.indexOf(a)}">Dokumentasi Kegiatan (${isiGaleri(a)})</button>` : ''}</div></article>`).join('')
+  $('ev').innerHTML = d.length ? d.map(a => `<article class="ev glass rise">${a.foto.length ? `<div class="im"><img src="${esc(a.foto[0])}" width="978" height="548" loading="lazy" alt="${esc(a.judul)}"${letak(a.fotoAtur)}></div>` : ''}
+    <div><p class="mute"><time datetime="${a.tanggal}">${tgl(a.tanggal)}</time>${di(a)}</p><h2>${esc(a.judul)}</h2><p>${esc(a.teks)}</p>${a.foto.length + a.video.length ? `<button class="btn" data-i="${AGENDA.indexOf(a)}">Dokumentasi Kegiatan (${isiGaleri(a)})</button>` : ''}</div></article>`).join('')
     : `<div class="kosong glass"><h2>Agenda Kosong</h2><p>Saat ini belum ada kegiatan terdaftar untuk kategori ini. Kontak Admin untuk pembaruan agenda.</p></div>`;
 }
 $('evf').onclick = e => { if (e.target.dataset.v) { evf = e.target.dataset.v; gambarAgenda(); } };
 $('ev').onclick = e => {
   const b = e.target.closest('[data-i]'); if (!b) return;
   const a = AGENDA[b.dataset.i], n = a.foto.length + a.video.length;
-  $('dlgi').innerHTML = `<div class="dt"><div><h2 id="dj">${esc(a.judul)}</h2><p class="mute">${tgl(a.tanggal)}, ${esc(a.tempat)}</p></div><button class="btn" data-tutup>Tutup</button></div>
+  $('dlgi').innerHTML = `<div class="dt"><div><h2 id="dj">${esc(a.judul)}</h2><p class="mute">${tgl(a.tanggal)}${di(a)}</p></div><button class="btn" data-tutup>Tutup</button></div>
     <div class="gal" tabindex="0" aria-label="Galeri foto">${a.foto.map((f, i) => `<img src="${esc(f)}" alt="${esc(a.judul)}, foto ${i + 1}">`).join('')}${a.video.map(v => putar(v, 'Video ' + a.judul)).join('')}</div>
     <div class="gn"><button class="btn" data-d="-1">Sebelumnya</button><button class="btn" data-d="1">Berikutnya</button><span class="num mute" id="gi">1 / ${n}</span></div><p class="dd">${esc(a.teks)}</p>`;
   $('dlg').showModal();
@@ -158,7 +159,7 @@ $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
 $('pita').innerHTML = [['kesekjenan', KS.menu, BPH.kesekjenan.foto, BPH.kesekjenan.atur], ...BPH.departemen.map(d => [d.id, 'Departemen ' + d.nama, d.foto, d.atur])].filter(x => x[2]).map(([id, n, f, a]) => `<a href="#structure" data-unit="${id}"><span class="im"><img src="${esc(f)}" width="878" height="339" loading="lazy" alt="Foto Bersama ${esc(n)}"${letak(a)}></span><span>Foto Bersama ${esc(n)}</span></a>`).join('');
 $('pita').onclick = e => { const a = e.target.closest('a'); if (a) { Object.assign(st, { lem: 'BPH', mode: 'tree', unit: a.dataset.unit, q: '' }); $('cari').value = ''; gambarStruktur(); } };
 document.querySelectorAll('[data-geser]').forEach(b => b.onclick = () => $('pita').scrollBy({ left: b.dataset.geser * ($('pita').firstElementChild.offsetWidth + 16), behavior: 'smooth' }));
-$('dekat').innerHTML = depan.length ? depan.slice(0, 3).map(a => `<p><b>${esc(a.judul)}</b>, ${tgl(a.tanggal)}, ${esc(a.tempat)}</p>`).join('') : '<p>Tidak ada agenda terdekat yang dijadwalkan</p>';
+$('dekat').innerHTML = depan.length ? depan.slice(0, 3).map(a => `<p><b>${esc(a.judul)}</b>, ${tgl(a.tanggal)}${di(a)}</p>`).join('') : '<p>Tidak ada agenda terdekat yang dijadwalkan</p>';
 
 /* ---------- Hall of Fame ---------- */
 const KAT = Object.fromEntries(Object.entries(TULISAN.kategori).map(([k, v]) => [k, v.nama]));
@@ -167,8 +168,8 @@ function gambarHof() {
   pressed($('hf'), hf);
   const d = REKOR.filter(r => !hf || r[3] === hf);
   $('hn').textContent = `${d.length} rekor`;
-  $('hof').innerHTML = d.map(([nama, nim, ang, kat, apa, oleh, f, a]) => `<li class="glass rise">${f ? `<div class="im"><img src="${esc(f)}" width="382" height="158" loading="lazy" alt="Poster apresiasi ${esc(nama)}"${letak(a)}></div>` : ''}
-    <h2>${esc(nama)}</h2><p class="mute sm num">NIM ${nim}, Angkatan ${ang}</p><p class="k">${esc(KAT[kat])}</p><p class="t">${esc(apa)}</p><p class="mute sm">Penyelenggara: ${esc(oleh)}</p></li>`).join('');
+  $('hof').innerHTML = d.map(([nama, nim, ang, kat, apa, oleh, f, a]) => `<li class="glass rise">${f && SITUS.fotoRekor ? `<div class="im"><img src="${esc(f)}" width="382" height="158" loading="lazy" alt="Poster apresiasi ${esc(nama)}"${letak(a)}></div>` : ''}
+    <h2>${esc(nama)}</h2>${nim ? `<p class="mute sm num">NIM ${esc(nim)}, Angkatan ${esc(ang)}</p>` : ''}<p class="k">${esc(KAT[kat])}</p><p class="t">${esc(apa)}</p>${oleh ? `<p class="mute sm">Penyelenggara: ${esc(oleh)}</p>` : ''}</li>`).join('');
 }
 $('hf').onclick = e => { if ('v' in e.target.dataset) { hf = e.target.dataset.v; gambarHof(); } };
 

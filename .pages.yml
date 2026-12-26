@@ -35,6 +35,9 @@ content:
   - name: hakCipta
     label: Teks hak cipta di kaki halaman
     type: string
+  - name: fotoRekor
+    label: Tampilkan foto di Hall of Fame
+    type: boolean
   - name: visi
     label: Visi
     type: object
