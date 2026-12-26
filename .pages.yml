@@ -793,7 +793,7 @@ content:
       - name: jabatan
         label: Jabatan
         type: string
-      label: Presiden
+      label: President
     - fields:
       - label: Nama
         name: nama
@@ -838,7 +838,7 @@ content:
         name: jabatan
         required: true
         type: string
-      label: Sekretaris dan Bendahara
+      label: Secretary dan Treasurer
       list: true
       name: inti
       type: object

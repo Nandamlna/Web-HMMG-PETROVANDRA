@@ -8,12 +8,12 @@
       "logo": "/img/bso-iatmi.webp",
       "garisKahim": "Koordinasi",
       "garisDph": "Koordinasi",
-      "label": "Presiden",
+      "label": "President",
       "judulInti": "Executive Board",
       "ketua": {
         "nama": "",
         "nim": "",
-        "jabatan": "Presiden"
+        "jabatan": "President"
       },
       "wakil": {
         "nama": "",
@@ -24,33 +24,33 @@
         {
           "nama": "",
           "nim": "",
-          "jabatan": "Sekretaris I"
+          "jabatan": "Secretary I"
         },
         {
           "nama": "",
           "nim": "",
-          "jabatan": "Sekretaris II"
+          "jabatan": "Secretary II"
         },
         {
           "nama": "",
           "nim": "",
-          "jabatan": "Bendahara I"
+          "jabatan": "Treasurer I"
         },
         {
           "nama": "",
           "nim": "",
-          "jabatan": "Bendahara II"
+          "jabatan": "Treasurer II"
         }
       ],
       "fotoJudul": "IATMI SM ITERA",
-      "judulDivisi": "Divisi",
+      "judulDivisi": "Division",
       "komisi": [
         {
           "nama": "Public Relation",
           "kepala": {
             "nama": "",
             "nim": "",
-            "jabatan": "Kepala Divisi"
+            "jabatan": "Head of Division"
           },
           "staff": []
         },
@@ -59,7 +59,7 @@
           "kepala": {
             "nama": "",
             "nim": "",
-            "jabatan": "Kepala Divisi"
+            "jabatan": "Head of Division"
           },
           "staff": []
         },
@@ -68,7 +68,7 @@
           "kepala": {
             "nama": "",
             "nim": "",
-            "jabatan": "Kepala Divisi"
+            "jabatan": "Head of Division"
           },
           "staff": []
         },
@@ -77,7 +77,7 @@
           "kepala": {
             "nama": "",
             "nim": "",
-            "jabatan": "Kepala Divisi"
+            "jabatan": "Head of Division"
           },
           "staff": []
         },
@@ -86,7 +86,7 @@
           "kepala": {
             "nama": "",
             "nim": "",
-            "jabatan": "Kepala Divisi"
+            "jabatan": "Head of Division"
           },
           "staff": []
         }
