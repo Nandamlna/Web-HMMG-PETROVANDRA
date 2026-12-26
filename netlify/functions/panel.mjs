@@ -13,9 +13,9 @@ const deret = (cek, maks) => v => Array.isArray(v) && v.length <= maks && v.ever
 const letak = kosongAtau(v => { const [x, y, z, lebih] = typeof v === 'string' && /^[\d. ]+$/.test(v) ? v.split(' ').map(Number) : []; return x >= 0 && x <= 100 && y >= 0 && y <= 100 && z >= 1 && z <= 4 && lebih === undefined; });
 const tanggal = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && !isNaN(Date.parse(v)) && new Date(v).toISOString().startsWith(v);
 const DAFTAR = {
-  rekor: ['Hall of Fame', 'nama', { nama: ['Nama', teks(200)], nim: ['NIM', v => typeof v === 'string' && /^\d{4,20}$/.test(v)], angkatan: ['Angkatan', tahun], kategori: ['Kategori', v => ['EL', 'LOMBA', 'KETUPLAK'].includes(v)], prestasi: ['Prestasi', teks(1000)], penyelenggara: ['Penyelenggara', teks(300)],
+  rekor: ['Hall of Fame', 'nama', { nama: ['Nama', teks(200)], nim: ['NIM', v => typeof v === 'string' && /^\d{4,20}$/.test(v)], angkatan: ['Angkatan', tahun], kategori: ['Kategori', v => ['EL', 'LOMBA', 'KETUPLAK'].includes(v)], prestasi: ['Prestasi', teks(1000)], penyelenggara: ['Penyelenggara', teks(300, 0)],
     foto: ['Foto', (v, lama) => v === '' || v === lama?.foto], fotoLink: ['Link foto', kosongAtau(https)], fotoAtur: ['Posisi foto', letak] }],
-  agenda: ['agenda', 'judul', { judul: ['Judul', teks(300)], tanggal: ['Tanggal', tanggal], tempat: ['Tempat', teks(300)], teks: ['Keterangan', teks(5000)],
+  agenda: ['agenda', 'judul', { judul: ['Judul', teks(300)], tanggal: ['Tanggal', tanggal], tempat: ['Tempat', teks(300, 0)], teks: ['Keterangan', teks(5000)],
     foto: ['Foto', (v, lama) => deret(f => (lama?.foto || []).includes(f), 60)(v)], fotoLink: ['Link foto', deret(https, 60)], videoLink: ['Link video', deret(https, 20)], fotoAtur: ['Posisi foto', letak] }],
   arsip: ['arsip', 'judul', { judul: ['Judul', teks(500)], penulis: ['Penulis', teks(300)], tipe: ['Tipe dokumen', teks(100)], tahun: ['Tahun terbit', tahun], kunci: ['Kata kunci', deret(teks(60), 20)], url: ['Link dokumen', https] }],
 };

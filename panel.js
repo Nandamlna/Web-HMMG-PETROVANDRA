@@ -159,8 +159,8 @@ async function simpan() {
 // [kunci, sebutan, jenis, keterangan]. "baris" = satu link per baris, "koma" = dipisah koma.
 const DRIVE = 'Akses berkasnya harus "Siapa saja yang memiliki link".';
 const ISIAN = {
-  rekor: [['nama', 'Nama'], ['nim', 'NIM', 'nim'], ['angkatan', 'Angkatan', 'tahun'], ['kategori', 'Kategori', 'kategori'], ['prestasi', 'Prestasi', 'panjang', 'Untuk El Petrovandra, terisi otomatis dari NIM. Sesuaikan bulan atau tahunnya, jangan hapus tanda |.'], ['penyelenggara', 'Penyelenggara'], ['fotoLink', 'Link Google Drive untuk foto', 'link', DRIVE]],
-  agenda: [['judul', 'Judul'], ['tanggal', 'Tanggal', 'date'], ['tempat', 'Tempat'], ['teks', 'Keterangan', 'panjang'], ['fotoLink', 'Link Google Drive untuk foto', 'baris', 'Satu link per baris, satu link untuk satu foto. ' + DRIVE], ['videoLink', 'Link video Drive atau YouTube', 'baris', 'Satu link per baris. Boleh kosong.']],
+  rekor: [['nama', 'Nama'], ['nim', 'NIM', 'nim'], ['angkatan', 'Angkatan', 'tahun'], ['kategori', 'Kategori', 'kategori'], ['prestasi', 'Prestasi', 'panjang', 'Untuk El Petrovandra, terisi otomatis dari NIM. Sesuaikan bulan atau tahunnya, jangan hapus tanda |.'], ['penyelenggara', 'Penyelenggara', , 'Boleh kosong.'], ['fotoLink', 'Link Google Drive untuk foto', 'link', DRIVE]],
+  agenda: [['judul', 'Judul'], ['tanggal', 'Tanggal', 'date'], ['tempat', 'Tempat', , 'Boleh kosong.'], ['teks', 'Keterangan', 'panjang'], ['fotoLink', 'Link Google Drive untuk foto', 'baris', 'Satu link per baris, satu link untuk satu foto. ' + DRIVE], ['videoLink', 'Link video Drive atau YouTube', 'baris', 'Satu link per baris. Boleh kosong.']],
   arsip: [['judul', 'Judul'], ['penulis', 'Penulis'], ['tipe', 'Tipe dokumen', 'tipe', 'Contoh: Laporan, Makalah, Modul.'], ['tahun', 'Tahun terbit', 'tahun'], ['kunci', 'Kata kunci', 'koma', 'Pisahkan dengan koma. Boleh kosong.'], ['url', 'Link dokumen', 'url', 'Link https. Bila dari Drive, aksesnya harus "Siapa saja yang memiliki link".']],
 };
 const JUDUL = { rekor: 'nama', agenda: 'judul', arsip: 'judul' }, SEBUT = { rekor: 'penghargaan', agenda: 'kegiatan', arsip: 'dokumen' };
@@ -172,7 +172,10 @@ function unit(nim) {
   for (const d of data.bph.departemen) for (const v of d.divisi) if (ada(v)) return ['Departemen ' + d.singkat, 'Divisi ' + v.singkat];
   for (const [f, n] of [['dph', 'DPH'], ['kesenatoran', 'KESENATORAN']]) for (const c of data[f].komisi) if (ada(c)) return [n, c.nama];
 }
+// Penyelenggara hanya tampil di kartu Ketua Pelaksana.
+const tampilPenyelenggara = () => $('[data-k=penyelenggara]').closest('label').hidden = borang.kategori !== 'KETUPLAK';
 function isiEl() {
+  tampilPenyelenggara();
   $('[data-jenis]').hidden = borang.kategori !== 'EL';
   const lama = borang.prestasi, u = unit(borang.nim), jenis = $('[data-jenis] select').value;
   if (borang.kategori !== 'EL' || !u || (lama && !jenisEl(lama))) return;
@@ -194,7 +197,7 @@ const fotoData = () => tab === 'rekor' ? [borang.fotoLink ? { link: borang.fotoL
 const alamatFoto = f => f.link ? GAMBAR(f.link) : f.foto.replace(/^\//, '');
 
 function medan([k, nama, jenis, ket]) {
-  const v = borang[k], a = `data-k="${k}"`, wajib = ['link', 'baris', 'koma'].includes(jenis) ? '' : ' required';
+  const v = borang[k], a = `data-k="${k}"`, wajib = ['link', 'baris', 'koma'].includes(jenis) || ['penyelenggara', 'tempat'].includes(k) ? '' : ' required';
   const s = jenis === 'panjang' || jenis === 'baris' ? `<textarea ${a}${wajib} ${jenis === 'baris' ? 'spellcheck="false" placeholder="https://drive.google.com/file/d/..."' : ''} maxlength="${jenis === 'baris' ? 20000 : 1000}">${esc(banyak(jenis) ? v.join('\n') : v)}</textarea>`
     : jenis === 'kategori' ? `<select ${a} required><option value="">Pilih kategori</option>${Object.entries(TULISAN.kategori).map(([x, t]) => `<option value="${x}"${x === v ? ' selected' : ''}>${esc(t.nama)}</option>`).join('')}</select>`
     : `<input ${a}${wajib} value="${esc(jenis === 'koma' ? v.join(', ') : v)}" autocomplete="off" ${{ nim: 'type="text" inputmode="numeric" pattern="[0-9]{4,20}" title="Hanya angka"', tahun: 'type="number" min="1950" max="2100" step="1"', date: 'type="date"', url: 'type="url" pattern="https://.+" maxlength="500" placeholder="https://"', link: 'type="url" pattern="https://.+" maxlength="500" placeholder="https://drive.google.com/file/d/..."', tipe: 'type="text" maxlength="100" list="tipe-arsip"' }[jenis] || 'type="text" maxlength="200"'}>`;
@@ -216,6 +219,7 @@ function gambarData() {
     kabar('');
   });
   if (tab === 'rekor') {
+    tampilPenyelenggara();
     const awal = jenisEl(borang.prestasi) || JENIS[0];
     $('[data-k=kategori]').closest('label').insertAdjacentHTML('afterend', `<label data-jenis${borang.kategori === 'EL' ? '' : ' hidden'}>Jenis El Petrovandra<select>${JENIS.map(j => `<option${j === awal ? ' selected' : ''}>${j}</option>`).join('')}</select></label>`);
     $('[data-jenis] select').onchange = () => { isiEl(); kabar(''); };

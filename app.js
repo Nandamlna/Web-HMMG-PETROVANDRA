@@ -172,7 +172,7 @@ const barisEl = r => r[4].split('|').map(x => x.trim()).filter(x => x && x.toLow
 const kartuHof = r => {
   const [nama, nim, ang, kat, apa, oleh, f, a] = r, el = kat === 'EL';
   return `<li class="glass rise${apa.includes('\n') ? ' penuh' : ''}">${f && SITUS.fotoRekor ? `<div class="im"><img src="${esc(f)}" width="382" height="158" loading="lazy" alt="Poster apresiasi ${esc(nama)}"${letak(a)}></div>` : ''}
-    <h3>${esc(nama)}</h3>${nim ? `<p class="mute sm num">NIM ${esc(nim)}, Angkatan ${esc(ang)}</p>` : ''}<p class="k">${esc(el ? KAT.EL.replace(/\(.*\)/, `(${judulEl(r).replace(/ of The Departemen.*/, '')})`) : KAT[kat])}</p>${el ? barisEl(r) : `<p class="t">${esc(apa)}</p>${oleh ? `<p class="mute sm">Penyelenggara: ${esc(oleh)}</p>` : ''}`}</li>`;
+    <h3>${esc(nama)}</h3>${nim ? `<p class="mute sm num">NIM ${esc(nim)}, Angkatan ${esc(ang)}</p>` : ''}<p class="k">${esc(el ? KAT.EL.replace(/\(.*\)/, `(${judulEl(r).replace(/ of The Departemen.*/, '')})`) : KAT[kat])}</p>${el ? barisEl(r) : `<p class="t">${esc(apa)}</p>${oleh && kat === 'KETUPLAK' ? `<p class="mute sm">Penyelenggara: ${esc(oleh)}</p>` : ''}`}</li>`;
 };
 let hf = '';
 function gambarHof() {
