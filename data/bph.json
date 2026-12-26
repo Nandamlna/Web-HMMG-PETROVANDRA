@@ -282,12 +282,16 @@
       "kepala": {
         "nama": "Muhammad Raffi Anbiya",
         "nim": "123480070",
-        "foto": "/img/p-raffi.jpg"
+        "foto": "/img/p-raffi.jpg",
+        "fotoLink": "https://drive.google.com/file/d/1RJf6uvJtOwSTjCAZ4DpiiupMero7dDA2/view?usp=sharing",
+        "fotoAtur": "50 96.5 1.47"
       },
       "sekben": {
         "nama": "Aprilriyantho",
         "nim": "124480014",
-        "foto": "/img/p-april.jpg"
+        "foto": "/img/p-april.jpg",
+        "fotoLink": "https://drive.google.com/file/d/10nF9nPsc4_jLWYJpiXNz-6Ypm0H2RTlx/view?usp=sharing",
+        "fotoAtur": "44 42.5 2.1"
       },
       "divisi": [
         {
@@ -297,7 +301,9 @@
           "kepala": {
             "nama": "Fajri Fadillah",
             "nim": "123480011",
-            "foto": "/img/p-fajri.jpg"
+            "foto": "/img/p-fajri.jpg",
+            "fotoLink": "https://drive.google.com/file/d/1faDBrnx5oTGNcDtG8XifqS05mLc6ziHT/view?usp=sharing",
+            "fotoAtur": "60.5 30.5 1.68"
           },
           "staff": [
             {
@@ -367,7 +373,9 @@
             {
               "nama": "Ngobar with HMMG"
             }
-          ]
+          ],
+          "fotoBersamaLink": "https://drive.google.com/file/d/1H8K1ussBncyvRf17P8yoU4AsYYCW4gk0/view?usp=sharing",
+          "fotoBersamaAtur": "53 39 1.23"
         },
         {
           "nama": "Divisi Kerohanian",
@@ -376,7 +384,9 @@
           "kepala": {
             "nama": "Raafi Agus Pratama",
             "nim": "123480058",
-            "foto": "/img/p-raafi.jpg"
+            "foto": "/img/p-raafi.jpg",
+            "fotoLink": "https://drive.google.com/file/d/1hfVSJvbXzZGAdLYh3k_9Ik07NpED3Y2x/view?usp=drive_link",
+            "fotoAtur": "1 38 1.44"
           },
           "staff": [
             {
@@ -439,9 +449,13 @@
             {
               "nama": "Drilling Wisdom (Quotes)"
             }
-          ]
+          ],
+          "fotoBersamaLink": "https://drive.google.com/file/d/1GMZSSX6f4ediw2K7Vr_y6QiSZ6bmXYPF/view?usp=drive_link",
+          "fotoBersamaAtur": "50 50 1.15"
         }
-      ]
+      ],
+      "fotoBersamaLink": "https://drive.google.com/file/d/1lTCuYOe77bRMRAtS-wCmN_cGJM26oa35/view?usp=drive_link",
+      "fotoBersamaAtur": "50 78 1"
     },
     {
       "nama": "MEDKOMINFO (Media Komunikasi dan Informasi)",
