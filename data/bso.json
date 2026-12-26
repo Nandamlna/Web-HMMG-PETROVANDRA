@@ -11,34 +11,34 @@
       "label": "President",
       "judulInti": "Executive Board",
       "ketua": {
-        "nama": "",
-        "nim": "",
+        "nama": "Muhammad Dhorisfar Riguska",
+        "nim": "123480053",
         "jabatan": "President"
       },
       "wakil": {
-        "nama": "",
-        "nim": "",
+        "nama": "Muhammad Al Faza Deannova",
+        "nim": "123480028",
         "jabatan": "Vice President"
       },
       "inti": [
         {
-          "nama": "",
-          "nim": "",
+          "nama": "Ilyasa Harmadika",
+          "nim": "123480003",
           "jabatan": "Secretary I"
         },
         {
-          "nama": "",
-          "nim": "",
+          "nama": "Leoni Cindi",
+          "nim": "123480073",
           "jabatan": "Secretary II"
         },
         {
-          "nama": "",
-          "nim": "",
+          "nama": "Andina Salsabila",
+          "nim": "123480056",
           "jabatan": "Treasurer I"
         },
         {
-          "nama": "",
-          "nim": "",
+          "nama": "Cici Nurainy",
+          "nim": "123480032",
           "jabatan": "Treasurer II"
         }
       ],
