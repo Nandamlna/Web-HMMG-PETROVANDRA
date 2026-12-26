@@ -464,12 +464,16 @@
       "kepala": {
         "nama": "Nanda Maulana Yusuf",
         "nim": "123480016",
-        "foto": "/img/p-nanda.jpg"
+        "foto": "/img/p-nanda.jpg",
+        "fotoLink": "https://drive.google.com/file/d/1etLykdVM3VNobil6FyvHhMzORnk7wrTa/view?usp=drive_link",
+        "fotoAtur": "13.5 50 1.19"
       },
       "sekben": {
         "nama": "Maesya Ayu Rasheesa",
         "nim": "124480017",
-        "foto": "/img/p-maesya.jpg"
+        "foto": "/img/p-maesya.jpg",
+        "fotoLink": "https://drive.google.com/file/d/1zuLf5-EnxBFTCplABWrmkMDgZs7baKO-/view?usp=drive_link",
+        "fotoAtur": "15 90.5 1.14"
       },
       "divisi": [
         {
@@ -479,7 +483,9 @@
           "kepala": {
             "nama": "Arifin Ilham Isyaqi",
             "nim": "123480029",
-            "foto": "/img/p-arifin.jpg"
+            "foto": "/img/p-arifin.jpg",
+            "fotoLink": "https://drive.google.com/file/d/1f2vFKIeg2YO9qoUBL0R2H7IQszn5rFam/view?usp=sharing",
+            "fotoAtur": "37 34.5 1.76"
           },
           "staff": [
             {
@@ -524,7 +530,9 @@
             {
               "nama": "Website HMMG PETROVANDRA"
             }
-          ]
+          ],
+          "fotoBersamaLink": "https://drive.google.com/file/d/1KqHSJKAvn3G4O64LGD4CG6XaQwATk5Hr/view?usp=sharing",
+          "fotoBersamaAtur": "50 42 1"
         },
         {
           "nama": "Divisi PUBDOK (Publikasi Dokumentasi)",
@@ -533,7 +541,9 @@
           "kepala": {
             "nama": "Rafi Ramadhani Putra",
             "nim": "123480068",
-            "foto": "/img/p-rafi.jpg"
+            "foto": "/img/p-rafi.jpg",
+            "fotoLink": "https://drive.google.com/file/d/1f2vFKIeg2YO9qoUBL0R2H7IQszn5rFam/view?usp=sharing",
+            "fotoAtur": "58 50 1.78"
           },
           "staff": [
             {
@@ -586,9 +596,12 @@
             {
               "nama": "Konten Media Sosial"
             }
-          ]
+          ],
+          "fotoBersamaLink": "https://drive.google.com/file/d/1OZLr_ktPWiEnve35g6jgFwDCZMghqsgz/view?usp=sharing"
         }
-      ]
+      ],
+      "fotoBersamaLink": "https://drive.google.com/file/d/1Fan0JMtNmcJj-HTb0pmydt4MDQOgav_o/view?usp=sharing",
+      "fotoBersamaAtur": "76 88.5 1.05"
     },
     {
       "nama": "PSDA (Pengembangan Sumber Daya Anggota)",
