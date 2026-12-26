@@ -89,7 +89,7 @@ const simpul = (lem, jab, nama, garis) => `<div><div class="simpul"><b>${lem}</b
 // Tanpa foto, orang (atau jabatan yang belum terisi) tampil sebagai kotak kecil, bukan bingkai foto kosong.
 const kotakBso = (jab, p = []) => p[0] ? `<div class="simpul"><p>${esc(jab)}</p><h4>${esc(p[0])}</h4>${p[1] ? `<p class="num">NIM ${esc(p[1])}</p>` : ''}</div>` : `<div class="simpul"><h4>${esc(jab)}</h4><p>Belum diisi</p></div>`;
 const barisDivisi = (jab, nama, nim) => `<p>${esc(jab)}</p><h4>${esc(nama)}</h4>${nim ? `<p class="num">NIM ${esc(nim)}</p>` : ''}`;
-const kotakDivisi = c => !c.kepala[0] && !c.staff.length ? kotakBso(c.nama) : `<div class="simpul divisi-isi"><h3>${esc(c.nama)}</h3>${c.kepala[0] ? `<div>${barisDivisi(c.kepala[3], c.kepala[0], c.kepala[1])}</div>` : ''}${c.staff.map(s => `<div>${barisDivisi(s.jabatan || c.peran || 'Staff', s.nama, s.nim)}</div>`).join('')}</div>`;
+const kotakDivisi = c => !c.kepala[0] && !c.staff.length ? `<div class="simpul divisi-nama"><h3>${esc(c.nama)}</h3></div>` : `<div class="simpul divisi-isi"><h3>${esc(c.nama)}</h3>${c.kepala[0] ? `<div>${barisDivisi(c.kepala[3], c.kepala[0], c.kepala[1])}</div>` : ''}${c.staff.map(s => `<div>${barisDivisi(s.jabatan || c.peran || 'Staff', s.nama, s.nim)}</div>`).join('')}</div>`;
 const atasBso = (p, jab = '') => p[0] && p[2] ? puncak(p, p[3] || jab) : p[0] || p[3] ? `<div class="ketua">${kotakBso(p[3] || jab, p)}</div>` : '';
 // Di bawah wakil: sekretaris di kiri, bendahara di kanan; garis tengahnya lurus dari wakil ke divisi.
 const barisInti = o => {
