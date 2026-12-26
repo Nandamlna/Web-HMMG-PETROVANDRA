@@ -47,7 +47,7 @@ const alamat = d => GAMBAR(d.link) || (d.link ? '' : d.unggah);
 const $ = s => kotak.querySelector(s);
 const kabar = (t, jenis = '') => { $('.kabar').textContent = t; $('.kabar').className = 'kabar ' + jenis; };
 const gayaPanel = `#panel{width:min(980px,calc(100vw - 24px))}#panel .isi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:0 24px 24px}#panel .dt p{margin-top:4px}#panel .dt .btn{flex:none}
-#panel label{display:block;font-weight:520;margin-bottom:18px}#panel label small{display:block;font-weight:400;color:var(--mute);font-size:15px;margin-top:6px}
+#panel label{display:block;font-weight:520;margin-bottom:18px}#panel label[hidden]{display:none}#panel label small{display:block;font-weight:400;color:var(--mute);font-size:15px;margin-top:6px}
 #panel :is(input:not([type=range],[type=checkbox]),select,textarea){display:block;width:100%;margin-top:8px;padding-inline:14px;background:var(--soft);border:1px solid var(--line)}#panel select option,#panel optgroup{background:var(--bg);color:var(--ink)}
 #panel textarea{font:inherit;color:inherit;border-radius:10px;padding-block:12px;min-height:112px;resize:vertical;line-height:1.45;overflow-wrap:anywhere}#panel .seg{padding:0 24px;margin-bottom:22px;border-bottom:1px solid var(--line)}:root[data-look=light] #panel input[type=date]{color-scheme:light}#panel input[type=date]{color-scheme:dark}
 #panel .bing.b-rekor{aspect-ratio:382/158;width:100%}#panel .bing.b-agenda{aspect-ratio:16/9;width:100%}#panel .kecil{display:flex;flex-wrap:wrap;gap:10px;width:100%}#panel .kecil figure{width:92px}#panel .kecil :is(img,.x){width:92px;height:64px;object-fit:cover;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:13px;color:var(--mute);text-align:center}#panel .kecil button{min-height:44px;width:100%;padding:0;border:0;background:none;font-size:15px;text-decoration:underline;text-underline-offset:3px}#panel .geser{width:100%}#panel .geser label{margin-bottom:6px}
@@ -159,19 +159,25 @@ async function simpan() {
 // [kunci, sebutan, jenis, keterangan]. "baris" = satu link per baris, "koma" = dipisah koma.
 const DRIVE = 'Akses berkasnya harus "Siapa saja yang memiliki link".';
 const ISIAN = {
-  rekor: [['nama', 'Nama'], ['nim', 'NIM', 'nim'], ['angkatan', 'Angkatan', 'tahun'], ['kategori', 'Kategori', 'kategori'], ['prestasi', 'Prestasi', 'panjang', 'Untuk El Petrovandra, terisi otomatis dari NIM. Sesuaikan bulannya.'], ['penyelenggara', 'Penyelenggara'], ['fotoLink', 'Link Google Drive untuk foto', 'link', DRIVE]],
+  rekor: [['nama', 'Nama'], ['nim', 'NIM', 'nim'], ['angkatan', 'Angkatan', 'tahun'], ['kategori', 'Kategori', 'kategori'], ['prestasi', 'Prestasi', 'panjang', 'Untuk El Petrovandra, terisi otomatis dari NIM. Sesuaikan bulannya, jangan hapus tanda |.'], ['penyelenggara', 'Penyelenggara'], ['fotoLink', 'Link Google Drive untuk foto', 'link', DRIVE]],
   agenda: [['judul', 'Judul'], ['tanggal', 'Tanggal', 'date'], ['tempat', 'Tempat'], ['teks', 'Keterangan', 'panjang'], ['fotoLink', 'Link Google Drive untuk foto', 'baris', 'Satu link per baris, satu link untuk satu foto. ' + DRIVE], ['videoLink', 'Link video Drive atau YouTube', 'baris', 'Satu link per baris. Boleh kosong.']],
   arsip: [['judul', 'Judul'], ['penulis', 'Penulis'], ['tipe', 'Tipe dokumen', 'tipe', 'Contoh: Laporan, Makalah, Modul.'], ['tahun', 'Tahun terbit', 'tahun'], ['kunci', 'Kata kunci', 'koma', 'Pisahkan dengan koma. Boleh kosong.'], ['url', 'Link dokumen', 'url', 'Link https. Bila dari Drive, aksesnya harus "Siapa saja yang memiliki link".']],
 };
 const JUDUL = { rekor: 'nama', agenda: 'judul', arsip: 'judul' }, SEBUT = { rekor: 'penghargaan', agenda: 'kegiatan', arsip: 'dokumen' };
-// El Petrovandra: "Staff of The Month | Bulan Tahun | Departemen - Divisi", unitnya dicari lewat NIM di data pengurus.
+// Penghargaan El Petrovandra ditulis "jenis | baris utama | baris kecil"; unitnya dicari lewat NIM di data pengurus.
+const JENIS = ['Staff of The Month', 'Best Staff of The Departemen', 'Staff of The Year'];
+const jenisEl = t => JENIS.find(j => t.toLowerCase().startsWith(j.toLowerCase()));
+function unit(nim) {
+  const ada = u => [u.kepala, ...u.staff].some(s => s.nim === nim);
+  for (const d of data.bph.departemen) for (const v of d.divisi) if (ada(v)) return ['Departemen ' + d.singkat, 'Divisi ' + v.singkat];
+  for (const [f, n] of [['dph', 'DPH'], ['kesenatoran', 'KESENATORAN']]) for (const c of data[f].komisi) if (ada(c)) return [n, c.nama];
+}
 function isiEl() {
-  const awal = 'Staff of The Month', lama = borang.prestasi;
-  if (borang.kategori !== 'EL' || (lama && !lama.startsWith(awal))) return;
-  for (const d of data.bph.departemen) for (const v of d.divisi) if ([v.kepala, ...v.staff].some(s => s.nim === borang.nim)) {
-    const bulan = lama.split('|')[1]?.trim() || new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
-    $('[data-k=prestasi]').value = borang.prestasi = `${awal} | ${bulan} | Departemen ${d.singkat} - Divisi ${v.singkat}`;
-  }
+  $('[data-jenis]').hidden = borang.kategori !== 'EL';
+  const lama = borang.prestasi, u = unit(borang.nim), jenis = $('[data-jenis] select').value;
+  if (borang.kategori !== 'EL' || !u || (lama && !jenisEl(lama))) return;
+  const bulan = jenisEl(lama) === JENIS[0] && lama.split('|')[1]?.trim() || new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+  $('[data-k=prestasi]').value = borang.prestasi = [jenis, ...(jenis === JENIS[0] ? [bulan, u.join(' - ')] : jenis === JENIS[1] ? u : [SITUS.kabinet, u.join(' - ')])].join(' | ');
 }
 const banyak = j => j === 'baris' || j === 'koma', pecah = (t, j) => t.split(j === 'koma' ? ',' : /\s+/).map(x => x.trim()).filter(Boolean);
 // Bentuk isian yang seragam, supaya data lama dan data yang diketik bisa dibandingkan.
@@ -208,6 +214,11 @@ function gambarData() {
     if (k === 'fotoLink') { gantiSampul(sampul); tampilFoto(); }
     kabar('');
   });
+  if (tab === 'rekor') {
+    const awal = jenisEl(borang.prestasi) || JENIS[0];
+    $('[data-k=kategori]').closest('label').insertAdjacentHTML('afterend', `<label data-jenis${borang.kategori === 'EL' ? '' : ' hidden'}>Jenis El Petrovandra<select>${JENIS.map(j => `<option${j === awal ? ' selected' : ''}>${j}</option>`).join('')}</select></label>`);
+    $('[data-jenis] select').onchange = () => { isiEl(); kabar(''); };
+  }
   $('form').onsubmit = e => { e.preventDefault(); simpanData(pilih < 0 ? 'tambah' : 'ubah'); };
   if (!baru) $('[data-hapus]').onclick = () => { if (!sibuk && confirm(`Hapus "${d[pilih][JUDUL[tab]]}" dari web?`)) simpanData('hapus'); };
   if (foto) { pasangGeser(() => angka(borang.fotoAtur), a => { borang.fotoAtur = a.join() === '50,50,1' ? '' : a.join(' '); taruh(a); }); tampilFoto(); }

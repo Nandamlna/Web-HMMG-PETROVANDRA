@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Website Resmi Himpunan Mahasiswa Rekayasa Minyak dan Gas (HMMG PETROVANDRA)">
 <link rel="icon" href="img/ikon.png">
-<link rel="preload" href="app.js?v=8" as="script">
-<link rel="preload" href="tetes.js?v=8" as="script">
+<link rel="preload" href="app.js?v=9" as="script">
+<link rel="preload" href="tetes.js?v=9" as="script">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <style>
@@ -277,15 +277,17 @@ dialog{width:min(1080px,calc(100vw - 24px));max-height:calc(100dvh - 24px);paddi
 
 <!-- HALL OF FAME -->
 <style>
-.hof{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;padding-bottom:96px}
+.hof{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;padding-bottom:64px}#hof{padding-bottom:32px}
+.kbn{color:var(--mark);margin:20px 0 44px;text-align:center;text-transform:uppercase;font-size:clamp(24px,3.4vw,44px);font-weight:520;letter-spacing:-.02em;line-height:1.1}.tk{margin:0 0 20px;font-size:clamp(20px,2vw,27px);font-weight:520;letter-spacing:-.01em;text-transform:uppercase}.tk:has(+.puncak){text-align:center}
+.puncak{grid-template-columns:minmax(0,600px);justify-content:center;text-align:center}.hof.puncak li{padding:32px 20px 34px}.hof.puncak h3{font-size:clamp(28px,3.4vw,42px);line-height:1.1;margin:0 0 8px}.puncak .t{font-size:20px}.best{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
 .hof li{padding:12px 12px 24px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}.hof .im{overflow:hidden;border-radius:10px}.hof img{width:100%;aspect-ratio:382/158;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}.hof li:hover img{transform:scale(1.045)}
-.hof li>:not(.im){padding-inline:10px}.hof h2{font-size:24px;font-weight:520;letter-spacing:-.02em;margin:18px 0 2px;text-transform:capitalize}.hof .k{color:var(--mark);font-size:15.5px;margin-top:14px}.hof .t{line-height:1.45;margin:2px 0 6px}
+.hof li>:not(.im){padding-inline:10px}.hof h3{font-size:24px;font-weight:520;letter-spacing:-.02em;margin:18px 0 2px;text-transform:capitalize}.hof .k{color:var(--mark);font-size:15.5px;margin-top:14px}.hof .t{line-height:1.45;margin:2px 0 6px}
 </style>
 <section data-page="halloffame" hidden>
   <div class="head"><div class="w"><h1 tabindex="-1" data-t="tulisan.halaman.halloffame.judul"></h1><p data-t="tulisan.halaman.halloffame.keterangan"></p></div></div>
   <div class="w">
     <div class="bar"><div class="seg" id="hf" role="group" aria-label="Kategori"><button data-v="">Semua Rekor</button><button data-v="EL" data-t="tulisan.kategori.EL.tombol"></button><button data-v="LOMBA" data-t="tulisan.kategori.LOMBA.tombol"></button><button data-v="KETUPLAK" data-t="tulisan.kategori.KETUPLAK.tombol"></button></div><p class="mute" id="hn" aria-live="polite"></p></div>
-    <ul class="hof" id="hof"></ul>
+    <div id="hof"></div>
   </div>
 </section>
 
@@ -330,6 +332,6 @@ footer .z{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px
 </div></footer>
 
 <!-- Naikkan angka v di berkas ini setiap kali skrip atau gaya diubah, supaya browser tidak memadukan halaman baru dengan skrip lama. -->
-<script src="muat.js?v=8"></script>
+<script src="muat.js?v=9"></script>
 </body>
 </html>
