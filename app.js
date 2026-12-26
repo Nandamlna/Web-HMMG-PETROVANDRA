@@ -30,18 +30,19 @@ BPH.departemen.forEach(d => {
 
 LEMBAGA.BSO.organisasi.forEach(o => {
   if (o.ketua[0]) tambah('BSO', o.ketua[0], o.ketua[1], `${o.ketua[3] || o.label} ${o.nama}`);
+  o.inti.forEach(p => tambah('BSO', p[0], p[1], `${p[3]} ${o.nama}`));
   o.komisi.forEach(c => { if (c.kepala[0]) tambah('BSO', c.kepala[0], c.kepala[1], `${c.kepala[3] || c.nama} ${o.nama}`); c.staff.forEach(s => tambah('BSO', s.nama, s.nim, `${c.peran || 'Staff ' + c.nama} ${o.nama}`)); });
 });
 
 /* ---------- Struktur ---------- */
-const st = { lem: 'BPH', mode: 'tree', unit: 'kesekjenan', q: '' };
+const st = { lem: 'BPH', unit: 'kesekjenan', q: '' };
 // Letak foto dari panel admin: "x y perbesaran". Titik tumpu sama dengan posisi, jadi foto tidak pernah lepas dari bingkainya.
 const letak = a => { const [x, y, z] = String(a || '').split(' ').map(Number); return z >= 1 ? ` style="object-position:${x}% ${y}%;transform-origin:${x}% ${y}%;scale:${z}"` : ''; };
 const foto = ([nama, , f, , a]) => f ? `<span class="bk"><img src="${esc(f)}" width="178" height="242" loading="lazy" alt="Foto ${esc(nama)}"${letak(a)}></span>` : `<div class="no" aria-hidden="true">${esc((nama || '?')[0])}</div>`;
-const orang = (p, jab) => `<div class="p">${foto(p)}<h4>${esc(p[0])}</h4><p>${esc(jab)}</p><p class="mute num">NIM ${p[1]}</p></div>`;
+const orang = (p, jab) => `<div class="p">${foto(p)}<h4>${esc(p[0])}</h4><p>${esc(jab)}</p>${p[1] ? `<p class="mute num">NIM ${esc(p[1])}</p>` : ''}</div>`;
 const grup = (f, judul, a) => !f ? '' : `<figure><span class="bk${letak(a) && ' pas'}"><img src="${esc(f)}" width="878" height="339" loading="lazy" alt="Foto Bersama ${esc(judul)}"${letak(a)}></span><figcaption>Foto Bersama ${esc(judul)}</figcaption></figure>`;
 const daftar = (arr, ket) => `<ul class="st">${arr.map(s => `<li><span>${esc(s.nama)}</span><span class="mute num">${s.nim}</span>${ket(s) ? `<small>${esc(ket(s))}</small>` : ''}</li>`).join('')}</ul>`;
-const puncak = (p, jab) => `<div class="ketua">${foto(p)}<div><p>${esc(jab)}</p><h3>${esc(p[0])}</h3><p class="mute num">NIM ${p[1]}</p></div></div>`;
+const puncak = (p, jab) => `<div class="ketua">${foto(p)}<div><p>${esc(jab)}</p><h3>${esc(p[0])}</h3>${p[1] ? `<p class="mute num">NIM ${esc(p[1])}</p>` : ''}</div></div>`;
 
 // Penampang reservoir di belakang program kerja. Lipatannya periodik supaya lapisan antar-kartu menyambung; kontak gas, minyak, dan air datar.
 const lapis = (() => {
@@ -84,8 +85,8 @@ const bagianKomisi = l => puncak(l.ketua, l.label) +
 const simpul = (jab, nama, garis) => `<div><div class="simpul"><p>${esc(jab)}</p><h4>${esc(nama)}</h4></div>${garis ? `<span>${esc(garis)}</span>` : ''}</div>`;
 const bagianBso = o => `<div class="glass panel bso"><div class="koor">${simpul(J.ketua, BPH.ketua[0], o.garisKahim)}${simpul(LEMBAGA.DPH.ketua[3], LEMBAGA.DPH.ketua[0], o.garisDph)}</div>
   <div class="nama">${o.logo ? `<img src="${esc(o.logo)}" width="401" height="567" loading="lazy" alt="Logo ${esc(o.nama)}">` : ''}<h3>${esc(o.nama)}</h3><p class="mute">${esc(o.kepanjangan)}</p></div>
-  ${o.ketua[0] ? puncak(o.ketua, o.ketua[3] || o.label) : ''}${o.komisi.length ? `<div class="cols" style="--n:${Math.min(4, o.komisi.length)}">${o.komisi.map(c => c.kepala[0] ? kolom(c.nama, c.kepala, c.kepala[3], daftar(c.staff, () => c.peran)) : `<div class="div"><h3>${esc(c.nama)}</h3>${daftar(c.staff, () => c.peran)}</div>`).join('')}</div>` : ''}
-  ${o.ketua[0] || o.komisi.length ? '' : '<p class="mute kosongan">Susunan pengurus belum diisi.</p>'}${(o.proker || []).length ? proker([['', o.proker]]) : ''}${o.foto ? album([o.foto, o.fotoJudul || o.nama, o.atur]) : ''}</div>`;
+  ${o.ketua[0] ? puncak(o.ketua, o.ketua[3] || o.label) : ''}${o.inti.length ? `<div class="cols" style="--n:${o.inti.length}">${o.inti.map(p => orang(p, p[3])).join('')}</div>` : ''}${o.komisi.length ? `<div class="cols" style="--n:${Math.min(4, o.komisi.length)}">${o.komisi.map(c => c.kepala[0] ? kolom(c.nama, c.kepala, c.kepala[3], c.staff.length ? daftar(c.staff, () => c.peran) : '') : `<div class="div"><h3>${esc(c.nama)}</h3>${daftar(c.staff, () => c.peran)}</div>`).join('')}</div>` : ''}
+  ${o.ketua[0] || o.inti.length || o.komisi.length ? '' : '<p class="mute kosongan">Susunan pengurus belum diisi.</p>'}${(o.proker || []).length ? proker([['', o.proker]]) : ''}${o.foto ? album([o.foto, o.fotoJudul || o.nama, o.atur]) : ''}</div>`;
 
 // Ikon menu unit menurut id-nya; unit baru atau yang berganti nama memakai tetes minyak.
 const IKON = {
@@ -100,13 +101,13 @@ const IKON = {
 const ikon = id => `--ik:url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#eaf4fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IKON[id] || 'M12 3c4 5 6.5 8 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 11 8 8 12 3Z'}"/></svg>`)}')`;
 
 function gambarStruktur() {
-  pressed($('mode'), st.q ? 'dir' : st.mode); pressed($('lem'), st.q ? '' : st.lem);
+  pressed($('lem'), st.q ? '' : st.lem);
   const q = st.q.toLowerCase(), l = LEMBAGA[st.lem], anggota = semua.filter(p => p.lembaga === st.lem);
-  if (q || st.mode === 'dir') {
-    const hasil = q ? semua.filter(p => `${p.nama} ${p.nim} ${p.jabatan}`.toLowerCase().includes(q)) : anggota;
-    $('struk').innerHTML = `<div class="intro"><h2>${q ? `Hasil untuk "${esc(st.q)}"` : esc(l.judul)}</h2><p class="num mute">${hasil.length} / ${q ? semua.length : anggota.length} pengurus</p></div>` +
+  if (q) {
+    const hasil = semua.filter(p => `${p.nama} ${p.nim} ${p.jabatan}`.toLowerCase().includes(q));
+    $('struk').innerHTML = `<div class="intro"><h2>Hasil untuk "${esc(st.q)}"</h2><p class="num mute">${hasil.length} / ${semua.length} pengurus</p></div>` +
       (hasil.length ? `<table><thead><tr><th>Nama</th><th>NIM</th><th>Jabatan</th><th>Lembaga</th></tr></thead><tbody>${hasil.map(p => `<tr><td>${esc(p.nama)}</td><td class="num">${p.nim}</td><td>${esc(p.jabatan)}</td><td>${p.lembaga}</td></tr>`).join('')}</tbody></table>`
-        : `<div class="kosong glass">${q ? '<h3>Pengurus tidak ditemukan</h3><p>Periksa ejaan nama atau NIM, lalu coba lagi.</p>' : '<h3>Belum ada data pengurus</h3><p>Susunan pengurus lembaga ini belum diisi.</p>'}</div>`);
+        : `<div class="kosong glass"><h3>Pengurus tidak ditemukan</h3><p>Periksa ejaan nama atau NIM, lalu coba lagi.</p></div>`);
     return;
   }
   const intro = `<div class="intro"><div><h2>${esc(l.judul)}</h2><p>${esc(l.teks)}</p></div>${anggota.length ? `<div><b class="fig num">${anggota.length}</b><p>Aktif Terdaftar</p></div>` : ''}</div>`;
@@ -119,7 +120,6 @@ function gambarStruktur() {
     <div class="dep">${st.unit === 'kesekjenan' ? bagianKesekjenan() : bagianDept(BPH.departemen.find(d => d.id === st.unit))}</div></div>`;
 }
 $('struk').onclick = e => { const b = e.target.closest('.unit button'); if (b) { const x = b.parentElement.scrollLeft; st.unit = b.dataset.v; gambarStruktur(); document.querySelector('.unit').scrollLeft = x; $('u-' + st.unit).focus({ preventScroll: true }); } };
-$('mode').onclick = e => { if (e.target.dataset.v) { st.mode = e.target.dataset.v; st.q = $('cari').value = ''; gambarStruktur(); } };
 $('lem').onclick = e => { if (e.target.dataset.v) { st.lem = e.target.dataset.v; st.q = $('cari').value = ''; gambarStruktur(); } };
 $('cari').oninput = e => { st.q = e.target.value.trim(); gambarStruktur(); };
 
@@ -172,7 +172,7 @@ $('dlg').onclose = () => $('dlgi').innerHTML = '';   // menghentikan video yang 
 $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
 $('pita').innerHTML = [['kesekjenan', KS.menu, BPH.kesekjenan.foto, BPH.kesekjenan.atur], ['kesekjenan', KS.fotoSekben, BPH.kesekjenan.fotoSekben, BPH.kesekjenan.aturSekben], ...BPH.departemen.map(d => [d.id, 'Departemen ' + d.nama, d.foto, d.atur]),
   ...['DPH', 'KESENATORAN'].map(k => ['', LEMBAGA[k].fotoJudul, LEMBAGA[k].foto, LEMBAGA[k].atur, k])].filter(x => x[2]).map(([id, n, f, a, lem = 'BPH']) => `<a href="#structure" data-lem="${lem}" data-unit="${id || 'kesekjenan'}"><span class="im"><img src="${esc(f)}" width="878" height="339" loading="lazy" alt="Foto Bersama ${esc(n)}"${letak(a)}></span><span>Foto Bersama ${esc(n)}</span></a>`).join('');
-$('pita').onclick = e => { const a = e.target.closest('a'); if (a) { Object.assign(st, { lem: a.dataset.lem, mode: 'tree', unit: a.dataset.unit, q: '' }); $('cari').value = ''; gambarStruktur(); } };
+$('pita').onclick = e => { const a = e.target.closest('a'); if (a) { Object.assign(st, { lem: a.dataset.lem, unit: a.dataset.unit, q: '' }); $('cari').value = ''; gambarStruktur(); } };
 document.querySelectorAll('[data-geser]').forEach(b => b.onclick = () => $('pita').scrollBy({ left: b.dataset.geser * ($('pita').firstElementChild.offsetWidth + 16), behavior: 'smooth' }));
 $('dekat').innerHTML = depan.length ? depan.slice(0, 3).map(a => `<p><b>${esc(a.judul)}</b>, ${tgl(a.tanggal)}${di(a)}</p>`).join('') : '<p>Tidak ada agenda terdekat yang dijadwalkan</p>';
 

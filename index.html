@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>HMMG Petrovandra</title>
-<meta name="claude:search" content="Website Himpunan Mahasiswa Rekayasa Minyak dan Gas (HMMG Petrovandra). Tetes minyak 3D berisi irisan sistem petroleum berputar di beranda dan menjadi menu; isinya bagan dan direktori 135 pengurus, arsip teknis, agenda dengan galeri, Hall of Fame, dan kontak. Palet biru lembut dengan gelombang laut yang bergerak pelan, tersedia tampilan terang.">
+<meta name="claude:search" content="Website Himpunan Mahasiswa Rekayasa Minyak dan Gas (HMMG Petrovandra). Tetes minyak 3D berisi irisan sistem petroleum berputar di beranda dan menjadi menu; isinya bagan 135 pengurus, arsip teknis, agenda dengan galeri, Hall of Fame, dan kontak. Palet biru lembut dengan gelombang laut yang bergerak pelan, tersedia tampilan terang.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Website Resmi Himpunan Mahasiswa Rekayasa Minyak dan Gas (HMMG PETROVANDRA)">
 <link rel="icon" href="img/ikon.png">
-<link rel="preload" href="app.js?v=18" as="script">
-<link rel="preload" href="tetes.js?v=18" as="script">
+<link rel="preload" href="app.js?v=19" as="script">
+<link rel="preload" href="tetes.js?v=19" as="script">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <style>
@@ -177,7 +177,7 @@ nav a:hover{color:var(--ink);background:var(--soft)}nav a[aria-current]{color:va
 <!-- STRUKTUR -->
 <style>
 .head{padding-block:clamp(48px,8vh,92px) clamp(92px,13vh,124px);margin-bottom:12px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(var(--p1),var(--p2))}.head p{margin-top:16px;font-size:clamp(18px,1.6vw,21px)}
-.tools{display:grid;grid-template-columns:minmax(220px,1fr) auto auto;gap:14px 40px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.tools{display:grid;grid-template-columns:minmax(0,340px) auto;justify-content:space-between;align-items:center;gap:14px 40px;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 60px;align-items:end;padding-block:44px 40px}.intro p{max-width:62ch;margin-top:14px;color:var(--mute)}.intro .fig+p{margin-top:4px}
 .ketua{display:flex;justify-content:center;align-items:end;gap:26px;position:relative;padding-bottom:40px}.ketua::after{content:"";position:absolute;bottom:0;left:50%;height:30px;border-left:1px solid var(--mark)}
 .bk{display:block;overflow:hidden}.ketua .bk{width:200px;border-radius:14px}.ketua img{width:100%;aspect-ratio:3/4;object-fit:cover}.ketua h3{font-size:clamp(27px,3vw,40px);font-weight:480;letter-spacing:-.03em;margin:2px 0 6px}
@@ -217,7 +217,7 @@ figure{margin:0}figure img{width:100%}figure .bk{border-radius:14px}figure .pas 
 .js .prk.in-view .sumur::before{clip-path:inset(-3px);transition:clip-path calc(var(--n)*.2s) .25s linear}.js .prk.in-view .sumur li{opacity:1;transition:opacity .4s calc(var(--i)*.2s + .35s)}
 .koor{--gr:2px dashed var(--mark);display:grid;grid-template-columns:1fr 1fr;max-width:860px;margin:auto;position:relative;padding-bottom:44px}.koor>div{position:relative;padding:0 12px 56px;text-align:center}.koor>div::before{content:"";position:absolute;bottom:0;left:50%;height:56px;border-left:var(--gr)}.koor::before{content:"";position:absolute;bottom:44px;left:25%;right:25%;border-top:var(--gr)}.koor::after{content:"";position:absolute;bottom:0;left:50%;height:44px;border-left:var(--gr)}
 .simpul{height:100%;padding:18px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}.simpul p{font-size:15.5px;color:var(--mute)}.simpul h4{margin-top:4px;font-size:clamp(17px,1.8vw,22px);font-weight:520}.koor span{position:absolute;bottom:15px;left:50%;translate:-50%;z-index:1;padding:1px 10px;border-radius:8px;background:var(--p1);font-size:15px;color:var(--mark)}
-.bso .nama{text-align:center;padding-bottom:36px}.bso .nama img{display:block;width:min(190px,48vw);height:auto;margin:0 auto 22px;border-radius:4px}.bso .nama h3{font-size:clamp(27px,3vw,40px);font-weight:480;letter-spacing:-.03em}.bso .nama p{max-width:52ch;margin:8px auto 0}.kosongan{text-align:center;padding-top:28px;border-top:1px solid var(--line)}
+.bso .nama{text-align:center;padding-bottom:36px}.bso .nama img{display:block;width:min(190px,48vw);height:auto;margin:0 auto 22px;border-radius:4px}.bso .nama h3{font-size:clamp(27px,3vw,40px);font-weight:480;letter-spacing:-.03em}.bso .nama p{max-width:52ch;margin:8px auto 0}.bso .cols+.cols{margin-top:48px}.kosongan{text-align:center;padding-top:28px;border-top:1px solid var(--line)}
 .skb{margin-top:52px}.skb h3{font-size:26px;font-weight:500;margin-bottom:10px}
 .st{margin-top:14px}.st li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 14px;padding:10px 0;border-top:1px solid var(--line);line-height:1.35}.st small{grid-column:1/-1;font-size:14.5px;color:var(--mark)}
 .panel{padding:clamp(20px,3vw,42px);margin-bottom:96px}
@@ -232,7 +232,6 @@ thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(-
   <div class="w">
     <div class="tools">
       <input id="cari" type="search" placeholder="Cari Pengurus / NIM / Jabatan..." aria-label="Cari pengurus, NIM, atau jabatan">
-      <div class="seg" id="mode" role="group" aria-label="Tampilan"><button data-v="tree">Bagan Tree</button><button data-v="dir">Direktori</button></div>
       <div class="seg" id="lem" role="group" aria-label="Lembaga"><button data-v="BPH">BPH</button><button data-v="DPH">DPH</button><button data-v="KESENATORAN">KESENATORAN</button><button data-v="BSO">BSO</button></div>
     </div>
     <div class="bagan"><div class="peta" aria-hidden="true"></div><div id="struk" aria-live="polite"></div></div>
@@ -335,6 +334,6 @@ footer .z{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px
 </div></footer>
 
 <!-- Naikkan angka v di berkas ini setiap kali skrip atau gaya diubah, supaya browser tidak memadukan halaman baru dengan skrip lama. -->
-<script src="muat.js?v=18"></script>
+<script src="muat.js?v=19"></script>
 </body>
 </html>
