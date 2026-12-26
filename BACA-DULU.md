@@ -52,8 +52,13 @@ Lakukan setelah versi baru diperiksa di alamat github.io.
 
 ## Panel atur foto
 
-Ketuk logo di kaki halaman lima kali, masukkan kunci admin, lalu pilih foto, tempel link Drive, geser, dan simpan. Panel ini mengurus foto struktural; nama, jabatan, dan isian lain lewat Pages CMS.
+Ketuk logo di kaki halaman lima kali, masukkan kata sandi admin, lalu pilih foto, tempel link Drive, geser, dan simpan. Panel ini mengurus foto struktural; nama, jabatan, dan isian lain lewat Pages CMS.
 
-Kunci admin adalah *fine-grained personal access token* GitHub milik pemilik repositori: **Only select repositories** (repositori ini saja) dengan izin **Contents: Read and write**, tanpa izin lain. Buat satu kunci per admin supaya bisa dicabut satu per satu, dan jangan pernah menaruh kunci di berkas repositori.
+Kata sandi diperiksa oleh server kecil di Netlify (`netlify/functions/panel.mjs`, proyek `hmmg-petrovandra`). Dua rahasianya disimpan di **Netlify > Project configuration > Environment variables**, tidak pernah di repositori ini:
 
-Bila repositori dipindahkan ke akun atau organisasi lain, ganti `REPO` di baris atas `panel.js`, lalu buat kunci baru.
+- `SANDI_ADMIN`: kata sandi panel.
+- `TOKEN_GITHUB`: fine-grained token GitHub milik pemilik repositori, **Only select repositories** (repositori ini saja), izin **Contents: Read and write**, **No expiration**.
+
+Saat ganti kabinet: ubah `SANDI_ADMIN`, lalu **Deploys > Trigger deploy** supaya kata sandi baru berlaku. Jangan hapus proyek Netlify itu, karena panel berhenti berfungsi; webnya sendiri tetap tayang.
+
+Bila repositori dipindahkan, ganti alamatnya di `panel.js` dan `netlify/functions/panel.mjs`, lalu buat token baru.

@@ -206,7 +206,7 @@ $('menu').onclick = () => $('menu').setAttribute('aria-expanded', $('nav').class
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('nav').classList.contains('open')) { tutupMenu(); $('menu').focus(); } });
 $('skip').onclick = e => { e.preventDefault(); halaman.find(x => !x.hidden).querySelector('h1').focus(); };
 addEventListener('hashchange', rute);
-// Lima ketukan cepat pada logo kaki halaman membuka panel admin. Hanya jalan pintas: pengamannya kunci admin yang diperiksa GitHub.
+// Lima ketukan cepat pada logo kaki halaman membuka panel admin. Hanya jalan pintas: pengamannya kata sandi yang diperiksa server.
 let ketuk = [];
 document.querySelector('footer .b img').onclick = () => { const t = Date.now(); ketuk = [...ketuk.filter(x => t - x < 2500), t]; if (ketuk.length > 4) { ketuk = []; import('./panel.js' + versi).then(m => m.buka()).catch(() => open('https://app.pagescms.org/', '_blank', 'noopener')); } };
 const jam = () => $('jam').textContent = 'WIB ' + new Date().toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' });

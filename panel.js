@@ -1,21 +1,19 @@
-/* Panel atur foto struktural: dibuka lewat lima ketukan pada logo kaki halaman. Menyimpan langsung ke data/*.json di GitHub memakai kunci admin (fine-grained token, izin Contents). */
-// shortcut: hanya foto struktural; isian lain lewat Pages CMS. Ganti REPO bila repositori dipindahkan.
-const REPO = 'Nandamlna/Web-HMMG-PETROVANDRA', API = `https://api.github.com/repos/${REPO}/contents/data/`, KUNCI = 'hmmg-kunci';
-const BERKAS = ['bph', 'dph', 'kesenatoran'];
+/* Panel atur foto struktural: dibuka lewat lima ketukan pada logo kaki halaman. Kata sandi diperiksa dan penyimpanan dilakukan server di netlify/functions/panel.mjs. */
+// shortcut: hanya foto struktural; isian lain lewat Pages CMS. Ganti REPO (di sini dan di server) bila repositori dipindahkan.
+const REPO = 'Nandamlna/Web-HMMG-PETROVANDRA', API = 'https://hmmg-petrovandra.netlify.app/api/panel', INGAT = 'hmmg-sandi';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const di = (o, jalur) => jalur.reduce((x, k) => x?.[k], o);
 const simpanan = f => { for (const s of ['localStorage', 'sessionStorage']) try { const v = f(window[s], s); if (v) return v; } catch {} };
-let kunci = '', data = {}, slot = [], draf = new Map(), kini = 0, kotak, sibuk = false;
+let sandi = '', data = {}, slot = [], draf = new Map(), kini = 0, kotak, sibuk = false;
 
-/* ---------- GitHub ---------- */
-const PESAN = { 401: 'Kunci admin salah atau sudah kedaluwarsa.', 403: 'Kunci ini tidak punya izin menyimpan. Izin yang dibutuhkan: Contents, Read and write.', 404: 'Kunci ini tidak punya akses ke repositori web.' };
-async function api(nama, opsi) {
-  const r = await fetch(API + nama + '.json', { cache: 'no-store', ...opsi, headers: { Authorization: 'Bearer ' + kunci, Accept: 'application/vnd.github+json' } }).catch(() => { throw Error('Tidak bisa menghubungi GitHub. Periksa koneksi internet.'); });
-  if (!r.ok) throw Object.assign(Error(PESAN[r.status] || `GitHub menolak permintaan (kode ${r.status}).`), { kode: r.status });
-  return r.json();
+/* ---------- Server ---------- */
+async function kirim(ubah) {
+  // Tanpa header tambahan, supaya browser tidak mengirim permintaan pendahuluan yang ikut dihitung pembatas.
+  const r = await fetch(API, { method: 'POST', body: JSON.stringify({ sandi, ubah }) }).catch(() => { throw Error('Server panel tidak bisa dihubungi, atau terlalu banyak percobaan. Tunggu satu menit, lalu coba lagi.'); });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Error(j.pesan || (r.status === 429 ? 'Terlalu banyak percobaan. Tunggu satu menit.' : `Server panel bermasalah (kode ${r.status}).`));
+  Object.assign(data, j);
 }
-const ambil = async nama => { const j = await api(nama); return { sha: j.sha, isi: JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g, '')), c => c.charCodeAt(0)))) }; };
-const sandi = teks => btoa(Array.from(new TextEncoder().encode(teks), b => String.fromCharCode(b)).join(''));
 
 /* ---------- Daftar foto ---------- */
 function susun() {
@@ -60,21 +58,20 @@ const gayaPanel = `#panel{width:min(980px,calc(100vw - 24px))}#panel .isi{displa
 const kepala = (judul, ket) => `<div class="dt"><div><h2>${judul}</h2><p class="mute">${ket}</p></div><button class="btn" data-tutup type="button">Tutup</button></div>`;
 
 function gambarMasuk(pesan = '') {
-  kotak.innerHTML = kepala('Panel admin', 'Masukkan kunci admin untuk mengatur foto pengurus.') + `<form class="masuk">
-    <label>Kunci admin<input type="password" autocomplete="current-password" required spellcheck="false"><small>Kunci diawali "github_pat_". Minta ke pengelola web bila belum punya.</small></label>
+  kotak.innerHTML = kepala('Panel admin', 'Masukkan kata sandi untuk mengatur foto pengurus.') + `<form class="masuk">
+    <label>Kata sandi admin<input type="password" autocomplete="current-password" required></label>
     <label class="cek"><input type="checkbox">Ingat di perangkat ini. Jangan dicentang di komputer umum.</label>
     <button class="btn on">Masuk</button><p class="kabar" role="status" style="margin-top:16px"></p></form>`;
   if (pesan) kabar(pesan, 'salah');
   $('form').onsubmit = async e => {
-    e.preventDefault(); const ingat = $('[type=checkbox]').checked; kunci = $('[type=password]').value.trim();
-    if (/[^\x21-\x7e]/.test(kunci)) return kabar(PESAN[401], 'salah');
-    try { await muat(); simpanan((s, n) => { if ((n === 'localStorage') === ingat) s.setItem(KUNCI, kunci); }); } catch (x) { kabar(x.message, 'salah'); }
+    e.preventDefault(); const ingat = $('[type=checkbox]').checked; sandi = $('[type=password]').value;
+    try { await muat(); simpanan((s, n) => { if ((n === 'localStorage') === ingat) s.setItem(INGAT, sandi); }); } catch (x) { kabar(x.message, 'salah'); }
   };
   $('[type=password]').focus();
 }
 async function muat() {
   kabar('Memuat data');
-  const h = await Promise.all(BERKAS.map(ambil)); BERKAS.forEach((n, i) => data[n] = h[i].isi);
+  await kirim();
   susun(); draf.clear(); kini = Math.min(kini, slot.length - 1); gambarPanel();
 }
 function gambarPanel() {
@@ -92,7 +89,7 @@ function gambarPanel() {
   kotak.querySelectorAll('[data-a]').forEach(r => r.oninput = () => { const a = [...isi(kini).atur]; a[r.dataset.a] = +r.value; ubah({ atur: a }); pasang(); });
   $('[data-batal]').onclick = () => { draf.delete(kini); kabar(''); tampil(); };
   $('[data-simpan]').onclick = simpan;
-  $('[data-keluar]').onclick = () => { if (!yakin()) return; simpanan(s => { s.removeItem(KUNCI); }); kunci = ''; draf.clear(); gambarMasuk(); };
+  $('[data-keluar]').onclick = () => { if (!yakin()) return; simpanan(s => { s.removeItem(INGAT); }); sandi = ''; draf.clear(); gambarMasuk(); };
   const f = $('.bing'); let awal;
   f.onpointerdown = e => { const g = f.querySelector('img'); if (!g?.naturalWidth) return; f.setPointerCapture(e.pointerId); awal = { x: e.clientX, y: e.clientY, a: isi(kini).atur, g }; };
   f.onpointermove = e => {
@@ -135,22 +132,8 @@ async function simpan() {
   if (rusak) { kini = rusak[0]; tampil(); return kabar('Foto ini belum bisa dibuka, jadi belum disimpan. Periksa linknya.', 'salah'); }
   sibuk = true; pasang(); kabar('Menyimpan');
   try {
-    for (const nama of BERKAS) {
-      const milik = [...draf].filter(([i]) => slot[i].file === nama); if (!milik.length) continue;
-      for (let coba = 0; ; coba++) {
-        const { sha, isi: baru } = await ambil(nama);   // selalu dari versi terbaru, supaya suntingan admin lain tidak tertimpa
-        for (const [i, d] of milik) {
-          const s = slot[i], x = di(baru, s.jalur), lama = di(data[nama], s.jalur);
-          if (!x || x.nama !== lama.nama) throw Error('Susunan pengurus baru saja diubah admin lain. Tutup panel, muat ulang halaman, lalu ulangi.');
-          d.link ? x[s.k + 'Link'] = d.link : delete x[s.k + 'Link'];
-          d.atur.join() === '50,50,1' ? delete x[s.k + 'Atur'] : x[s.k + 'Atur'] = d.atur.join(' ');
-        }
-        const pesan = `Atur foto: ${milik.map(([i]) => slot[i].nama).join(', ')}`.slice(0, 200);
-        try { await api(nama, { method: 'PUT', body: JSON.stringify({ message: pesan, content: sandi(JSON.stringify(baru, null, 2)), sha }) }); }
-        catch (x) { if (x.kode === 409 && coba < 2) continue; throw x; }
-        data[nama] = baru; milik.forEach(([i]) => draf.delete(i)); break;
-      }
-    }
+    await kirim([...draf].map(([i, d]) => { const { file, jalur, k } = slot[i]; return { file, jalur, k, nama: di(data[file], jalur).nama, link: d.link, atur: d.atur }; }));
+    draf.clear();
     kabar('Tersimpan. Web berubah dalam 1 sampai 2 menit, lalu muat ulang halamannya.', 'baik');
   } catch (x) { kabar(x.message, 'salah'); }
   sibuk = false; pasang();
@@ -166,7 +149,7 @@ export async function buka() {
     addEventListener('beforeunload', e => { if (kotak.open && draf.size) e.preventDefault(); });
   }
   if (kotak.open) return;
-  kunci ||= simpanan(s => s.getItem(KUNCI)) || '';
+  sandi ||= simpanan(s => s.getItem(INGAT)) || '';
   gambarMasuk(); kotak.showModal();
-  if (kunci) try { await muat(); } catch (x) { gambarMasuk(x.message); }
+  if (sandi) try { await muat(); } catch (x) { gambarMasuk(x.message); }
 }
