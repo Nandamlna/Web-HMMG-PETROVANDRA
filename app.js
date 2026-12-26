@@ -126,10 +126,11 @@ function gambarArsip() {
 
 /* ---------- Agenda ---------- */
 const hariIni = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
-const tgl = s => new Date(s + 'T12:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+// Tanggal boleh hanya bulan ("2026-09") bila harinya belum diketahui.
+const tgl = s => new Date((s + '-01').slice(0, 10) + 'T12:00:00').toLocaleDateString('id-ID', { day: s.length > 7 ? 'numeric' : undefined, month: 'long', year: 'numeric' });
 const di = a => a.tempat ? `, ${esc(a.tempat)}` : '';
-const depan = AGENDA.filter(a => a.tanggal >= hariIni).sort((a, b) => a.tanggal.localeCompare(b.tanggal));
-const lalu = AGENDA.filter(a => a.tanggal < hariIni).sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+const depan = AGENDA.filter(a => a.tanggal >= hariIni.slice(0, a.tanggal.length)).sort((a, b) => a.tanggal.localeCompare(b.tanggal));
+const lalu = AGENDA.filter(a => a.tanggal < hariIni.slice(0, a.tanggal.length)).sort((a, b) => b.tanggal.localeCompare(a.tanggal));
 const isiGaleri = a => [a.foto.length && `${a.foto.length} foto`, a.video.length && `${a.video.length} video`].filter(Boolean).join(', ');
 const putar = (src, judul) => `<iframe src="${esc(src)}" title="${esc(judul)}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
 let evf = depan.length ? 'next' : 'past';

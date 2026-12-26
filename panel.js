@@ -160,7 +160,7 @@ async function simpan() {
 const DRIVE = 'Akses berkasnya harus "Siapa saja yang memiliki link".';
 const ISIAN = {
   rekor: [['nama', 'Nama'], ['nim', 'NIM', 'nim'], ['angkatan', 'Angkatan', 'tahun'], ['kategori', 'Kategori', 'kategori'], ['prestasi', 'Prestasi', 'panjang', 'Untuk El Petrovandra, terisi otomatis dari NIM. Sesuaikan bulan atau tahunnya, jangan hapus tanda |.'], ['penyelenggara', 'Penyelenggara', , 'Boleh kosong.'], ['fotoLink', 'Link Google Drive untuk foto', 'link', DRIVE]],
-  agenda: [['judul', 'Judul'], ['tanggal', 'Tanggal', 'date'], ['tempat', 'Tempat', , 'Boleh kosong.'], ['teks', 'Keterangan', 'panjang'], ['fotoLink', 'Link Google Drive untuk foto', 'baris', 'Satu link per baris, satu link untuk satu foto. ' + DRIVE], ['videoLink', 'Link video Drive atau YouTube', 'baris', 'Satu link per baris. Boleh kosong.']],
+  agenda: [['judul', 'Judul'], ['tanggal', 'Tanggal', 'date', 'Kosong berarti yang tercatat baru bulannya. Isi tanggal lengkapnya untuk menyimpan.'], ['tempat', 'Tempat', , 'Boleh kosong.'], ['teks', 'Keterangan', 'panjang'], ['fotoLink', 'Link Google Drive untuk foto', 'baris', 'Satu link per baris, satu link untuk satu foto. ' + DRIVE], ['videoLink', 'Link video Drive atau YouTube', 'baris', 'Satu link per baris. Boleh kosong.']],
   arsip: [['judul', 'Judul'], ['penulis', 'Penulis'], ['tipe', 'Tipe dokumen', 'tipe', 'Contoh: Laporan, Makalah, Modul.'], ['tahun', 'Tahun terbit', 'tahun'], ['kunci', 'Kata kunci', 'koma', 'Pisahkan dengan koma. Boleh kosong.'], ['url', 'Link dokumen', 'url', 'Link https. Bila dari Drive, aksesnya harus "Siapa saja yang memiliki link".']],
 };
 const JUDUL = { rekor: 'nama', agenda: 'judul', arsip: 'judul' }, SEBUT = { rekor: 'penghargaan', agenda: 'kegiatan', arsip: 'dokumen' };

@@ -1,5 +1,30 @@
 [
   {
+    "judul": "Seminar Workshop IATMI x AAPG x SEG",
+    "tanggal": "2026-11-29",
+    "teks": "Seminar dan workshop bersama student chapter IATMI, AAPG, dan SEG ITERA."
+  },
+  {
+    "judul": "Riuh Wisuda HMMG PETROVANDRA | November 2026",
+    "tanggal": "2026-11-21",
+    "teks": "Riuh Wisuda HMMG PETROVANDRA periode November 2026."
+  },
+  {
+    "judul": "First Gathering",
+    "tanggal": "2026-11-15",
+    "teks": "Kegiatan First Gathering HMMG PETROVANDRA 2026."
+  },
+  {
+    "judul": "FTI & KMH Expo",
+    "tanggal": "2026-11-13",
+    "teks": "HMMG PETROVANDRA mengisi stan pada FTI & KMH Expo, 13 dan 26 November 2026."
+  },
+  {
+    "judul": "Ramah Tamah HMK x HMMG PETROVANDRA",
+    "tanggal": "2026-11-07",
+    "teks": "Ramah tamah HMMG PETROVANDRA bersama Himpunan Mahasiswa Kimia ITERA."
+  },
+  {
     "judul": "HMMG Connect with HMTM SPRUDA Universitas Pertamina",
     "tanggal": "2026-10-31",
     "tempat": "Universitas Pertamina",
@@ -39,6 +64,17 @@
     "teks": "Desain pompa dan pengembangan sucker rod pump. Pemateri: Ir. Aldo Setiawan, S.T., M.T., Production Operation PT Pertamina Hulu Rokan Regional 1 Zona 4, Limau Field."
   },
   {
+    "judul": "Ngobar: Ngobrol Olahraga Bareng",
+    "tanggal": "2026-09",
+    "teks": "Ngobrol dan olahraga bareng anggota, diselenggarakan Departemen Internal."
+  },
+  {
+    "judul": "PETRASONA: Shalawat dan Maulid Nabi 1448 H",
+    "tanggal": "2026-09",
+    "tempat": "Masjid Baim ITERA",
+    "teks": "Peringatan Maulid Nabi Muhammad SAW bersama keluarga besar HMMG PETROVANDRA."
+  },
+  {
     "judul": "Parade PPLK 2026",
     "tanggal": "2026-08-11",
     "tempat": "ITERA",
@@ -52,10 +88,53 @@
     ]
   },
   {
+    "judul": "Penyambutan Mahasiswa Baru RMG Angkatan 2026",
+    "tanggal": "2026-08",
+    "teks": "Penyambutan mahasiswa baru Rekayasa Minyak dan Gas angkatan 2026, diselenggarakan Departemen Internal x SARKAS."
+  },
+  {
     "judul": "Riuh Wisuda HMMG PETROVANDRA | Juli 2026",
     "tanggal": "2026-07-25",
     "tempat": "GKU 1",
     "teks": "Riuh Wisuda HMMG PETROVANDRA periode Juli 2026, dengan wisudawan yaitu Rikki Martin Nababan S.T",
     "foto": []
+  },
+  {
+    "judul": "Malam Keakraban Angkatan 2025: PETROCHESTRA",
+    "tanggal": "2026-06",
+    "teks": "Malam keakraban angkatan 2025, diselenggarakan Departemen Kaderisasi."
+  },
+  {
+    "judul": "Studium Generale: Reservoir Management",
+    "tanggal": "2026-06",
+    "tempat": "Zoom",
+    "teks": "Studium Generale bertema Reservoir Management, diselenggarakan Departemen PSDA."
+  },
+  {
+    "judul": "Foto Organigram Kabinet Inkubator Harmoni",
+    "tanggal": "2026-06",
+    "teks": "Sesi foto organigram pengurus Kabinet Inkubator Harmoni, diselenggarakan Departemen Medkominfo."
+  },
+  {
+    "judul": "Studium Generale: Gas Reservoir Development",
+    "tanggal": "2026-05-23",
+    "tempat": "Zoom",
+    "teks": "Pengembangan reservoir gas. Pemateri: Langkah Indra Luhur, S.T."
+  },
+  {
+    "judul": "Ngobar: Ngobrol Olahraga Bareng",
+    "tanggal": "2026-05",
+    "teks": "Ngobrol dan olahraga bareng anggota, diselenggarakan Departemen Internal."
+  },
+  {
+    "judul": "Studium Generale: CCS/CCUS in Indonesia",
+    "tanggal": "2026-04-23",
+    "tempat": "Aula GKU 1",
+    "teks": "Current Development, Regulatory Framework, Environmental Risk and Mitigation Issues."
+  },
+  {
+    "judul": "Buka Bersama SAHARA",
+    "tanggal": "2026-03-10",
+    "teks": "Silaturahmi dan buka bersama keluarga besar Rekayasa Minyak dan Gas ITERA di bulan Ramadan."
   }
 ]
