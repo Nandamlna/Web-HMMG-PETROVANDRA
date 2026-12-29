@@ -44,6 +44,212 @@
     "url": "https://www.mdpi.com/books/reprint/13094-new-advances-in-oil-gas-and-geothermal-reservoirs"
   },
   {
+    "judul": "Basics of Applied Petroleum Reservoir Engineering",
+    "penulis": "Isam Al-Najar, Omar Al-Sultan (University of Mosul)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "kunci": [
+      "Reservoir"
+    ],
+    "url": "https://uomosul.edu.iq/en/petroleumengineering/wp-content/uploads/sites/8/2023/09/Applied-Petroleum-Reservoir-Engineering.pdf"
+  },
+  {
+    "judul": "Fundamentals of Petroleum Reservoir Engineering I",
+    "penulis": "Najar, Al-Naser (University of Mosul)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "kunci": [
+      "Reservoir",
+      "Petrofisika"
+    ],
+    "url": "https://uomosul.edu.iq/en/petroleumengineering/wp-content/uploads/sites/8/2023/09/Fundamentals-Of-Petroleum-Reservoir.-Eng.-I_compressed.pdf"
+  },
+  {
+    "judul": "Ensemble History Matching: Conditioning Reservoir Models on Dynamic Data",
+    "penulis": "Geir Evensen, Dean S. Oliver, Remus G. Hanea",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "Reservoir",
+      "Simulasi"
+    ],
+    "url": "https://link.springer.com/book/10.1007/978-3-031-99155-4"
+  },
+  {
+    "judul": "New Advances in Oil, Gas and Geothermal Reservoirs",
+    "penulis": "Daoyi Zhu (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2023,
+    "kunci": [
+      "Reservoir",
+      "Panas Bumi"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-0365-6403-6"
+  },
+  {
+    "judul": "New Advances in Oil, Gas and Geothermal Reservoirs, 2nd Edition",
+    "penulis": "Daoyi Zhu (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "Reservoir",
+      "Panas Bumi"
+    ],
+    "url": "https://www.mdpi.com/books/reprint/11552"
+  },
+  {
+    "judul": "Improved Reservoir Models and Production Forecasting Techniques for Multi-Stage Fractured Hydrocarbon Wells",
+    "penulis": "Ruud Weijermars, Wei Yu, Aadi Khanal (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2019,
+    "kunci": [
+      "Reservoir",
+      "Produksi"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-03921-893-6"
+  },
+  {
+    "judul": "Characterization of Conventional and Unconventional Hydrocarbon Reservoirs",
+    "penulis": "Yuming Liu, Bo Zhang (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2024,
+    "kunci": [
+      "Reservoir",
+      "Geologi"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-1684-2"
+  },
+  {
+    "judul": "Mathematical Modeling of Fluid Flow and Heat Transfer in Petroleum Industries and Geothermal Applications",
+    "penulis": "Mehrdad Massoudi (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2020,
+    "kunci": [
+      "Reservoir",
+      "Simulasi",
+      "Panas Bumi"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-03928-721-5"
+  },
+  {
+    "judul": "Advances in Reservoir Simulation",
+    "penulis": "Haifeng Zhao, Yang Xia (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "Reservoir",
+      "Simulasi"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-3815-8"
+  },
+  {
+    "judul": "Recent Advances in Reservoir Simulation and Carbon Utilization and Storage",
+    "penulis": "Wenchao Liu, Hai Sun, Daobing Wang (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "Reservoir",
+      "Simulasi",
+      "CCUS"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-3567-6"
+  },
+  {
+    "judul": "Fluid Flow in Fractured Porous Media, Volume 1",
+    "penulis": "Richeng Liu, Yujing Jiang (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2019,
+    "kunci": [
+      "Reservoir",
+      "Petrofisika"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-03921-424-2"
+  },
+  {
+    "judul": "Fluid Flow in Fractured Porous Media, Volume 2",
+    "penulis": "Richeng Liu, Yujing Jiang (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2019,
+    "kunci": [
+      "Reservoir",
+      "Petrofisika"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-03921-474-7"
+  },
+  {
+    "judul": "Formation Mechanism and Quantitative Evaluation of Deep and Ultra-Deep Effective Reservoirs",
+    "penulis": "Jianhua He, Andrew D. La Croix, Jim Underschultz, dkk. (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2026,
+    "kunci": [
+      "Reservoir",
+      "Geologi"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-9266-2"
+  },
+  {
+    "judul": "Subsurface Energy and Environmental Protection",
+    "penulis": "Xiaopu Wang, Bin Pan, Naser Golsanami, dkk. (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2026,
+    "kunci": [
+      "Reservoir",
+      "CCUS"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-9342-3"
+  },
+  {
+    "judul": "Tortuosity and Microstructure Effects in Porous Media",
+    "penulis": "Lorenz Holzer, Philip Marmet, Mathias Fingerle, dkk.",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2023,
+    "kunci": [
+      "Petrofisika"
+    ],
+    "url": "https://link.springer.com/book/10.1007/978-3-031-30477-4"
+  },
+  {
+    "judul": "Pore Structure and Fractal Characteristics in Unconventional Oil and Gas Reservoirs",
+    "penulis": "Zine El Abiddine Fellah, Jizhen Zhang, Quanzhong Guan (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "Petrofisika",
+      "Migas Nonkonvensional"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-5264-2"
+  },
+  {
+    "judul": "Emerging Advances in Petrophysics",
+    "penulis": "Jianchao Cai, Shuyu Sun, Ali Habibi, Zhien Zhang (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2019,
+    "kunci": [
+      "Petrofisika"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-03897-795-7"
+  },
+  {
+    "judul": "Flow and Transport Properties of Unconventional Reservoirs 2018",
+    "penulis": "Jianchao Cai, Zhien Zhang, Qinjun Kang, Harpreet Singh (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2019,
+    "kunci": [
+      "Petrofisika",
+      "Migas Nonkonvensional"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-03921-117-3"
+  },
+  {
+    "judul": "Well Seismic Surveying and Acoustic Logging",
+    "penulis": "Jean-Luc Mari, Christophe Vergniault",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2018,
+    "kunci": [
+      "Well Logging",
+      "Geologi"
+    ],
+    "url": "https://core.ac.uk/download/520264049.pdf"
+  },
+  {
     "judul": "Drilling, Completion and Well Engineering for the Natural Energy Resources Extraction, Storage and Sustainable Management",
     "penulis": "Mofazzal Hossain, Hisham Khaled Ben Mahmud, Md Motiur Rahman (editor)",
     "tipe": "Bacaan Terbuka (gratis)",
@@ -76,6 +282,85 @@
     "url": "https://www1.eere.energy.gov/geothermal/pdfs/drillinghandbook.pdf"
   },
   {
+    "judul": "Introduction to Permanent Plug and Abandonment of Wells",
+    "penulis": "Mahmoud Khalifeh, Arild Saasen",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2020,
+    "kunci": [
+      "Pemboran",
+      "Well Completion"
+    ],
+    "url": "https://link.springer.com/book/10.1007/978-3-030-39970-2"
+  },
+  {
+    "judul": "The Offshore Well Control Inspection Guide",
+    "penulis": "Offshore Major Accident Regulator (HSE, Inggris)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2026,
+    "kunci": [
+      "Pemboran",
+      "Offshore"
+    ],
+    "url": "https://www.hse.gov.uk/offshore/assets/docs/ed-well-control.pdf"
+  },
+  {
+    "judul": "Advances in Oil and Gas Wellbore Integrity",
+    "penulis": "Kai Wang, Jie Wu, Yongjun Deng, Lin Chen (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "Pemboran",
+      "Well Completion"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-3100-5"
+  },
+  {
+    "judul": "Safe, Secure and Sustainable Oil and Gas Drilling, Exploitation and Pipeline Transport Offshore",
+    "penulis": "Dejan Brkić, Pavel Praks (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2021,
+    "kunci": [
+      "Pemboran",
+      "Piping & Pipeline",
+      "Offshore"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-0365-2172-5"
+  },
+  {
+    "judul": "Hydraulic Fracturing and Rock Mechanics",
+    "penulis": "Yu Zhao, Yongfa Zhang, Pengfei He",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2023,
+    "kunci": [
+      "Well Completion",
+      "Migas Nonkonvensional"
+    ],
+    "url": "https://link.springer.com/book/10.1007/978-981-99-2540-7"
+  },
+  {
+    "judul": "Advanced Fracturing Technology for Oil and Gas Reservoir Stimulation",
+    "penulis": "Chunming He (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "Well Completion",
+      "Migas Nonkonvensional"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-5356-4"
+  },
+  {
+    "judul": "Recent Advances in Reservoir Stimulation and EOR Technology in Unconventional Reservoirs",
+    "penulis": "Lufeng Zhang, Linhua Pan, Yushi Zou, dkk. (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2024,
+    "kunci": [
+      "Well Completion",
+      "EOR",
+      "Migas Nonkonvensional"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-0186-2"
+  },
+  {
     "judul": "Petroleum Engineering in Oil and Gas Production: Advances in Theory and Operation",
     "penulis": "Xingguang Xu, Kun Xie, Yang Yang (editor)",
     "tipe": "Bacaan Terbuka (gratis)",
@@ -98,6 +383,71 @@
     "url": "https://www.ipt.ntnu.no/~stanko/files/Files/Compendium/Underground_reservoirs_fluid_production_and_injection_V2.2.1_Stanko.pdf"
   },
   {
+    "judul": "Oil and Gas Production Handbook, Edition 3.0",
+    "penulis": "Håvard Devold (ABB)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2013,
+    "kunci": [
+      "Produksi",
+      "Pengolahan & Refining"
+    ],
+    "url": "https://library.e.abb.com/public/34d5b70e18f7d6c8c1257be500438ac3/Oil%20and%20gas%20production%20handbook%20ed3x0_web.pdf"
+  },
+  {
+    "judul": "Petroleum and Natural Gas Engineering Overview for Non-Specialists",
+    "penulis": "Musaed N. J. Al-Awad (King Saud University)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2010,
+    "kunci": [
+      "Produksi",
+      "Reservoir",
+      "Pemboran"
+    ],
+    "url": "https://faculty.ksu.edu.sa/sites/default/files/petroleum_and_natural_gas_engineering_overview_for_non_specialists_0.pdf"
+  },
+  {
+    "judul": "Handbook of Multiphase Flow Metering, Revision 2",
+    "penulis": "Sidsel Corneliussen, Jean-Paul Couput, Eivind Dahl, dkk. (NFOGM & Tekna)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2005,
+    "kunci": [
+      "Produksi",
+      "Piping & Pipeline"
+    ],
+    "url": "https://nfogm.no/wp-content/uploads/2014/02/MPFM_Handbook_Revision2_2005_ISBN-82-91341-89-3.pdf"
+  },
+  {
+    "judul": "Handbook of Water Fraction Metering, Revision 2",
+    "penulis": "Eivind Dahl, Eivind Dykesteen, Endre Jacobsen, dkk. (NFOGM)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2004,
+    "kunci": [
+      "Produksi"
+    ],
+    "url": "https://nfogm.no/wp-content/uploads/2014/02/WFM-Handbook-Revision-2-ISBN-82-91341-86-9.pdf"
+  },
+  {
+    "judul": "Petroleum and Natural Gas Engineering",
+    "penulis": "Jiaxue Li, Pengfei Zhao (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "Produksi",
+      "Reservoir"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-5094-5"
+  },
+  {
+    "judul": "Recent Advances in Hydrocarbon Production Processes from Geoenergy",
+    "penulis": "Jie Wang (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "Produksi"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-5736-4"
+  },
+  {
     "judul": "Carbon Dioxide Enhanced Oil Recovery",
     "penulis": "National Energy Technology Laboratory (NETL)",
     "tipe": "Bacaan Terbuka (gratis)",
@@ -118,6 +468,103 @@
     "url": "https://www.mdpi.com/books/reprint/3891"
   },
   {
+    "judul": "Advances in Unconventional Reservoirs and Enhanced Oil Recovery",
+    "penulis": "Saipeng Huang, Jun Liu, Ang Li (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2026,
+    "kunci": [
+      "EOR",
+      "Migas Nonkonvensional"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-7405-7"
+  },
+  {
+    "judul": "Gels for Oil and Gas Industry Applications",
+    "penulis": "Qing You, Guang Zhao, Xindi Sun (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2022,
+    "kunci": [
+      "EOR",
+      "Pemboran"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-0365-5195-1"
+  },
+  {
+    "judul": "Gels for Oil and Gas Industry Applications, 2nd Edition",
+    "penulis": "Qing You, Guang Zhao, Xindi Sun (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "EOR",
+      "Pemboran"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-2883-8"
+  },
+  {
+    "judul": "Advances in Enhancing Unconventional Oil/Gas Recovery",
+    "penulis": "Tao Zhang, Zheng Sun, Dong Feng, Wen Zhao (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2024,
+    "kunci": [
+      "EOR",
+      "Migas Nonkonvensional"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-1688-0"
+  },
+  {
+    "judul": "Advances in Enhancing Unconventional Oil/Gas Recovery, 2nd Edition",
+    "penulis": "Tao Zhang, Zheng Sun, Dong Feng, Wen Zhao (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2026,
+    "kunci": [
+      "EOR",
+      "Migas Nonkonvensional"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-7600-6"
+  },
+  {
+    "judul": "Fundamentals of Enhanced Oil Recovery",
+    "penulis": "Marcin Kremieniewski (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2022,
+    "kunci": [
+      "EOR",
+      "Pemboran"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-0365-4376-5"
+  },
+  {
+    "judul": "Colloids and Interfaces in Oil Recovery",
+    "penulis": "Spencer E. Taylor (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2019,
+    "kunci": [
+      "EOR"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-03921-107-4"
+  },
+  {
+    "judul": "Applications of Gels for Enhanced Oil Recovery",
+    "penulis": "Mingguo Peng (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2026,
+    "kunci": [
+      "EOR"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-6797-4"
+  },
+  {
+    "judul": "Forecasting CO2 Sequestration with Enhanced Oil Recovery",
+    "penulis": "William Ampomah, Brian McPherson, Robert Balch, dkk. (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2022,
+    "kunci": [
+      "EOR",
+      "CCUS"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-0365-5916-2"
+  },
+  {
     "judul": "Shale Oil and Shale Gas Resources",
     "penulis": "José A. Torres, Hector Klie (editor)",
     "tipe": "Bacaan Terbuka (gratis)",
@@ -126,6 +573,232 @@
       "Migas Nonkonvensional"
     ],
     "url": "https://www.mdpi.com/books/reprint/2310"
+  },
+  {
+    "judul": "Modern Shale Gas Development in the United States: A Primer",
+    "penulis": "Ground Water Protection Council, ALL Consulting (U.S. Department of Energy)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2009,
+    "kunci": [
+      "Migas Nonkonvensional",
+      "Pemboran"
+    ],
+    "url": "https://dep.wv.gov/WWE/getinvolved/sos/Documents/More/ShaleGasPrimer.pdf"
+  },
+  {
+    "judul": "Reservoir Characteristics and Evolution Mechanisms of the Shale",
+    "penulis": "Ruyue Wang, Mengdi Sun, Shang Xu, dkk. (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2026,
+    "kunci": [
+      "Migas Nonkonvensional",
+      "Geologi"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-7832-1"
+  },
+  {
+    "judul": "Advances in Unconventional Oil and Gas",
+    "penulis": "Shu Tao, Dengfeng Zhang, Huazhou Huang, dkk. (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2022,
+    "kunci": [
+      "Migas Nonkonvensional"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-0365-5284-2"
+  },
+  {
+    "judul": "Exploration and Development of Unconventional Oil and Gas Resources",
+    "penulis": "Jiang Han (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "Migas Nonkonvensional"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-5782-1"
+  },
+  {
+    "judul": "Exploration and Development of Unconventional Oil and Gas Resources: Latest Advances and Prospects",
+    "penulis": "Shu Tao, Wei Ju, Shida Chen, dkk. (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2024,
+    "kunci": [
+      "Migas Nonkonvensional"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-1970-6"
+  },
+  {
+    "judul": "Development of Unconventional Reservoirs",
+    "penulis": "Reza Rezaee (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2020,
+    "kunci": [
+      "Migas Nonkonvensional"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-03928-581-5"
+  },
+  {
+    "judul": "Development of Unconventional Reservoirs 2020",
+    "penulis": "Reza Rezaee (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2021,
+    "kunci": [
+      "Migas Nonkonvensional"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-0365-1754-4"
+  },
+  {
+    "judul": "Coalbed Methane Development Process",
+    "penulis": "Songhang Zhang, Qiulei Guo, Xinlu Yan (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2026,
+    "kunci": [
+      "Migas Nonkonvensional"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-9885-5"
+  },
+  {
+    "judul": "Natural Gas Hydrate and Deep-Water Hydrocarbon Exploration",
+    "penulis": "Tao Jiang, Ming Su, Zenggui Kuang (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2023,
+    "kunci": [
+      "Hidrat Gas",
+      "Offshore"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-0365-8885-8"
+  },
+  {
+    "judul": "Gas Hydrate",
+    "penulis": "Umberta Tinivella, Michela Giustiniani, Ivan de la Cruz Vargas Cordero, Atanas Vasilev (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2019,
+    "kunci": [
+      "Hidrat Gas"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-03921-845-5"
+  },
+  {
+    "judul": "Formation, Exploration and Development of Natural Gas Hydrate",
+    "penulis": "Hongsheng Dong, Lunxiang Zhang (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "Hidrat Gas"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-3714-4"
+  },
+  {
+    "judul": "Production of Energy-Efficient Natural Gas Hydrate",
+    "penulis": "Ying Teng (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "Hidrat Gas"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-6118-7"
+  },
+  {
+    "judul": "Advances in Marine Gas Hydrate Exploration and Discovery",
+    "penulis": "Qianyong Liang (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "Hidrat Gas",
+      "Offshore"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-8142-0"
+  },
+  {
+    "judul": "Environmentally Friendly Production of Energy from Natural Gas Hydrates",
+    "penulis": "Qingchao Li, Qiang Li (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2026,
+    "kunci": [
+      "Hidrat Gas"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-9887-9"
+  },
+  {
+    "judul": "Application and Optimization of CCUS Technology in Shale Gas Production and Storage",
+    "penulis": "Jun Liu, Gan Feng, Peng Zhao (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "CCUS",
+      "Migas Nonkonvensional"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-5130-0"
+  },
+  {
+    "judul": "Carbon Dioxide Capture, Utilization and Storage (CCUS)",
+    "penulis": "Dongdong Feng, Jian Sun, Zijian Zhou (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2023,
+    "kunci": [
+      "CCUS"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-0365-7420-2"
+  },
+  {
+    "judul": "Advances in Carbon Capture, Utilization and Storage (CCUS)",
+    "penulis": "Cheng Cao, Michael Zhengmeng Hou, Liehui Zhang, dkk. (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2024,
+    "kunci": [
+      "CCUS"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-2288-1"
+  },
+  {
+    "judul": "Advances in Carbon Capture, Utilization and Storage Technologies (CCUS)",
+    "penulis": "Weifeng Lv, Tiyao Zhou, Yongbin Wu, Xiaoqing Lu (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2024,
+    "kunci": [
+      "CCUS"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-1126-7"
+  },
+  {
+    "judul": "Advances in Offshore Oil and Gas Exploration and Development",
+    "penulis": "Mianmo Meng, Wenming Ji, Guodong Cui (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2026,
+    "kunci": [
+      "Offshore"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-8502-2"
+  },
+  {
+    "judul": "High-Efficient Exploration and Development of Oil & Gas from Ocean",
+    "penulis": "Mianmo Meng, Wenming Ji, Guodong Cui (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "Offshore"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-3392-4"
+  },
+  {
+    "judul": "High-Efficient Exploration and Development of Oil & Gas from Ocean, 2nd Edition",
+    "penulis": "Mianmo Meng, Wenming Ji, Guodong Cui (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "Offshore"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-3672-7"
+  },
+  {
+    "judul": "Offshore Hydrocarbon Resources: Sustainable Development and Long-Term Forecasting",
+    "penulis": "Alexey Cherepovitsyn, Alina Cherepovitsyna (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2022,
+    "kunci": [
+      "Offshore",
+      "Keekonomian Migas"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-0365-1537-3"
   },
   {
     "judul": "Subsea Pipelines",
@@ -138,6 +811,48 @@
     "url": "https://www.mdpi.com/books/reprint/8606"
   },
   {
+    "judul": "Advanced Research in Flexible Risers and Pipelines",
+    "penulis": "Yong Bai, Weidong Ruan (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2026,
+    "kunci": [
+      "Piping & Pipeline",
+      "Offshore"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-7175-9"
+  },
+  {
+    "judul": "Gas-Liquid Two-Phase Flow in the Pipe or Channel",
+    "penulis": "Maksim Pakhomov, Pavel Lobanov (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2022,
+    "kunci": [
+      "Piping & Pipeline",
+      "Produksi"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-0365-3388-9"
+  },
+  {
+    "judul": "Processing and Conversion of Oil and Gas: Modeling, Control, Simulation and Optimization",
+    "penulis": "Jean-Claude Assaf (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2023,
+    "kunci": [
+      "Pengolahan & Refining"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-0365-6722-8"
+  },
+  {
+    "judul": "Petroleum Characterization and Bioprocesses",
+    "penulis": "Dicho Stratiev, Dobromir Yordanov, Aijun Guo (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "Pengolahan & Refining"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-3735-9"
+  },
+  {
     "judul": "Geothermal Handbook: Planning and Financing Power Generation",
     "penulis": "Magnus Gehringer, Victor Loksha (ESMAP, World Bank)",
     "tipe": "Bacaan Terbuka (gratis)",
@@ -146,6 +861,46 @@
       "Panas Bumi"
     ],
     "url": "https://www.esmap.org/sites/esmap.org/files/DocumentLibrary/FINAL_Geothermal%20Handbook_TR002-12_Reduced.pdf"
+  },
+  {
+    "judul": "New Perspectives on Geothermal Energy Exploration and Evaluation of Geothermal Potential",
+    "penulis": "Renato Somma, Daniela Blessent (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2022,
+    "kunci": [
+      "Panas Bumi"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-0365-5244-6"
+  },
+  {
+    "judul": "Enhanced Geothermal Systems and Other Deep Geothermal Applications throughout Europe: The MEET Project",
+    "penulis": "Béatrice A. Ledésert, Ronan L. Hébert, Ghislain Trullenque, dkk. (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2022,
+    "kunci": [
+      "Panas Bumi"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-0365-6053-3"
+  },
+  {
+    "judul": "Geothermal Energy: Delivering on the Global Potential",
+    "penulis": "Paul L. Younger (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2015,
+    "kunci": [
+      "Panas Bumi"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-03842-134-4"
+  },
+  {
+    "judul": "New Trends in Enhanced, Hybrid and Integrated Geothermal Systems",
+    "penulis": "Jatin Nathwani, Alireza Dehghani-Sanij (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2021,
+    "kunci": [
+      "Panas Bumi"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-0365-2024-7"
   },
   {
     "judul": "Fiscal Systems for Hydrocarbons: Design Issues",
@@ -186,6 +941,89 @@
       "Geologi"
     ],
     "url": "https://slcc.pressbooks.pub/introgeology/"
+  },
+  {
+    "judul": "Lithofacies Paleogeography and Geological Survey of Shale Gas",
+    "penulis": "Chuanlong Mou, Xiuping Wang, Qiyu Wang, dkk.",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2023,
+    "kunci": [
+      "Geologi",
+      "Migas Nonkonvensional"
+    ],
+    "url": "https://link.springer.com/book/10.1007/978-981-19-8861-5"
+  },
+  {
+    "judul": "Global Oil and Gas Resources: Potential and Distribution",
+    "penulis": "Lirong Dou, Zhixin Wen, Zhaoming Wang",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2024,
+    "kunci": [
+      "Geologi"
+    ],
+    "url": "https://link.springer.com/book/10.1007/978-981-97-4756-6"
+  },
+  {
+    "judul": "Petroleum Geology and Exploration of Deep Marine Strata in China",
+    "penulis": "Yongsheng Ma, Maowen Li, Hairuo Qing (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2026,
+    "kunci": [
+      "Geologi"
+    ],
+    "url": "https://link.springer.com/book/10.1007/978-3-032-02496-1"
+  },
+  {
+    "judul": "Petroleum Systems Analysis of Indian Sedimentary Basins",
+    "penulis": "Somen Mishra, Santanu Banerjee (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2026,
+    "kunci": [
+      "Geologi"
+    ],
+    "url": "https://link.springer.com/book/10.1007/978-3-032-11137-1"
+  },
+  {
+    "judul": "Effects of Diagenetic Alterations on Hydrocarbon Reservoirs and Water Aquifers",
+    "penulis": "Howri Mansurbeg (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2022,
+    "kunci": [
+      "Geologi",
+      "Petrofisika"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-0365-5546-1"
+  },
+  {
+    "judul": "Advanced Coal, Petroleum and Nature Gas Exploration Technology",
+    "penulis": "Gan Feng, Qingxiang Meng, Fei Wu, Gan Li (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2023,
+    "kunci": [
+      "Geologi"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-0365-6683-2"
+  },
+  {
+    "judul": "Geomechanics for Energy and a Sustainable Environment",
+    "penulis": "Gye-Chun Cho, Ilhan Chang (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2020,
+    "kunci": [
+      "Geologi"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-03928-151-0"
+  },
+  {
+    "judul": "Applied Geophysics in Hydrocarbon Exploration, Energy Storage and CCUS",
+    "penulis": "Paulo T. L. Menezes (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2024,
+    "kunci": [
+      "Geologi",
+      "CCUS"
+    ],
+    "url": "https://doi.org/10.3390/books978-3-7258-0546-4"
   },
   {
     "judul": "The Defining Series: Reservoir Drive Mechanisms",
