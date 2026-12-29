@@ -22,57 +22,6 @@
     "url": "https://doi.org/10.1017/9781108591416"
   },
   {
-    "judul": "Exploring the World of Drilling",
-    "penulis": "Sonny Irawan (editor)",
-    "tipe": "Bacaan Terbuka (gratis)",
-    "tahun": 2024,
-    "kunci": [
-      "Pemboran"
-    ],
-    "url": "https://www.intechopen.com/books/13300"
-  },
-  {
-    "judul": "Drilling Engineering and Technology: Recent Advances, New Perspectives and Applications",
-    "penulis": "Mansoor Zoveidavianpoor (editor)",
-    "tipe": "Bacaan Terbuka (gratis)",
-    "tahun": 2022,
-    "kunci": [
-      "Pemboran"
-    ],
-    "url": "https://www.intechopen.com/books/11929"
-  },
-  {
-    "judul": "Drilling",
-    "penulis": "Ariffin Samsuri (editor)",
-    "tipe": "Bacaan Terbuka (gratis)",
-    "tahun": 2018,
-    "kunci": [
-      "Pemboran"
-    ],
-    "url": "https://www.intechopen.com/books/6532"
-  },
-  {
-    "judul": "Enhanced Oil Recovery Processes: New Technologies",
-    "penulis": "Ariffin Samsuri (editor)",
-    "tipe": "Bacaan Terbuka (gratis)",
-    "tahun": 2019,
-    "kunci": [
-      "EOR"
-    ],
-    "url": "https://www.intechopen.com/books/7609"
-  },
-  {
-    "judul": "Recent Insights in Petroleum Science and Engineering",
-    "penulis": "Mansoor Zoveidavianpoor (editor)",
-    "tipe": "Bacaan Terbuka (gratis)",
-    "tahun": 2018,
-    "kunci": [
-      "Produksi",
-      "EOR"
-    ],
-    "url": "https://www.intechopen.com/books/5811"
-  },
-  {
     "judul": "Advanced Modeling with the MATLAB Reservoir Simulation Toolbox",
     "penulis": "Knut-Andreas Lie, Olav Møyner (editor)",
     "tipe": "Bacaan Terbuka (gratis)",
@@ -82,26 +31,6 @@
       "Simulasi"
     ],
     "url": "https://doi.org/10.1017/9781009019781"
-  },
-  {
-    "judul": "Fundamentals of Fluid Flow in Porous Media",
-    "penulis": "Apostolos Kantzas, Jonathan Bryan, Saeed Taheri",
-    "tipe": "Bacaan Terbuka (gratis)",
-    "kunci": [
-      "Reservoir",
-      "Petrofisika"
-    ],
-    "url": "https://perminc.com/resources/fundamentals-of-fluid-flow-in-porous-media/"
-  },
-  {
-    "judul": "Phase Relations in Reservoir Engineering (PNG 520, Penn State)",
-    "penulis": "Michael Adewumi",
-    "tipe": "Bacaan Terbuka (gratis)",
-    "kunci": [
-      "Fluida Reservoir",
-      "Gas Alam"
-    ],
-    "url": "https://courses.ems.psu.edu/png520/"
   },
   {
     "judul": "New Advances in Oil, Gas and Geothermal Reservoirs, 3rd Edition",
@@ -115,90 +44,56 @@
     "url": "https://www.mdpi.com/books/reprint/13094-new-advances-in-oil-gas-and-geothermal-reservoirs"
   },
   {
-    "judul": "Innovations in Enhanced and Improved Oil Recovery: New Advances",
-    "penulis": "Mansoor Zoveidavianpoor (editor)",
+    "judul": "Drilling, Completion and Well Engineering for the Natural Energy Resources Extraction, Storage and Sustainable Management",
+    "penulis": "Mofazzal Hossain, Hisham Khaled Ben Mahmud, Md Motiur Rahman (editor)",
     "tipe": "Bacaan Terbuka (gratis)",
     "tahun": 2024,
     "kunci": [
-      "EOR",
-      "Produksi"
+      "Pemboran",
+      "Well Completion"
     ],
-    "url": "https://www.intechopen.com/books/1003048"
+    "url": "https://www.mdpi.com/books/reprint/9312"
   },
   {
-    "judul": "Topics on Oil and Gas",
-    "penulis": "Ali Ismet Kanlı, Tye Ching Thian (editor)",
+    "judul": "Oil and Gas Well Engineering Measurement and Control",
+    "penulis": "Tianshou Ma, Yuqiang Xu (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2024,
+    "kunci": [
+      "Pemboran"
+    ],
+    "url": "https://www.mdpi.com/books/reprint/9367"
+  },
+  {
+    "judul": "Petroleum Engineering in Oil and Gas Production: Advances in Theory and Operation",
+    "penulis": "Xingguang Xu, Kun Xie, Yang Yang (editor)",
     "tipe": "Bacaan Terbuka (gratis)",
     "tahun": 2023,
     "kunci": [
       "Produksi",
-      "Reservoir"
+      "EOR"
     ],
-    "url": "https://www.intechopen.com/books/11847"
+    "url": "https://www.mdpi.com/books/reprint/8221"
   },
   {
-    "judul": "Basic Well Logging and Formation Evaluation",
-    "penulis": "Jürgen Schön",
+    "judul": "Shale Oil and Shale Gas Resources",
+    "penulis": "José A. Torres, Hector Klie (editor)",
     "tipe": "Bacaan Terbuka (gratis)",
-    "tahun": 2015,
+    "tahun": 2020,
     "kunci": [
-      "Well Logging",
-      "Petrofisika"
-    ],
-    "url": "https://bookboon.com/en/basic-well-logging-and-formation-evaluation-ebook"
-  },
-  {
-    "judul": "Effective and Sustainable Hydraulic Fracturing",
-    "penulis": "Andrew P. Bunger, John McLennan, Rob Jeffrey (editor)",
-    "tipe": "Bacaan Terbuka (gratis)",
-    "tahun": 2013,
-    "kunci": [
-      "Well Completion",
-      "Stimulasi"
-    ],
-    "url": "https://doi.org/10.5772/45724"
-  },
-  {
-    "judul": "Exploitation of Unconventional Oil and Gas Resources: Hydraulic Fracturing and Other Recovery and Assessment Techniques",
-    "penulis": "Kenneth Imo-Imo Israel Eshiet (editor)",
-    "tipe": "Bacaan Terbuka (gratis)",
-    "tahun": 2019,
-    "kunci": [
-      "Stimulasi",
       "Migas Nonkonvensional"
     ],
-    "url": "https://www.intechopen.com/books/7314"
+    "url": "https://www.mdpi.com/books/reprint/2310"
   },
   {
-    "judul": "Shale Gas: New Aspects and Technologies",
-    "penulis": "Ali Al-Juboury (editor)",
+    "judul": "Subsea Pipelines",
+    "penulis": "Baiqiao Chen, Carlos Guedes Soares (editor)",
     "tipe": "Bacaan Terbuka (gratis)",
-    "tahun": 2018,
-    "kunci": [
-      "Gas Alam",
-      "Migas Nonkonvensional"
-    ],
-    "url": "https://www.intechopen.com/books/6466"
-  },
-  {
-    "judul": "Natural Gas in the 21st Century",
-    "penulis": "Badie I. Morsi (editor), dkk.",
-    "tipe": "Bacaan Terbuka (gratis)",
-    "tahun": 2025,
-    "kunci": [
-      "Gas Alam"
-    ],
-    "url": "https://www.intechopen.com/books/1003942"
-  },
-  {
-    "judul": "Pipeline Engineering: Design, Failure, and Management",
-    "penulis": "Sayeed Rushd, Mohamed Anwar Ismail (editor)",
-    "tipe": "Bacaan Terbuka (gratis)",
-    "tahun": 2023,
+    "tahun": 2024,
     "kunci": [
       "Piping & Pipeline"
     ],
-    "url": "https://www.intechopen.com/books/11928"
+    "url": "https://www.mdpi.com/books/reprint/8606"
   },
   {
     "judul": "Applications of Intelligent Models in the Petroleum Industry",
@@ -231,16 +126,6 @@
     "url": "https://slcc.pressbooks.pub/introgeology/"
   },
   {
-    "judul": "The Palgrave Handbook of International Energy Economics",
-    "penulis": "Manfred Hafner, Giacomo Luciani (editor)",
-    "tipe": "Bacaan Terbuka (gratis)",
-    "tahun": 2022,
-    "kunci": [
-      "Keekonomian"
-    ],
-    "url": "https://doi.org/10.1007/978-3-030-86884-0"
-  },
-  {
     "judul": "Extractive Industries: The Management of Resources as a Driver of Sustainable Development",
     "penulis": "Tony Addison, Alan R. Roe (editor)",
     "tipe": "Bacaan Terbuka (gratis)",
@@ -248,7 +133,7 @@
     "kunci": [
       "Keekonomian"
     ],
-    "url": "https://doi.org/10.1093/oso/9780198817369.001.0001"
+    "url": "https://wider.unu.edu/publication/extractive-industries"
   },
   {
     "judul": "Project Management, 2nd Edition",
@@ -261,24 +146,65 @@
     "url": "https://opentextbc.ca/projectmanagement/"
   },
   {
+    "judul": "The Defining Series: Overview of Drilling Operations",
+    "penulis": "Matt Varhaug (Oilfield Review, SLB)",
+    "tipe": "Artikel Terbuka (gratis)",
+    "tahun": 2011,
+    "kunci": [
+      "Pemboran"
+    ],
+    "url": "https://www.slb.com/-/media/files/oilfield-review/defining-drilling-english.pdf"
+  },
+  {
+    "judul": "The Defining Series: Directional Drilling Practices",
+    "penulis": "Kate Mantle (Oilfield Review, SLB)",
+    "tipe": "Artikel Terbuka (gratis)",
+    "tahun": 2014,
+    "kunci": [
+      "Pemboran"
+    ],
+    "url": "https://www.slb.com/-/media/files/oilfield-review/defining-directional-drilling.pdf"
+  },
+  {
+    "judul": "The Defining Series: Well Cementing Fundamentals",
+    "penulis": "Erik B. Nelson (Oilfield Review, SLB)",
+    "tipe": "Artikel Terbuka (gratis)",
+    "tahun": 2012,
+    "kunci": [
+      "Pemboran",
+      "Penyemenan"
+    ],
+    "url": "https://www.slb.com/-/media/files/oilfield-review/defining-cementing.pdf"
+  },
+  {
+    "judul": "The Defining Series: Introduction to Wireline Logging",
+    "penulis": "Mark A. Andersen (Oilfield Review, SLB)",
+    "tipe": "Artikel Terbuka (gratis)",
+    "tahun": 2015,
+    "kunci": [
+      "Well Logging"
+    ],
+    "url": "https://www.slb.com/-/media/files/oilfield-review/defining-logging.pdf"
+  },
+  {
     "judul": "The Defining Series: Introduction to Well Completions",
-    "penulis": "Rick von Flatern, Oilfield Review (SLB)",
+    "penulis": "Rick von Flatern (Oilfield Review, SLB)",
     "tipe": "Artikel Terbuka (gratis)",
     "tahun": 2015,
     "kunci": [
       "Well Completion"
     ],
-    "url": "https://www.slb.com/resource-library/oilfield-review/defining-series/defining-completion"
+    "url": "https://www.slb.com/-/media/files/oilfield-review/defining-completion.pdf"
   },
   {
     "judul": "The Defining Series: Well Testing Fundamentals",
-    "penulis": "Rick von Flatern, Oilfield Review (SLB)",
+    "penulis": "Rick von Flatern (Oilfield Review, SLB)",
     "tipe": "Artikel Terbuka (gratis)",
     "tahun": 2016,
     "kunci": [
       "Uji Sumur"
     ],
-    "url": "https://www.slb.com/resource-library/oilfield-review/defining-series/defining-well-testing"
+    "url": "https://www.slb.com/-/media/files/oilfield-review/defining-well-testing.pdf"
   },
   {
     "judul": "Artificial Intelligence in the Oil and Gas Industry: Applications, Challenges, and Future Directions",
@@ -288,7 +214,7 @@
     "kunci": [
       "AI & ML"
     ],
-    "url": "https://doi.org/10.3390/app15147918"
+    "url": "https://www.mdpi.com/2076-3417/15/14/7918/pdf"
   },
   {
     "judul": "Machine Learning in Reservoir Engineering: A Review",
@@ -299,7 +225,7 @@
       "AI & ML",
       "Reservoir"
     ],
-    "url": "https://doi.org/10.3390/pr12061219"
+    "url": "https://www.mdpi.com/2227-9717/12/6/1219/pdf"
   },
   {
     "judul": "Applications of Machine Learning in Subsurface Reservoir Simulation: A Review, Part I",
@@ -310,7 +236,7 @@
       "AI & ML",
       "Simulasi"
     ],
-    "url": "https://doi.org/10.3390/en16166079"
+    "url": "https://www.mdpi.com/1996-1073/16/16/6079/pdf"
   },
   {
     "judul": "Insights into the Application of Machine Learning in Reservoir Engineering: Current Developments and Future Trends",
@@ -321,6 +247,6 @@
       "AI & ML",
       "Reservoir"
     ],
-    "url": "https://doi.org/10.3390/en16031392"
+    "url": "https://www.mdpi.com/1996-1073/16/3/1392/pdf"
   }
 ]
