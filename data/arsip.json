@@ -65,6 +65,17 @@
     "url": "https://www.mdpi.com/books/reprint/9367"
   },
   {
+    "judul": "Handbook of Best Practices for Geothermal Drilling",
+    "penulis": "John Finger, Doug Blankenship (Sandia National Laboratories)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2010,
+    "kunci": [
+      "Pemboran",
+      "Panas Bumi"
+    ],
+    "url": "https://www1.eere.energy.gov/geothermal/pdfs/drillinghandbook.pdf"
+  },
+  {
     "judul": "Petroleum Engineering in Oil and Gas Production: Advances in Theory and Operation",
     "penulis": "Xingguang Xu, Kun Xie, Yang Yang (editor)",
     "tipe": "Bacaan Terbuka (gratis)",
@@ -74,6 +85,37 @@
       "EOR"
     ],
     "url": "https://www.mdpi.com/books/reprint/8221"
+  },
+  {
+    "judul": "Underground Reservoirs: Fluid Production and Injection",
+    "penulis": "Milan Stanko (NTNU)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "Produksi",
+      "Artificial Lift"
+    ],
+    "url": "https://www.ipt.ntnu.no/~stanko/files/Files/Compendium/Underground_reservoirs_fluid_production_and_injection_V2.2.1_Stanko.pdf"
+  },
+  {
+    "judul": "Carbon Dioxide Enhanced Oil Recovery",
+    "penulis": "National Energy Technology Laboratory (NETL)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2010,
+    "kunci": [
+      "EOR"
+    ],
+    "url": "https://www.netl.doe.gov/sites/default/files/netl-file/CO2_EOR_Primer.pdf"
+  },
+  {
+    "judul": "Application of Nanoparticles for Oil Recovery",
+    "penulis": "Ole Torsaeter (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2021,
+    "kunci": [
+      "EOR"
+    ],
+    "url": "https://www.mdpi.com/books/reprint/3891"
   },
   {
     "judul": "Shale Oil and Shale Gas Resources",
@@ -94,6 +136,26 @@
       "Piping & Pipeline"
     ],
     "url": "https://www.mdpi.com/books/reprint/8606"
+  },
+  {
+    "judul": "Geothermal Handbook: Planning and Financing Power Generation",
+    "penulis": "Magnus Gehringer, Victor Loksha (ESMAP, World Bank)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2012,
+    "kunci": [
+      "Panas Bumi"
+    ],
+    "url": "https://www.esmap.org/sites/esmap.org/files/DocumentLibrary/FINAL_Geothermal%20Handbook_TR002-12_Reduced.pdf"
+  },
+  {
+    "judul": "Fiscal Systems for Hydrocarbons: Design Issues",
+    "penulis": "Silvana Tordo (World Bank)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2007,
+    "kunci": [
+      "Keekonomian Migas"
+    ],
+    "url": "https://documents1.worldbank.org/curated/en/855361468314045189/pdf/409020PAPER0Fi1C0disclosed0Sept0181.pdf"
   },
   {
     "judul": "Applications of Intelligent Models in the Petroleum Industry",
@@ -126,6 +188,77 @@
     "url": "https://slcc.pressbooks.pub/introgeology/"
   },
   {
+    "judul": "The Defining Series: Reservoir Drive Mechanisms",
+    "penulis": "Tony Smithson (Oilfield Review, SLB)",
+    "tipe": "Artikel Terbuka (gratis)",
+    "kunci": [
+      "Reservoir"
+    ],
+    "url": "https://www.slb.com/-/media/files/oilfield-review/defining-reservoir-drive-mechanisms.pdf"
+  },
+  {
+    "judul": "The Defining Series: Defining and Determining Permeability",
+    "penulis": "Richard Nolen-Hoeksema (Oilfield Review, SLB)",
+    "tipe": "Artikel Terbuka (gratis)",
+    "tahun": 2015,
+    "kunci": [
+      "Petrofisika",
+      "Reservoir"
+    ],
+    "url": "https://www.slb.com/-/media/files/oilfield-review/defining-permeability.pdf"
+  },
+  {
+    "judul": "The Defining Series: Measuring Porosity Downhole",
+    "penulis": "Tony Smithson (Oilfield Review, SLB)",
+    "tipe": "Artikel Terbuka (gratis)",
+    "tahun": 2015,
+    "kunci": [
+      "Petrofisika",
+      "Well Logging"
+    ],
+    "url": "https://www.slb.com/-/media/files/oilfield-review/defining-porosity.pdf"
+  },
+  {
+    "judul": "The Defining Series: Downhole Coring",
+    "penulis": "Matt Varhaug, Tony Smithson (Oilfield Review, SLB)",
+    "tipe": "Artikel Terbuka (gratis)",
+    "tahun": 2015,
+    "kunci": [
+      "Petrofisika"
+    ],
+    "url": "https://www.slb.com/-/media/files/oilfield-review/defining-coring.pdf"
+  },
+  {
+    "judul": "The Defining Series: Well Testing Fundamentals",
+    "penulis": "Rick von Flatern (Oilfield Review, SLB)",
+    "tipe": "Artikel Terbuka (gratis)",
+    "tahun": 2016,
+    "kunci": [
+      "Uji Sumur"
+    ],
+    "url": "https://www.slb.com/-/media/files/oilfield-review/defining-well-testing.pdf"
+  },
+  {
+    "judul": "The Defining Series: Introduction to Wireline Logging",
+    "penulis": "Mark A. Andersen (Oilfield Review, SLB)",
+    "tipe": "Artikel Terbuka (gratis)",
+    "tahun": 2015,
+    "kunci": [
+      "Well Logging"
+    ],
+    "url": "https://www.slb.com/-/media/files/oilfield-review/defining-logging.pdf"
+  },
+  {
+    "judul": "The Defining Series: Basic Well Log Interpretation",
+    "penulis": "Matt Varhaug (Oilfield Review, SLB)",
+    "tipe": "Artikel Terbuka (gratis)",
+    "tahun": 2016,
+    "kunci": [
+      "Well Logging"
+    ],
+    "url": "https://www.slb.com/-/media/files/oilfield-review/defining-log-interpretation.pdf"
+  },
+  {
     "judul": "The Defining Series: Overview of Drilling Operations",
     "penulis": "Matt Varhaug (Oilfield Review, SLB)",
     "tipe": "Artikel Terbuka (gratis)",
@@ -156,16 +289,6 @@
     "url": "https://www.slb.com/-/media/files/oilfield-review/defining-cementing.pdf"
   },
   {
-    "judul": "The Defining Series: Introduction to Wireline Logging",
-    "penulis": "Mark A. Andersen (Oilfield Review, SLB)",
-    "tipe": "Artikel Terbuka (gratis)",
-    "tahun": 2015,
-    "kunci": [
-      "Well Logging"
-    ],
-    "url": "https://www.slb.com/-/media/files/oilfield-review/defining-logging.pdf"
-  },
-  {
     "judul": "The Defining Series: Introduction to Well Completions",
     "penulis": "Rick von Flatern (Oilfield Review, SLB)",
     "tipe": "Artikel Terbuka (gratis)",
@@ -176,14 +299,35 @@
     "url": "https://www.slb.com/-/media/files/oilfield-review/defining-completion.pdf"
   },
   {
-    "judul": "The Defining Series: Well Testing Fundamentals",
+    "judul": "The Defining Series: Artificial Lift",
+    "penulis": "Rick von Flatern (Oilfield Review, SLB)",
+    "tipe": "Artikel Terbuka (gratis)",
+    "tahun": 2015,
+    "kunci": [
+      "Artificial Lift",
+      "Produksi"
+    ],
+    "url": "https://www.slb.com/-/media/files/oilfield-review/defining-artificial-lift.pdf"
+  },
+  {
+    "judul": "The Defining Series: Gas Lift",
+    "penulis": "Rick von Flatern (Oilfield Review, SLB)",
+    "tipe": "Artikel Terbuka (gratis)",
+    "tahun": 2015,
+    "kunci": [
+      "Artificial Lift"
+    ],
+    "url": "https://www.slb.com/-/media/files/oilfield-review/defining-gas-lift.pdf"
+  },
+  {
+    "judul": "The Defining Series: Rod Pump Systems",
     "penulis": "Rick von Flatern (Oilfield Review, SLB)",
     "tipe": "Artikel Terbuka (gratis)",
     "tahun": 2016,
     "kunci": [
-      "Uji Sumur"
+      "Artificial Lift"
     ],
-    "url": "https://www.slb.com/-/media/files/oilfield-review/defining-well-testing.pdf"
+    "url": "https://www.slb.com/-/media/files/oilfield-review/defining-rod-pumps.pdf"
   },
   {
     "judul": "Artificial Intelligence in the Oil and Gas Industry: Applications, Challenges, and Future Directions",

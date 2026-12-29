@@ -139,7 +139,7 @@ $('cari').oninput = e => { st.q = e.target.value.trim(); gambarStruktur(); };
 /* ---------- Arsip ---------- */
 const isi = (sel, arr) => sel.insertAdjacentHTML('beforeend', [...new Set(arr)].sort().map(v => `<option>${esc(v)}</option>`).join(''));
 isi($('atipe'), ARSIP.map(a => a.tipe)); isi($('atahun'), ARSIP.map(a => a.tahun).filter(Boolean));
-const kunci = [...new Set(ARSIP.flatMap(a => a.kunci || []))].slice(0, 16);
+const kunci = [...new Set(ARSIP.flatMap(a => a.kunci || []))];
 $('akunci').innerHTML = kunci.length ? 'Kata Kunci Populer: ' + kunci.map(k => `<button data-k="${esc(k)}">${esc(k)}</button>`).join('') : '';
 $('akunci').onclick = e => { if (e.target.dataset.k) { $('acari').value = e.target.dataset.k; gambarArsip(); } };
 function gambarArsip() {
