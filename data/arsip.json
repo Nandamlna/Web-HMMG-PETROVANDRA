@@ -1,1 +1,257 @@
-[]
+[
+  {
+    "judul": "Petroleum Reservoir Dynamics",
+    "penulis": "Mehdi Zeidouni",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2025,
+    "kunci": [
+      "Reservoir",
+      "Uji Sumur"
+    ],
+    "url": "https://open.umn.edu/opentextbooks/textbooks/petroleum-reservoir-dynamics"
+  },
+  {
+    "judul": "An Introduction to Reservoir Simulation Using MATLAB/GNU Octave",
+    "penulis": "Knut-Andreas Lie",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2019,
+    "kunci": [
+      "Reservoir",
+      "Simulasi"
+    ],
+    "url": "https://doi.org/10.1017/9781108591416"
+  },
+  {
+    "judul": "Exploring the World of Drilling",
+    "penulis": "Sonny Irawan (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2024,
+    "kunci": [
+      "Pemboran"
+    ],
+    "url": "https://www.intechopen.com/books/13300"
+  },
+  {
+    "judul": "Drilling Engineering and Technology: Recent Advances, New Perspectives and Applications",
+    "penulis": "Mansoor Zoveidavianpoor (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2022,
+    "kunci": [
+      "Pemboran"
+    ],
+    "url": "https://www.intechopen.com/books/11929"
+  },
+  {
+    "judul": "Drilling",
+    "penulis": "Ariffin Samsuri (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2018,
+    "kunci": [
+      "Pemboran"
+    ],
+    "url": "https://www.intechopen.com/books/6532"
+  },
+  {
+    "judul": "Enhanced Oil Recovery Processes: New Technologies",
+    "penulis": "Ariffin Samsuri (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2019,
+    "kunci": [
+      "EOR"
+    ],
+    "url": "https://www.intechopen.com/books/7609"
+  },
+  {
+    "judul": "Recent Insights in Petroleum Science and Engineering",
+    "penulis": "Mansoor Zoveidavianpoor (editor)",
+    "tipe": "Bacaan Terbuka (gratis)",
+    "tahun": 2018,
+    "kunci": [
+      "Produksi",
+      "EOR"
+    ],
+    "url": "https://www.intechopen.com/books/5811"
+  },
+  {
+    "judul": "Reservoir Engineering Handbook, 5th Edition",
+    "penulis": "Tarek Ahmed",
+    "tipe": "Buku Referensi (katalog)",
+    "tahun": 2018,
+    "kunci": [
+      "Reservoir"
+    ],
+    "url": "https://shop.elsevier.com/books/reservoir-engineering-handbook/ahmed/978-0-12-813649-2"
+  },
+  {
+    "judul": "Applied Petroleum Reservoir Engineering, 2nd Edition",
+    "penulis": "B. C. Craft, M. F. Hawkins, Ronald E. Terry",
+    "tipe": "Buku Referensi (katalog)",
+    "tahun": 1991,
+    "kunci": [
+      "Reservoir"
+    ],
+    "url": "https://openlibrary.org/works/OL4479607W"
+  },
+  {
+    "judul": "Petroleum Reservoir Engineering",
+    "penulis": "James W. Amyx, Daniel M. Bass Jr., Robert L. Whiting",
+    "tipe": "Buku Referensi (katalog)",
+    "tahun": 1960,
+    "kunci": [
+      "Reservoir"
+    ],
+    "url": "https://openlibrary.org/works/OL12064632W"
+  },
+  {
+    "judul": "Rock Properties and Reservoir Engineering: A Practical View",
+    "penulis": "Amr Mohamed Badawy, Tarek Al-Arbi Omar Ganat",
+    "tipe": "Buku Referensi (katalog)",
+    "tahun": 2022,
+    "kunci": [
+      "Reservoir"
+    ],
+    "url": "https://openlibrary.org/works/OL25809776W"
+  },
+  {
+    "judul": "Applied Drilling Engineering",
+    "penulis": "Adam T. Bourgoyne Jr., Keith K. Millheim, Martin E. Chenevert, F. S. Young Jr.",
+    "tipe": "Buku Referensi (katalog)",
+    "tahun": 1986,
+    "kunci": [
+      "Pemboran"
+    ],
+    "url": "https://openlibrary.org/works/OL18242225W"
+  },
+  {
+    "judul": "Drilling Engineering",
+    "penulis": "Neal J. Adams",
+    "tipe": "Buku Referensi (katalog)",
+    "tahun": 1985,
+    "kunci": [
+      "Pemboran"
+    ],
+    "url": "https://openlibrary.org/works/OL3455096W"
+  },
+  {
+    "judul": "Well Completion and Servicing",
+    "penulis": "Denis Perrin",
+    "tipe": "Buku Referensi (katalog)",
+    "tahun": 1999,
+    "kunci": [
+      "Pemboran",
+      "Komplesi"
+    ],
+    "url": "https://openlibrary.org/works/OL22079274W"
+  },
+  {
+    "judul": "Petroleum Production Engineering",
+    "penulis": "Boyun Guo, William C. Lyons, Ali Ghalambor",
+    "tipe": "Buku Referensi (katalog)",
+    "tahun": 2007,
+    "kunci": [
+      "Produksi"
+    ],
+    "url": "https://openlibrary.org/works/OL5816852W"
+  },
+  {
+    "judul": "The Technology of Artificial Lift Methods",
+    "penulis": "Kermit E. Brown",
+    "tipe": "Buku Referensi (katalog)",
+    "tahun": 1977,
+    "kunci": [
+      "Produksi"
+    ],
+    "url": "https://openlibrary.org/works/OL6917911W"
+  },
+  {
+    "judul": "Modern Chemical Enhanced Oil Recovery: Theory and Practice",
+    "penulis": "James J. Sheng",
+    "tipe": "Buku Referensi (katalog)",
+    "tahun": 2010,
+    "kunci": [
+      "EOR"
+    ],
+    "url": "https://shop.elsevier.com/books/modern-chemical-enhanced-oil-recovery/jsheng/978-1-85617-745-0"
+  },
+  {
+    "judul": "Geothermal Reservoir Engineering, 2nd Edition",
+    "penulis": "Malcolm A. Grant, Paul F. Bixley",
+    "tipe": "Buku Referensi (katalog)",
+    "tahun": 2011,
+    "kunci": [
+      "Panas Bumi",
+      "Reservoir"
+    ],
+    "url": "https://openlibrary.org/works/OL21139387W"
+  },
+  {
+    "judul": "Geothermal Energy: From Theoretical Models to Exploration and Development",
+    "penulis": "Ingrid Stober, Kurt Bucher",
+    "tipe": "Buku Referensi (katalog)",
+    "tahun": 2013,
+    "kunci": [
+      "Panas Bumi"
+    ],
+    "url": "https://openlibrary.org/works/OL20699576W"
+  },
+  {
+    "judul": "Geothermal Energy: Renewable Energy and the Environment",
+    "penulis": "William E. Glassley",
+    "tipe": "Buku Referensi (katalog)",
+    "tahun": 2010,
+    "kunci": [
+      "Panas Bumi"
+    ],
+    "url": "https://openlibrary.org/works/OL16661841W"
+  },
+  {
+    "judul": "Introduction to Petroleum Economics",
+    "penulis": "Chris Hinkin",
+    "tipe": "Buku Referensi (katalog)",
+    "tahun": 2020,
+    "kunci": [
+      "Keekonomian"
+    ],
+    "url": "https://openlibrary.org/works/OL26595064W"
+  },
+  {
+    "judul": "Introduction to Petroleum Engineering",
+    "penulis": "John R. Fanchi, Richard L. Christiansen",
+    "tipe": "Buku Referensi (katalog)",
+    "tahun": 2016,
+    "kunci": [
+      "Umum"
+    ],
+    "url": "https://openlibrary.org/works/OL20050799W"
+  },
+  {
+    "judul": "Petroleum Engineering Handbook",
+    "penulis": "Larry W. Lake (editor), SPE",
+    "tipe": "Buku Referensi (katalog)",
+    "tahun": 2006,
+    "kunci": [
+      "Umum"
+    ],
+    "url": "https://onepetro.org/pages/petrowiki"
+  },
+  {
+    "judul": "Standard Handbook of Petroleum and Natural Gas Engineering",
+    "penulis": "William C. Lyons (editor)",
+    "tipe": "Buku Referensi (katalog)",
+    "tahun": 1996,
+    "kunci": [
+      "Umum"
+    ],
+    "url": "https://openlibrary.org/works/OL8601386W"
+  },
+  {
+    "judul": "Dictionary of Oil and Gas Production",
+    "penulis": "J. Clifford Jones",
+    "tipe": "Buku Referensi (katalog)",
+    "tahun": 2012,
+    "kunci": [
+      "Umum"
+    ],
+    "url": "https://openlibrary.org/works/OL17549290W"
+  }
+]
