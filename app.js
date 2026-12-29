@@ -138,14 +138,14 @@ $('cari').oninput = e => { st.q = e.target.value.trim(); gambarStruktur(); };
 
 /* ---------- Arsip ---------- */
 const isi = (sel, arr) => sel.insertAdjacentHTML('beforeend', [...new Set(arr)].sort().map(v => `<option>${esc(v)}</option>`).join(''));
-isi($('atipe'), ARSIP.map(a => a.tipe)); isi($('atahun'), ARSIP.map(a => a.tahun));
-const kunci = [...new Set(ARSIP.flatMap(a => a.kunci || []))].slice(0, 8);
+isi($('atipe'), ARSIP.map(a => a.tipe)); isi($('atahun'), ARSIP.map(a => a.tahun).filter(Boolean));
+const kunci = [...new Set(ARSIP.flatMap(a => a.kunci || []))].slice(0, 16);
 $('akunci').innerHTML = kunci.length ? 'Kata Kunci Populer: ' + kunci.map(k => `<button data-k="${esc(k)}">${esc(k)}</button>`).join('') : '';
 $('akunci').onclick = e => { if (e.target.dataset.k) { $('acari').value = e.target.dataset.k; gambarArsip(); } };
 function gambarArsip() {
   const q = $('acari').value.trim().toLowerCase(), t = $('atipe').value, y = $('atahun').value;
   const h = ARSIP.filter(a => (!t || a.tipe === t) && (!y || String(a.tahun) === y) && `${a.judul} ${a.penulis} ${(a.kunci || []).join(' ')}`.toLowerCase().includes(q));
-  $('arsip').innerHTML = h.length ? [...new Set(h.map(a => a.tipe))].map(t => `<h2 class="ars-h">${esc(t)}</h2><ul class="ars">${h.filter(a => a.tipe === t).map(a => `<li><h3><a href="${/^https:\/\//.test(a.url) ? esc(a.url) : '#archives'}" target="_blank" rel="noopener">${esc(a.judul)}</a></h3><p class="mute">${esc([a.penulis, a.tahun].join(', '))}${a.kunci?.length ? `<span>${esc(a.kunci.join(', '))}</span>` : ''}</p></li>`).join('')}</ul>`).join('')
+  $('arsip').innerHTML = h.length ? [...new Set(h.map(a => a.tipe))].map(t => `<h2 class="ars-h">${esc(t)}</h2><ul class="ars">${h.filter(a => a.tipe === t).map(a => `<li><h3><a href="${/^https:\/\//.test(a.url) ? esc(a.url) : '#archives'}" target="_blank" rel="noopener">${esc(a.judul)}</a></h3><p class="mute">${esc([a.penulis, a.tahun].filter(Boolean).join(', '))}${a.kunci?.length ? `<span>${esc(a.kunci.join(', '))}</span>` : ''}</p></li>`).join('')}</ul>`).join('')
     : `<div class="kosong glass"><h2>Arsip Tidak Ditemukan</h2><p>Kriteria kata kunci pencarian Anda tidak cocok dengan katalog kami. Coba periksa kembali ejaan atau pilih filter yang berbeda.</p></div>`;
 }
 ['acari', 'atipe', 'atahun'].forEach(i => $(i).oninput = gambarArsip);

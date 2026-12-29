@@ -207,7 +207,7 @@ content:
   - name: tahun
     label: Tahun terbit
     type: number
-    required: true
+    required: false
   - name: kunci
     label: Kata kunci
     type: string
